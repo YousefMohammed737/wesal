@@ -1,133 +1,79 @@
-// WESAL | التفاعلات الأساسية للموقع
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", function () {
 
   // قائمة الهاتف
-  const menuButton = document.querySelector(".menu-toggle");
-  const nav = document.querySelector(".nav-links");
+  const menu = document.getElementById("menu");
+  const nav = document.getElementById("nav");
 
-  if (menuButton && nav) {
-    menuButton.addEventListener("click", () => {
+  if (menu && nav) {
+    menu.addEventListener("click", function () {
       nav.classList.toggle("active");
-      menuButton.setAttribute(
-        "aria-expanded",
-        nav.classList.contains("active") ? "true" : "false"
-      );
-    });
-
-    nav.querySelectorAll("a").forEach(link => {
-      link.addEventListener("click", () => {
-        nav.classList.remove("active");
-      });
     });
   }
 
-  // البحث والتصفية
-  const searchInput = document.querySelector("#templateSearch");
+  // البحث عن الدعوات
+  const search = document.getElementById("search");
+  const cards = document.querySelectorAll(".card");
+
+  // تصفية القوالب
   const filterButtons = document.querySelectorAll("[data-filter]");
-  const templateCards = document.querySelectorAll(".template-card");
 
-  let activeFilter = "all";
+  let currentFilter = "all";
 
-  function filterTemplates() {
-    const query = (searchInput?.value || "").trim().toLowerCase();
+  function updateCards() {
+    const value = search ? search.value.trim().toLowerCase() : "";
 
-    templateCards.forEach(card => {
-      const category = card.dataset.category || "all";
+    cards.forEach(function (card) {
+      const category = card.dataset.cat || "";
+      const name = card.dataset.name || "";
+      const content = card.textContent.toLowerCase();
 
-      const searchableText = (
-        (card.dataset.search || "") + " " + card.textContent
-      ).toLowerCase();
+      const matchesFilter =
+        currentFilter === "all" || category === currentFilter;
 
-      const matchesCategory =
-        activeFilter === "all" || category === activeFilter;
+      const matchesSearch =
+        name.toLowerCase().includes(value) ||
+        content.includes(value);
 
-      const matchesSearch = searchableText.includes(query);
-
-      card.hidden = !(matchesCategory && matchesSearch);
+      card.style.display =
+        matchesFilter && matchesSearch ? "" : "none";
     });
   }
 
-  filterButtons.forEach(button => {
-    button.addEventListener("click", () => {
-      activeFilter = button.dataset.filter || "all";
+  filterButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      currentFilter = button.dataset.filter || "all";
 
-      filterButtons.forEach(item => {
+      filterButtons.forEach(function (item) {
         item.classList.remove("active");
       });
 
       button.classList.add("active");
-      filterTemplates();
+      updateCards();
     });
   });
 
-  if (searchInput) {
-    searchInput.addEventListener("input", filterTemplates);
+  if (search) {
+    search.addEventListener("input", updateCards);
   }
 
-  // معاينة الدعوة
-  const modal = document.querySelector("#previewModal");
-  const modalTitle = modal?.querySelector(".preview-title");
-  const modalDescription = modal?.querySelector(".preview-description");
-  const closeButtons = modal?.querySelectorAll("[data-close-modal]");
+  // إغلاق نافذة المعاينة
+  const modal = document.getElementById("modal");
+  const closeButtons = document.querySelectorAll("[data-close]");
 
-  function closeModal() {
-    if (!modal) return;
-
-    modal.classList.remove("show");
-    modal.setAttribute("aria-hidden", "true");
-    document.body.classList.remove("modal-open");
-  }
-
-  document.querySelectorAll("[data-preview]").forEach(button => {
-    button.addEventListener("click", () => {
-      if (!modal) return;
-
-      const card = button.closest(".template-card");
-
-      const title =
-        button.dataset.title ||
-        card?.querySelector("h3")?.textContent ||
-        "معاينة الدعوة";
-
-      const description =
-        button.dataset.description ||
-        card?.querySelector("p")?.textContent ||
-        "هذا نموذج تجريبي لقالب الدعوة.";
-
-      if (modalTitle) modalTitle.textContent = title;
-
-      if (modalDescription) {
-        modalDescription.textContent = description;
+  closeButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      if (modal) {
+        modal.classList.remove("show");
       }
-
-      modal.classList.add("show");
-      modal.setAttribute("aria-hidden", "false");
-      document.body.classList.add("modal-open");
     });
   });
 
-  closeButtons?.forEach(button => {
-    button.addEventListener("click", closeModal);
-  });
-
-  modal?.addEventListener("click", event => {
-    if (event.target === modal) {
-      closeModal();
+  // إغلاق النافذة بزر Escape
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && modal) {
+      modal.classList.remove("show");
     }
   });
-
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape") {
-      closeModal();
-    }
-  });
-
-  // السنة الحالية
-  const year = document.querySelector("#currentYear");
-
-  if (year) {
-    year.textContent = new Date().getFullYear();
-  }
 
 });
