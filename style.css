@@ -173,3 +173,201 @@ button {
     font-size: 13px;
   }
 }
+/* WESAL - Luxury Visual Identity */
+
+:root {
+  --purple: #7845e8;
+  --violet: #a855f7;
+  --gold: #e6c27a;
+  --navy: #17132d;
+  --text: #29213d;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 10% 10%, #e9dcff 0%, transparent 35%),
+    radial-gradient(ellipse at 90% 35%, #f9e5f3 0%, transparent 35%),
+    linear-gradient(135deg, #fff 0%, #f7f1ff 50%, #fff8f1 100%);
+  color: var(--text);
+}
+
+section {
+  position: relative;
+  overflow: hidden;
+}
+
+.editor-box,
+#order {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 28px;
+  background:
+    linear-gradient(135deg,
+      rgba(255,255,255,.94),
+      rgba(245,237,255,.82),
+      rgba(255,248,240,.92));
+  box-shadow:
+    0 20px 60px rgba(94,55,155,.12),
+    inset 0 1px 0 white;
+}
+
+.editor-box::before,
+#order::before {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: linear-gradient(135deg,
+    rgba(168,85,247,.22),
+    rgba(230,194,122,.18),
+    rgba(103,80,220,.15));
+  filter: blur(35px);
+  top: -150px;
+  left: -100px;
+  z-index: -1;
+  animation: wesalGlow 9s ease-in-out infinite alternate;
+}
+
+.editor-box::after {
+  content: "";
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: linear-gradient(135deg,
+    rgba(120,69,232,.16),
+    rgba(255,255,255,.2));
+  filter: blur(40px);
+  bottom: -150px;
+  right: -100px;
+  z-index: -1;
+  animation: wesalGlow 7s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes wesalGlow {
+  from {
+    transform: translate(0,0) scale(.9);
+  }
+  to {
+    transform: translate(45px,35px) scale(1.2);
+  }
+}
+
+.editor-preview {
+  background: linear-gradient(145deg,
+    #ffffff,
+    #f5edff,
+    #fff5e9);
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 24px;
+  box-shadow:
+    0 15px 40px rgba(90,55,145,.13),
+    inset 0 1px 8px rgba(255,255,255,.9);
+  padding: 20px;
+}
+
+#liveInvitation {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at top left, #d9c0ff, transparent 45%),
+    linear-gradient(145deg,#fff9f1,#f1e2d6,#f6edff);
+  border: 1px solid rgba(230,194,122,.55);
+  box-shadow: 0 12px 35px rgba(77,45,110,.12);
+  padding: 35px 20px;
+  text-align: center;
+}
+
+#liveInvitation::before {
+  content: "✦";
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  color: #b28a45;
+  font-size: 22px;
+}
+
+#liveInvitation::after {
+  content: "✦";
+  position: absolute;
+  bottom: 15px;
+  left: 20px;
+  color: #b28a45;
+  font-size: 22px;
+}
+
+.editor-form input,
+.editor-form select,
+.editor-form textarea,
+#order input,
+#order select {
+  border: 1px solid #e8def5;
+  border-radius: 13px;
+  background: rgba(255,255,255,.85);
+  box-shadow: inset 0 2px 5px rgba(60,30,100,.025);
+  transition: .25s ease;
+}
+
+.editor-form input:focus,
+.editor-form select:focus,
+.editor-form textarea:focus,
+#order input:focus,
+#order select:focus {
+  outline: none;
+  border-color: #9b69ed;
+  box-shadow: 0 0 0 4px rgba(145,90,230,.12);
+}
+
+button,
+.btn {
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(110deg,
+    #6736d8,
+    #a34fe8,
+    #d18ce9);
+  color: white;
+  box-shadow:
+    0 8px 22px rgba(112,59,207,.24),
+    inset 0 1px 0 rgba(255,255,255,.35);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+button:hover,
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 13px 28px rgba(112,59,207,.3);
+}
+
+.card {
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 20px;
+  background: rgba(255,255,255,.82);
+  box-shadow: 0 12px 35px rgba(75,45,120,.09);
+  transition: .3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(100,55,170,.16);
+}
+
+@media (max-width: 700px) {
+  .editor-box,
+  #order {
+    border-radius: 20px;
+    padding: 16px;
+  }
+
+  .editor-preview {
+    padding: 12px;
+  }
+
+  #liveInvitation {
+    padding: 28px 15px;
+  }
+}
