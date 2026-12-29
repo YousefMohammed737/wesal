@@ -2,321 +2,248 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#7051ed">
-<title>وِصال | صمّم دعوتك</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#21143d">
+  <meta name="description" content="وِصال - صمم دعوتك الرقمية وشارك أجمل لحظاتك مع من تحب.">
+  <title>وِصال | WESAL - دعوات رقمية تصنع الذكريات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
 <header class="header">
-  <a class="brand" href="#">
-    <span class="mark">و</span> وِصال<span class="dot">.</span>
+  <a href="#home" class="brand">
+    <span class="brand-mark">و</span>
+    <span>وِصال <small>WESAL</small></span>
   </a>
 
-  <nav id="nav">
-    <a href="#templates">الدعوات</a>
-    <a href="#how">كيف تعمل؟</a>
-    <a href="#features">مميزاتنا</a>
-    <a href="#editor">صمّم دعوتك</a>
-  </nav>
+  <button class="menu" id="menu" type="button" aria-label="فتح القائمة">☰</button>
 
-  <a class="top-button" href="#templates">ابدأ الآن ↗</a>
-  <button class="menu" id="menu" aria-label="القائمة">☰</button>
+  <nav id="nav">
+    <a href="#home">الرئيسية</a>
+    <a href="#templates">القوالب</a>
+    <a href="#editor">صمم دعوتك</a>
+    <a href="#how">كيف نعمل؟</a>
+    <a href="#order" class="nav-cta">اطلب الآن</a>
+  </nav>
 </header>
 
 <main>
-
-<section class="hero">
-  <div class="hero-copy">
-    <span class="eyebrow">✦ لحظاتك تستحق دعوة استثنائية</span>
-    <h1>لكل لحظة حكاية<br><span>تبدأ بدعوة.</span></h1>
-    <p>صمّم دعوتك الرقمية بنفسك، أضف تفاصيل مناسبتك وشاركها مع من تحب.</p>
-    <div class="actions">
-      <a class="primary" href="#templates">اكتشف التصاميم ←</a>
-      <a class="secondary" href="#how">كيف تعمل وِصال؟</a>
+  <section class="hero" id="home">
+    <div class="hero-glow glow-one"></div>
+    <div class="hero-glow glow-two"></div>
+    <div class="hero-content">
+      <span class="eyebrow">✦ لحظاتك تستحق التميز ✦</span>
+      <h1>كل مناسبة تبدأ <span>بدعوة</span><br>وكل دعوة تصنع ذكرى</h1>
+      <p>اصنع دعوتك الرقمية بأسلوبك الخاص، وشارك أجمل لحظاتك مع الأشخاص الأقرب إلى قلبك.</p>
+      <div class="hero-actions">
+        <a href="#templates" class="btn primary">اكتشف القوالب <span>←</span></a>
+        <a href="#editor" class="btn secondary">صمم دعوتك</a>
+      </div>
+      <div class="hero-note">دعوات رقمية • كروت مميزة • ذكريات لا تُنسى</div>
     </div>
-    <small class="proof">♡ دعوات تصنع ذكريات وتجمع الأحباب</small>
-  </div>
-
-  <div class="hero-visual">
-    <div class="float f1">✦ تفاصيل تصنع الفرق</div>
-    <div class="invite back"><small>YOU ARE INVITED</small><b>✿</b></div>
-    <div class="invite front">
-      <small>بكل حب وسعادة</small>
-      <strong>ليلة<br><i>عُمر</i></strong>
-      <hr>
-      <b>سارة & أحمد</b>
-      <small>الجمعة · ٨ مساءً</small>
-      <em>يسعدنا حضوركم ومشاركتنا فرحتنا</em>
+    <div class="hero-art">
+      <div class="art-orbit orbit-one"></div>
+      <div class="art-orbit orbit-two"></div>
+      <div class="hero-invitation">
+        <span class="art-star">✦</span>
+        <small>بكل الحب ندعوكم</small>
+        <strong>دعوة<br><em>خاصة</em></strong>
+        <div class="art-line"></div>
+        <p>لمشاركتنا أجمل لحظاتنا</p>
+        <span class="art-date">WESAL · SPECIAL MOMENT</span>
+      </div>
     </div>
-    <div class="float f2">♡ رابط واحد يجمع أحبابك</div>
-  </div>
-</section>
+  </section>
 
-<section class="section" id="templates">
-
-  <div class="heading">
-    <div>
-      <small>اختر مناسبتك</small>
-      <h2>دعوتك تبدأ من <span>هنا</span></h2>
-      <p>اختر قالبك المفضل وابدأ التخصيص.</p>
+  <section class="section templates-section" id="templates">
+    <div class="section-heading">
+      <span class="eyebrow">اختر ما يناسب مناسبتك</span>
+      <h2>قوالب تصنع <span>الفرق</span></h2>
+      <p>مجموعة من التصاميم المميزة لتجعل دعوتك استثنائية.</p>
     </div>
-    <b id="count">6 تصاميم</b>
-  </div>
 
-  <div class="filters">
-    <button class="active" data-filter="all">الكل</button>
-    <button data-filter="wedding">زفاف وخطوبة</button>
-    <button data-filter="birthday">أعياد ميلاد</button>
-    <button data-filter="graduation">تخرج</button>
-    <input id="search" placeholder="ابحث عن تصميم...">
-  </div>
+    <div class="template-tools">
+      <input id="search" type="search" placeholder="ابحث عن قالب..." aria-label="البحث عن قالب">
+      <div class="filters">
+        <button type="button" class="active" data-filter="all">الكل</button>
+        <button type="button" data-filter="wedding">زفاف</button>
+        <button type="button" data-filter="engagement">خطوبة</button>
+        <button type="button" data-filter="birthday">عيد ميلاد</button>
+        <button type="button" data-filter="graduation">تخرج</button>
+        <button type="button" data-filter="family">مناسبات</button>
+      </div>
+    </div>
 
-  <div class="grid" id="grid">
+    <div class="template-count">عدد القوالب: <strong id="count">6</strong></div>
 
-    <article class="card" data-cat="wedding" data-name="ليلة عمر">
-      <div class="sample wedding">
-        <small>بكل حب ندعوكم</small>
-        <strong>ليلة<br><i>عُمر</i></strong>
-        <hr><b>سارة & أحمد</b>
-        <small>الجمعة · ٨ مساءً</small>
-      </div>
-      <div class="card-info">
-        <div><b>ليلة عُمر</b><small>قالب زفاف أنيق</small></div>
-        <button data-preview data-title="ليلة عُمر">معاينة ↗</button>
-      </div>
-    </article>
+    <div class="template-grid" id="grid">
+      <article class="card" data-cat="wedding" data-name="دعوة زفاف ملكية">
+        <div class="sample sample-gold"><span>WESAL</span><strong>دعوة زفاف</strong><em>بكل الحب ننتظركم</em><b>✦</b></div>
+        <div class="card-info"><div><h3>ليلة العمر</h3><p>تصميم زفاف أنيق</p></div><button type="button" data-preview data-title="ليلة العمر">معاينة</button></div>
+      </article>
 
-    <article class="card" data-cat="wedding" data-name="موعدنا فرحة">
-      <div class="sample engagement">
-        <small>يسعدنا دعوتكم</small>
-        <strong>موعدنا<br><i>فرحة</i></strong>
-        <hr><b>ليان & عمر</b>
-        <small>كونوا بالقرب</small>
-      </div>
-      <div class="card-info">
-        <div><b>موعدنا فرحة</b><small>قالب خطوبة ناعم</small></div>
-        <button data-preview data-title="موعدنا فرحة">معاينة ↗</button>
-      </div>
-    </article>
+      <article class="card" data-cat="engagement" data-name="دعوة خطوبة رومانسية">
+        <div class="sample sample-rose"><span>بكل الحب</span><strong>دعوة خطوبة</strong><em>بداية حكاية جميلة</em><b>♡</b></div>
+        <div class="card-info"><div><h3>بداية حكاية</h3><p>لمسة رومانسية ناعمة</p></div><button type="button" data-preview data-title="بداية حكاية">معاينة</button></div>
+      </article>
 
-    <article class="card" data-cat="birthday" data-name="يوم ميلادي">
-      <div class="sample birthday">
-        <small>IT'S MY BIRTHDAY</small>
-        <strong>يوم<br><i>ميلادي!</i></strong>
-        <hr><b>نحتفل معاً</b>
-        <small>بانتظاركم ♡</small>
-      </div>
-      <div class="card-info">
-        <div><b>يوم ميلادي</b><small>قالب عيد ميلاد</small></div>
-        <button data-preview data-title="يوم ميلادي">معاينة ↗</button>
-      </div>
-    </article>
+      <article class="card" data-cat="birthday" data-name="عيد ميلاد">
+        <div class="sample sample-purple"><span>IT'S YOUR DAY</span><strong>عيد ميلاد</strong><em>يوم مليء بالفرح</em><b>✧</b></div>
+        <div class="card-info"><div><h3>يوم مميز</h3><p>ألوان مليئة بالحياة</p></div><button type="button" data-preview data-title="يوم مميز">معاينة</button></div>
+      </article>
 
-    <article class="card" data-cat="graduation" data-name="خطوة نجاح">
-      <div class="sample graduation">
-        <small>بكل فخر وسعادة</small>
-        <strong>خطوة<br><i>نجاح</i></strong>
-        <hr><b>حفل تخرجي</b>
-        <small>شاركوني فرحتي</small>
-      </div>
-      <div class="card-info">
-        <div><b>خطوة نجاح</b><small>قالب تخرج عصري</small></div>
-        <button data-preview data-title="خطوة نجاح">معاينة ↗</button>
-      </div>
-    </article>
+      <article class="card" data-cat="graduation" data-name="دعوة تخرج">
+        <div class="sample sample-navy"><span>THE NEXT CHAPTER</span><strong>حفل تخرج</strong><em>ثمرة تعب وسنوات</em><b>✦</b></div>
+        <div class="card-info"><div><h3>ثمرة النجاح</h3><p>احتفال بإنجاز يستحق</p></div><button type="button" data-preview data-title="ثمرة النجاح">معاينة</button></div>
+      </article>
 
-    <article class="card" data-cat="birthday" data-name="لحظة سعادة">
-      <div class="sample happy">
-        <small>A SPECIAL DAY</small>
-        <strong>لحظة<br><i>سعادة</i></strong>
-        <hr><b>وجودكم يكمل فرحتي</b>
-        <small>نلتقي قريباً</small>
-      </div>
-      <div class="card-info">
-        <div><b>لحظة سعادة</b><small>قالب احتفال ملون</small></div>
-        <button data-preview data-title="لحظة سعادة">معاينة ↗</button>
-      </div>
-    </article>
+      <article class="card" data-cat="family" data-name="مناسبة عائلية">
+        <div class="sample sample-green"><span>أهلاً وسهلاً</span><strong>دعوة خاصة</strong><em>تجمعنا المحبة</em><b>❀</b></div>
+        <div class="card-info"><div><h3>لمة أحباب</h3><p>لأجمل اللقاءات</p></div><button type="button" data-preview data-title="لمة أحباب">معاينة</button></div>
+      </article>
 
-    <article class="card" data-cat="graduation" data-name="بداية جديدة">
-      <div class="sample fresh">
-        <small>THE NEXT CHAPTER</small>
-        <strong>بداية<br><i>جديدة</i></strong>
-        <hr><b>حفل التخرج</b>
-        <small>فصل جديد من الحكاية</small>
-      </div>
-      <div class="card-info">
-        <div><b>بداية جديدة</b><small>قالب تخرج راقٍ</small></div>
-        <button data-preview data-title="بداية جديدة">معاينة ↗</button>
-      </div>
-    </article>
+      <article class="card" data-cat="family" data-name="تهنئة وكرت رقمي">
+        <div class="sample sample-blue"><span>WITH LOVE</span><strong>تهنئة خاصة</strong><em>أجمل الأمنيات لكم</em><b>✧</b></div>
+        <div class="card-info"><div><h3>بكل المحبة</h3><p>كرت تهنئة مميز</p></div><button type="button" data-preview data-title="بكل المحبة">معاينة</button></div>
+      </article>
+    </div>
+    <p class="empty-state" id="emptyState" hidden>لم نعثر على قوالب مطابقة لبحثك.</p>
+  </section>
 
-  </div>
-</section>
-
-<!-- محرر الدعوات -->
-
-<section class="section" id="editor">
-  <div class="heading">
-    <div>
-      <small>مساحتك الإبداعية</small>
-      <h2>صمّم دعوتك <span>بنفسك</span></h2>
+  <section class="section editor-section" id="editor">
+    <div class="section-heading">
+      <span class="eyebrow">مساحتك الإبداعية</span>
+      <h2>صمم دعوتك <span>بنفسك</span></h2>
       <p>أدخل تفاصيل مناسبتك وشاهد التغييرات في المعاينة.</p>
     </div>
-  </div>
 
-  <div class="editor-box">
-    <div class="editor-form">
+    <div class="editor-box">
+      <div class="editor-form">
+        <label for="eventType">نوع المناسبة</label>
+        <select id="eventType">
+          <option value="دعوة خاصة">دعوة خاصة</option>
+          <option value="دعوة زفاف">زفاف</option>
+          <option value="دعوة خطوبة">خطوبة</option>
+          <option value="عيد ميلاد">عيد ميلاد</option>
+          <option value="حفل تخرج">تخرج</option>
+          <option value="مناسبة عائلية">مناسبة عائلية</option>
+          <option value="تهنئة خاصة">تهنئة</option>
+        </select>
 
-      <label for="eventType">نوع المناسبة</label>
-      <select id="eventType">
-        <option>حفل زفاف</option>
-        <option>خطوبة</option>
-        <option>عيد ميلاد</option>
-        <option>تخرج</option>
-        <option>مناسبة أخرى</option>
-      </select>
+        <label for="personName">الأسماء أو اسم صاحب المناسبة</label>
+        <input id="personName" type="text" placeholder="مثلاً: أحمد ونور">
 
-      <label for="personName">الأسماء أو اسم صاحب المناسبة</label>
-      <input id="personName" placeholder="مثال: أحمد وسارة">
+        <label for="eventDate">تاريخ المناسبة</label>
+        <input id="eventDate" type="date">
 
-      <label for="eventDate">تاريخ المناسبة</label>
-      <input id="eventDate" type="date">
+        <label for="eventTime">وقت المناسبة</label>
+        <input id="eventTime" type="time">
 
-      <label for="eventTime">وقت المناسبة</label>
-      <input id="eventTime" type="time">
+        <label for="eventPlace">مكان المناسبة</label>
+        <input id="eventPlace" type="text" placeholder="مثلاً: قاعة الأمير">
 
-      <label for="eventPlace">مكان المناسبة</label>
-      <input id="eventPlace" placeholder="اسم القاعة أو المكان">
+        <label for="eventMessage">رسالة الدعوة</label>
+        <textarea id="eventMessage" rows="3" placeholder="يسعدنا حضوركم ومشاركتنا فرحتنا"></textarea>
 
-      <label for="eventMessage">رسالة الدعوة</label>
-      <textarea id="eventMessage" rows="3" placeholder="يسعدنا حضوركم ومشاركتنا فرحتنا"></textarea>
+        <label for="eventPhoto">صورة المناسبة (اختياري)</label>
+        <input id="eventPhoto" type="file" accept="image/*">
 
-      <label for="eventPhoto">صورة المناسبة (اختياري)</label>
-      <input id="eventPhoto" type="file" accept="image/*">
+        <button type="button" class="btn primary full" id="updatePreview">تحديث المعاينة</button>
+      </div>
 
-      <button class="primary" id="updatePreview" type="button">
-        تحديث المعاينة
-      </button>
-
-    </div>
-
-    <div class="editor-preview">
-      <small>معاينة دعوتك</small>
-      <div class="sample wedding" id="liveInvitation">
-        <small id="previewType">بكل حب ندعوكم</small>
-        <strong>دعوة<br><i>خاصة</i></strong>
-        <hr>
-        <b id="previewName">اسم صاحب المناسبة</b>
-        <small id="previewDate">التاريخ والوقت</small>
-        <small id="previewPlace">مكان المناسبة</small>
-        <p id="previewMessage">يسعدنا حضوركم ومشاركتنا فرحتنا</p>
-        <img id="previewPhoto" alt="صورة المناسبة" hidden style="max-width:100%;border-radius:12px">
+      <div class="editor-preview">
+        <div class="preview-label">✦ معاينة دعوتك ✦</div>
+        <div id="liveInvitation">
+          <span class="invitation-top">بكل الحب ندعوكم</span>
+          <h3 id="previewType">دعوة خاصة</h3>
+          <div class="invitation-divider">✦ ✦ ✦</div>
+          <h2 id="previewName">اسم صاحب المناسبة</h2>
+          <img id="previewPhoto" alt="صورة المناسبة" hidden>
+          <p class="preview-caption">يشرفنا حضوركم ومشاركتنا هذه اللحظة الجميلة</p>
+          <div class="invitation-details">
+            <p id="previewDate">سيتم تحديد الموعد</p>
+            <p id="previewPlace">مكان المناسبة</p>
+          </div>
+          <p id="previewMessage">يسعدنا حضوركم ومشاركتنا فرحتنا</p>
+          <span class="invitation-bottom">WESAL · WITH LOVE</span>
+        </div>
+        <p class="preview-hint">هذه معاينة أولية لتصميم دعوتك.</p>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- الطلب والدفع -->
-
-<section class="section" id="order">
-  <div class="heading">
-    <div>
-      <small>الخطوة الأخيرة</small>
-      <h2>اطلب دعوتك <span>الآن</span></h2>
-      <p>بعد تجهيز التصميم، يمكنك إرسال طلبك للمراجعة.</p>
+  <section class="section how-section" id="how">
+    <div class="section-heading">
+      <span class="eyebrow">بكل سهولة</span>
+      <h2>كيف تعمل <span>وِصال؟</span></h2>
+      <p>ثلاث خطوات بسيطة لتجهيز دعوتك.</p>
     </div>
-  </div>
+    <div class="steps">
+      <div class="step"><span>01</span><h3>اختر قالبك</h3><p>تصفح التصاميم واختر ما يناسب مناسبتك.</p></div>
+      <div class="step"><span>02</span><h3>خصص دعوتك</h3><p>أضف الأسماء والتاريخ والمكان والرسالة.</p></div>
+      <div class="step"><span>03</span><h3>أرسل طلبك</h3><p>اختر الباقة وأرسل بيانات طلبك للمراجعة.</p></div>
+    </div>
+  </section>
 
-  <div class="editor-box">
-    <div class="editor-form">
+  <section class="section order-section" id="order">
+    <div class="section-heading">
+      <span class="eyebrow">الخطوة الأخيرة</span>
+      <h2>اطلب دعوتك <span>الآن</span></h2>
+      <p>بعد تجهيز التصميم، يمكنك تقديم طلبك لمراجعته.</p>
+    </div>
 
+    <form class="order-box" id="orderForm">
       <label for="customerName">اسم العميل</label>
-      <input id="customerName" placeholder="الاسم الكامل">
+      <input id="customerName" type="text" placeholder="الاسم الكامل" required>
 
       <label for="customerPhone">رقم الهاتف أو واتساب</label>
-      <input id="customerPhone" type="tel" placeholder="رقم التواصل">
+      <input id="customerPhone" type="tel" placeholder="رقم التواصل" required>
 
       <label for="package">اختر الباقة</label>
-      <select id="package">
-        <option value="5">الباقة الأساسية - 5 دولار</option>
-        <option value="10">الباقة التفاعلية - 10 دولار</option>
-        <option value="20">باقة VIP - 20 دولار</option>
+      <select id="package" required>
+        <option value="">اختر الباقة</option>
+        <option value="الباقة الأساسية">الباقة الأساسية</option>
+        <option value="الباقة المميزة">الباقة المميزة</option>
+        <option value="الباقة الملكية">الباقة الملكية</option>
       </select>
 
-      <p>الدفع في النسخة الأولى سيكون بتحويل يدوي إلى بنك فلسطين، ثم إرسال إشعار الدفع لمراجعته.</p>
+      <div class="payment-note">
+        <strong>طريقة الدفع الحالية</strong>
+        <p>الدفع اليدوي عبر بنك فلسطين. ستظهر تفاصيل التحويل بعد اعتماد بيانات الدفع في المنصة.</p>
+      </div>
 
       <label for="paymentReceipt">صورة إشعار الدفع</label>
-      <input id="paymentReceipt" type="file" accept="image/*">
+      <input id="paymentReceipt" type="file" accept="image/*,.pdf" required>
 
-      <button class="primary" id="submitOrder" type="button">
-        إرسال الطلب
-      </button>
-
-      <p id="orderMessage" aria-live="polite"></p>
-
-    </div>
-  </div>
-</section>
-
-<section class="how" id="how">
-  <div>
-    <small>بكل بساطة</small>
-    <h2>من الفكرة إلى<br><span>رابط دعوتك.</span></h2>
-    <p>اختر التصميم، أضف التفاصيل، ثم شارك فرحتك.</p>
-    <a class="primary" href="#templates">ابدأ الآن ←</a>
-  </div>
-
-  <div class="steps">
-    <article><b>01</b><div><strong>اختر التصميم</strong><p>تصفح القوالب واختر المناسب.</p></div></article>
-    <article><b>02</b><div><strong>أضف تفاصيلك</strong><p>اكتب الأسماء والتاريخ والمكان.</p></div></article>
-    <article><b>03</b><div><strong>شارك فرحتك</strong><p>استلم رابط دعوتك بعد تجهيز الطلب.</p></div></article>
-  </div>
-</section>
-
-<section class="features" id="features">
-  <small>تفاصيل تفرق</small>
-  <h2>أكثر من مجرد <span>بطاقة.</span></h2>
-
-  <div class="feature-grid">
-    <article><b>♡</b><strong>تصاميم تعبّر عنك</strong><p>قوالب متنوعة تناسب مناسبتك.</p></article>
-    <article><b>↗</b><strong>مشاركة سهلة</strong><p>دعوتك مصممة لتصل إلى ضيوفك.</p></article>
-    <article><b>✦</b><strong>تجربة تفاعلية</strong><p>تفاصيل تضيف للدعوة روحاً خاصة.</p></article>
-  </div>
-</section>
-
-<section class="cta">
-  <small>لحظتك تستاهل</small>
-  <h2>جاهز تصنع دعوة<br>ما تشبه إلا مناسبتك؟</h2>
-  <a class="white-button" href="#templates">تصفح الدعوات الآن ←</a>
-</section>
-
+      <button type="submit" class="btn primary full">إرسال الطلب للمراجعة</button>
+      <p id="orderMessage" class="form-message" role="status"></p>
+      <p class="small-note">لن يتم تنفيذ تحويل مالي أو إرسال الطلب فعلياً من هذه النسخة التجريبية.</p>
+    </form>
+  </section>
 </main>
 
-<footer>
-  <a class="brand" href="#"><span class="mark">و</span> وِصال<span class="dot">.</span></a>
+<footer class="footer">
+  <a href="#home" class="brand footer-brand"><span class="brand-mark">و</span><span>وِصال <small>WESAL</small></span></a>
   <p>كل مناسبة تبدأ بدعوة.. وكل دعوة تصنع ذكرى.</p>
-  <small>© 2026 وِصال — جميع الحقوق محفوظة</small>
+  <span>© 2026 WESAL · جميع الحقوق محفوظة</span>
 </footer>
 
-<!-- نافذة المعاينة -->
-
 <div class="modal" id="modal" aria-hidden="true">
-  <div class="shade" data-close></div>
-  <div class="dialog">
-    <button class="close" data-close>×</button>
-    <small>معاينة القالب</small>
-    <h2 id="modalTitle">معاينة الدعوة</h2>
-    <div class="modal-card" id="modalCard"></div>
-    <button class="primary" id="choose" type="button">
-      تخصيص هذا التصميم
-    </button>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button type="button" class="modal-close" data-close aria-label="إغلاق">×</button>
+    <span class="eyebrow">معاينة القالب</span>
+    <h2 id="modalTitle">قالب الدعوة</h2>
+    <div class="modal-card" id="modalCard">
+      <span>WESAL</span>
+      <strong>دعوة خاصة</strong>
+      <p>بكل الحب ننتظركم</p>
+      <b>✦</b>
+    </div>
+    <button type="button" class="btn primary full" id="choose">اختيار هذا القالب</button>
   </div>
 </div>
 
