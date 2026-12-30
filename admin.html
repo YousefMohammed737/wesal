@@ -28,6 +28,19 @@
     .tab-btn.active { background: linear-gradient(125deg, #c69a43, #ecd08d); color: #191208; border-color: transparent; }
     .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 20px; margin-bottom: 16px; }
     .panel-title { font-size: 16.5px; font-weight: 900; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; color: var(--gold-b); }
+    .sec-divider {
+      font-size: 12px; font-weight: 800; color: var(--gold-b);
+      padding: 6px 12px; border-radius: 10px;
+      background: rgba(212,175,98,.08); border: 1px solid rgba(212,175,98,.2);
+      margin-top: 4px;
+    }
+    .occasion-banner {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      padding: 10px 14px; border-radius: 12px;
+      background: linear-gradient(125deg, rgba(212,175,98,.16), rgba(212,175,98,.05));
+      border: 1px solid rgba(212,175,98,.38);
+      font-size: 12.5px; font-weight: 800; color: var(--ivory);
+    }
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 7px 13px; border-radius: 10px; font-size: 12px; font-weight: 800; }
     .btn-gold { background: linear-gradient(125deg, #c69a43, #ecd08d); color: #191208; }
     .btn-soft { background: var(--surface-2); color: var(--ivory); border: 1px solid rgba(255,255,255,.1); }
@@ -38,6 +51,7 @@
     .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; }
     .field label { display: block; font-size: 11.5px; font-weight: 800; color: var(--muted); margin-bottom: 3px; }
     .field input, .field select, .field textarea { width: 100%; padding: 9px 12px; border-radius: 10px; background: var(--surface-2); border: 1px solid rgba(212,175,98,.18); color: var(--ivory); font-size: 13px; outline: none; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--gold); }
     .upload-box { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; background: #14110e; border: 1px dashed var(--line); border-radius: 10px; padding: 7px 10px; }
     .up-lbl { padding: 5px 11px; border-radius: 8px; background: rgba(212,175,98,.15); color: var(--gold-b); font-size: 11.5px; font-weight: 800; cursor: pointer; }
     .status-msg { font-size: 12.5px; font-weight: 800; color: var(--gold-b); min-height: 20px; text-align: center; margin-top: 6px; }
@@ -140,43 +154,140 @@
       <div class="tpl-grid" id="tplsList"></div>
     </section>
 
+    <!-- ===== SMART DYNAMIC INVITATIONS TAB ===== -->
     <section class="panel" id="invitesTab" hidden>
       <div class="panel-title"><span id="iHead">إنشاء دعوة جديدة</span><button type="button" class="btn btn-soft" id="resetI">تفريغ</button></div>
+
       <form class="form-grid" id="invForm" style="margin-bottom:20px;">
         <input type="hidden" id="editIid">
-        <div class="row-3">
-          <div class="field"><label>الرابط القصير (إنجليزي)</label><input type="text" id="fSlug" required placeholder="hassan-amira"></div>
-          <div class="field"><label>ستايل الدعوة</label><select id="fStyle"><option value="black-gold">الأسود والذهبي (ظرف وختم شمعي)</option><option value="ivory-collage">الكولاج العاجي والبرونزي (أسطوانة + تقويم + دانتيل)</option></select></div>
-          <div class="field"><label>نوع المناسبة</label><select id="fType"><option value="دعوة زفاف">دعوة زفاف</option><option value="دعوة خطوبة">دعوة خطوبة</option><option value="حفل تخرج">حفل تخرج</option><option value="عيد ميلاد">عيد ميلاد</option><option value="مناسبة عائلية">مناسبة عائلية</option><option value="دعوة خاصة">دعوة خاصة</option></select></div>
+
+        <div class="occasion-banner" id="occBanner">
+          <span id="occBannerText">💍 الآن تعبّئ نموذج: دعوة زفاف — تتغير الحقول والآيات تلقائياً عند تغيير نوع المناسبة</span>
+          <button type="button" class="btn btn-soft" id="fillDefaultsBtn" style="font-size:11px;">تعبئة النصوص المقترحة ✦</button>
         </div>
+
+        <div class="sec-divider">1. نوع المناسبة والستايل والرابط</div>
         <div class="row-3">
-          <div class="field"><label>الأسماء بالعربي</label><input type="text" id="fNames" required placeholder="حسن & أميرة"></div>
-          <div class="field"><label>الأسماء بالإنجليزي</label><input type="text" id="fNamesEn" placeholder="Hassan & Amira"></div>
-          <div class="field"><label>حرف/حروف الختم</label><input type="text" id="fInit" maxlength="6" placeholder="ح" value="م & س"></div>
+          <div class="field">
+            <label for="fType">نوع المناسبة (يغيّر كل الحقول تلقائياً)</label>
+            <select id="fType">
+              <option value="دعوة زفاف">💍 دعوة زفاف</option>
+              <option value="دعوة خطوبة">💐 دعوة خطوبة</option>
+              <option value="حفل تخرج">🎓 حفل تخرج</option>
+              <option value="عيد ميلاد">🎂 عيد ميلاد</option>
+              <option value="مناسبة عائلية">✨ مناسبة عائلية</option>
+              <option value="دعوة خاصة">✦ دعوة خاصة</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fStyle">ستايل الواجهة</label>
+            <select id="fStyle">
+              <option value="black-gold">الأسود والذهبي (ظرف وختم شمعي)</option>
+              <option value="ivory-collage">الكولاج العاجي والبرونزي (أسطوانة + تقويم)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fSlug">اسم الرابط القصير (إنجليزي بدون مسافات)</label>
+            <input type="text" id="fSlug" required placeholder="ahmad-noor">
+          </div>
         </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="fFont">خط الأسماء داخل الدعوة</label>
+            <select id="fFont">
+              <option value="amiri" selected>أميري كلاسيكي فاخر (الأوضح قراءة)</option>
+              <option value="ruqaa">خط الرقعة الأصيل</option>
+              <option value="cairo">كايرو عصري أنيق</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fTheme">لون الخلفية الإضافي</label>
+            <select id="fTheme">
+              <option value="black-gold" selected>أسود وذهبي ملكي</option>
+              <option value="navy">كحلي وذهبي</option>
+              <option value="emerald">زمردي وذهبي</option>
+              <option value="rose">برونزي وردي دافئ</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="sec-divider" id="secNamesTitle">2. الأسماء والختم</div>
         <div class="row-3">
-          <div class="field"><label>التاريخ</label><input type="date" id="fDate"></div>
-          <div class="field"><label>الوقت</label><input type="time" id="fTime" value="19:30"></div>
-          <div class="field"><label>اسم القاعة</label><input type="text" id="fPlace" required placeholder="صالة روان"></div>
+          <div class="field"><label id="lblNames" for="fNames">أسماء العروسين بالعربي</label><input type="text" id="fNames" required placeholder="خلود & أحمد"></div>
+          <div class="field"><label id="lblNamesEn" for="fNamesEn">الأسماء بالإنجليزي (اختياري)</label><input type="text" id="fNamesEn" placeholder="Ahmad & Ola"></div>
+          <div class="field"><label id="lblInit" for="fInit">حروف الختم الشمعي</label><input type="text" id="fInit" maxlength="6" placeholder="A & O" value="و"></div>
+        </div>
+
+        <div class="sec-divider">3. الآية القرآنية أو عبارة الافتتاح والترحيب</div>
+        <div class="row-2">
+          <div class="field">
+            <label for="fVersePreset">اختيار جاهز (يتغير تلقائياً حسب نوع المناسبة)</label>
+            <select id="fVersePreset"></select>
+          </div>
+          <div class="field">
+            <label for="fGreeting">جملة الترحيب والدعوة</label>
+            <input type="text" id="fGreeting" placeholder="يتشرفان بدعوتكم لحضور...">
+          </div>
+        </div>
+        <div class="field">
+          <label for="fVerse">نص الآية القرآنية / الدعاء (يمكنك تعديله يدوياً أو تركه فارغاً لإخفائه)</label>
+          <textarea id="fVerse" rows="2"></textarea>
+        </div>
+
+        <!-- DYNAMIC OCCASION-SPECIFIC FIELDS -->
+        <div class="sec-divider" id="secOccTitle">4. تفاصيل خاصة بحفل الزفاف</div>
+
+        <!-- Group A: Wedding / Engagement -->
+        <div class="row-2" id="grpWedding">
+          <div class="field"><label id="lblHostR" for="fHostR">أهل العريس</label><textarea id="fHostR" rows="2" placeholder="عائلة ...&#10;السيد ... (أبو ...)"></textarea></div>
+          <div class="field"><label id="lblHostL" for="fHostL">أهل العروس</label><textarea id="fHostL" rows="2" placeholder="عائلة ...&#10;السيد ... (أبو ...)"></textarea></div>
+        </div>
+
+        <!-- Group B: Graduation -->
+        <div class="row-3" id="grpGrad" hidden>
+          <div class="field"><label for="gDegree">الدرجة العلمية</label><input type="text" id="gDegree" placeholder="بكالوريوس / ماجستير / توجيهي"></div>
+          <div class="field"><label for="gMajor">الكلية / التخصص</label><input type="text" id="gMajor" placeholder="تكنولوجيا الوسائط المتعددة"></div>
+          <div class="field"><label for="gUni">الجامعة / المدرسة والدفعة</label><input type="text" id="gUni" placeholder="الكلية الجامعية — دفعة 2027"></div>
+        </div>
+
+        <!-- Group C: Birthday -->
+        <div class="row-3" id="grpBday" hidden>
+          <div class="field"><label for="bAge">العمر / السنة الجديدة</label><input type="text" id="bAge" placeholder="مثلاً: 5 سنوات أو العام الـ 20"></div>
+          <div class="field"><label for="bHost">الدعوة من (الأهل / المنظم)</label><input type="text" id="bHost" placeholder="عائلة أبو آدم"></div>
+          <div class="field"><label for="bTheme">ثيم الحفل / اللبس المقترح</label><input type="text" id="bTheme" placeholder="ذهبي وأبيض / ملابس مريحة"></div>
+        </div>
+
+        <!-- Group D: Family / Special -->
+        <div class="row-2" id="grpFamily" hidden>
+          <div class="field"><label id="lblFamHost" for="famHost">الداعي / المستضيف</label><input type="text" id="famHost" placeholder="عائلة القهوجي"></div>
+          <div class="field"><label id="lblFamKind" for="famKind">نوع التجمّع / تفاصيل</label><input type="text" id="famKind" placeholder="عشاء عائلي / استقبال / أمسية"></div>
+        </div>
+
+        <div class="sec-divider">5. الموعد والمكان والخريطة</div>
+        <div class="row-3">
+          <div class="field"><label for="fDate">التاريخ</label><input type="date" id="fDate"></div>
+          <div class="field"><label for="fTime">الوقت</label><input type="time" id="fTime" value="19:30"></div>
+          <div class="field"><label id="lblPlace" for="fPlace">اسم القاعة</label><input type="text" id="fPlace" required placeholder="قاعة ليلة العمر"></div>
         </div>
         <div class="row-2">
-          <div class="field"><label>العنوان التفصيلي</label><input type="text" id="fAddr" placeholder="نابلس - شارع رفيديا"></div>
-          <div class="field"><label>رابط خرائط جوجل (اختياري)</label><input type="url" id="fMap" placeholder="https://maps.google.com/..."></div>
-        </div>
-        <div class="row-2">
-          <div class="field"><label>اسم أهل العريس / الطرف الأول (للكولاج)</label><textarea id="fHostR" rows="2" placeholder="السيد سعيد أحمد&#10;(أبو أنس)"></textarea></div>
-          <div class="field"><label>اسم أهل العروس / الطرف الثاني (للكولاج)</label><textarea id="fHostL" rows="2" placeholder="السيد خالد المغني&#10;(أبو يوسف)"></textarea></div>
-        </div>
-        <div class="row-2">
-          <div class="field"><label>عبارة ختامية / اقتباس</label><input type="text" id="fMsg" value="بحضوركم تكتمل فرحتنا"></div>
-          <div class="field"><label>ملاحظة (مثل: يمنع التصوير)</label><input type="text" id="fNote" placeholder="لعدم الإحراج يمنع التصوير منعاً باتاً"></div>
+          <div class="field"><label for="fAddr">العنوان التفصيلي</label><input type="text" id="fAddr" placeholder="غزة - خانيونس / نابلس - رفيديا"></div>
+          <div class="field"><label for="fMap">رابط خرائط جوجل (اختياري)</label><input type="url" id="fMap" placeholder="https://maps.google.com/..."></div>
         </div>
         <div class="row-3">
-          <div class="field"><label>صورة العروسين (رفع مباشر)</label><div class="upload-box"><label class="up-lbl">📷 رفع<input type="file" id="fPFile" accept="image/*" hidden></label><span id="fPHint" style="font-size:11px;color:var(--gold-b);"></span></div><input type="text" id="fPhoto" placeholder="أو رابط مباشر" style="margin-top:4px;"></div>
-          <div class="field"><label>صورة القاعة/القصر (رفع مباشر)</label><div class="upload-box"><label class="up-lbl">📷 رفع<input type="file" id="fVFile" accept="image/*" hidden></label><span id="fVHint" style="font-size:11px;color:var(--gold-b);"></span></div><input type="text" id="fVenueImg" placeholder="أو رابط مباشر" style="margin-top:4px;"></div>
-          <div class="field"><label>الموسيقى MP3 (رفع مباشر)</label><div class="upload-box"><label class="up-lbl">🎵 MP3<input type="file" id="fMFile" accept="audio/*,.mp3,.m4a,.wav" hidden></label><button type="button" class="btn-soft" id="btnSoftP" style="padding:4px 8px;border-radius:7px;font-size:10.5px;">هادئة</button><button type="button" class="btn-soft" id="btnNoM" style="padding:4px 8px;border-radius:7px;font-size:10.5px;">بدون</button><span id="fMHint" style="font-size:11px;color:var(--gold-b);"></span></div><input type="text" id="fMusic" value="soft-piano" style="margin-top:4px;"></div>
+          <div class="field"><label for="fMsg">عبارة الختام</label><input type="text" id="fMsg" value="بحضوركم تكتمل فرحتنا"></div>
+          <div class="field"><label for="fQuote">اقتباس جميل (اختياري)</label><input type="text" id="fQuote" placeholder="سطر شعري أو حكمة قصيرة"></div>
+          <div class="field"><label id="lblNote" for="fNote">ملاحظة للضيوف (اختياري)</label><input type="text" id="fNote" placeholder="لعدم الإحراج يمنع التصوير منعاً باتاً"></div>
         </div>
-        <button type="submit" class="btn btn-gold" style="padding:11px;">حفظ ونشر الدعوة ونسخ رابطها ✦</button>
+
+        <div class="sec-divider">6. الصور والموسيقى (رفع مباشر من الجوال)</div>
+        <div class="row-3">
+          <div class="field"><label id="lblPhoto">صورة العروسين (اختياري)</label><div class="upload-box"><label class="up-lbl">📷 رفع<input type="file" id="fPFile" accept="image/*" hidden></label><span id="fPHint" style="font-size:11px;color:var(--gold-b);"></span></div><input type="text" id="fPhoto" placeholder="أو رابط مباشر" style="margin-top:4px;"></div>
+          <div class="field"><label id="lblVenueImg">صورة القاعة (اختياري)</label><div class="upload-box"><label class="up-lbl">📷 رفع<input type="file" id="fVFile" accept="image/*" hidden></label><span id="fVHint" style="font-size:11px;color:var(--gold-b);"></span></div><input type="text" id="fVenueImg" placeholder="أو رابط مباشر" style="margin-top:4px;"></div>
+          <div class="field"><label>الموسيقى MP3</label><div class="upload-box"><label class="up-lbl">🎵 MP3<input type="file" id="fMFile" accept="audio/*,.mp3,.m4a,.wav" hidden></label><button type="button" class="btn-soft" id="btnSoftP" style="padding:4px 8px;border-radius:7px;font-size:10.5px;">هادئة</button><button type="button" class="btn-soft" id="btnNoM" style="padding:4px 8px;border-radius:7px;font-size:10.5px;">بدون</button><span id="fMHint" style="font-size:11px;color:var(--gold-b);"></span></div><input type="text" id="fMusic" value="soft-piano" style="margin-top:4px;"></div>
+        </div>
+
+        <button type="submit" class="btn btn-gold" style="padding:12px;">حفظ ونشر الدعوة ونسخ رابطها ✦</button>
         <div class="status-msg" id="invMsg"></div>
       </form>
       <div class="items-grid" id="invsList"></div>
@@ -195,6 +306,258 @@
     const CFG = (typeof WESAL_CONFIG !== "undefined" && WESAL_CONFIG) ? WESAL_CONFIG : FB;
     const BK = CFG.STORAGE_BUCKET || "wesal-media";
     const db = (typeof sb !== "undefined" && sb) ? sb : (window.supabase ? window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_KEY) : null);
+
+    // ===== Occasion Configurations (Smart Dynamic Form + Accurate Quranic Verses) =====
+    const OCC_CFG = {
+      "دعوة زفاف": {
+        group: "wedding", icon: "💍",
+        banner: "الآن تعبّئ نموذج: دعوة زفاف",
+        secNames: "2. أسماء العروسين والختم",
+        lblNames: "أسماء العروسين بالعربي", phNames: "خلود & أحمد",
+        lblNamesEn: "الأسماء بالإنجليزي", phNamesEn: "Ahmad & Ola",
+        lblInit: "حروف الختم الشمعي", phInit: "A & O",
+        secOcc: "4. أهل العروسين",
+        lblHostR: "أهل العريس", lblHostL: "أهل العروس",
+        lblPlace: "اسم القاعة", phPlace: "قاعة ليلة العمر",
+        lblNote: "ملاحظة (مثل: يمنع التصوير)", phNote: "لعدم الإحراج يمنع التصوير منعاً باتاً",
+        lblPhoto: "صورة العروسين (اختياري)", lblVenueImg: "صورة القاعة (اختياري)",
+        greeting: "يتشرفان بدعوتكم لحضور حفل زفاف نجليهما",
+        closing: "بحضوركم تكتمل فرحتنا",
+        quote: "إنّ الله قد خلق لكلّ روح روحاً، تجلوها وتدنيها كما يشاء وتُتمّ بها بهجتها.",
+        verses: [
+          "﴿وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُمْ مِنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً﴾",
+          "﴿رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا﴾",
+          "بَارَكَ اللَّهُ لَهُمَا وَبَارَكَ عَلَيْهِمَا وَجَمَعَ بَيْنَهُمَا فِي خَيْرٍ",
+          "﴿وَأَلَّفَ بَيْنَ قُلُوبِهِمْ﴾",
+          "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ",
+          "بدون"
+        ]
+      },
+      "دعوة خطوبة": {
+        group: "wedding", icon: "💐",
+        banner: "الآن تعبّئ نموذج: دعوة خطوبة",
+        secNames: "2. أسماء الخطيبين والختم",
+        lblNames: "أسماء الخطيبين بالعربي", phNames: "يوسف & سارة",
+        lblNamesEn: "الأسماء بالإنجليزي", phNamesEn: "Yousef & Sara",
+        lblInit: "حروف الختم الشمعي", phInit: "Y & S",
+        secOcc: "4. أهل الخطيبين",
+        lblHostR: "أهل الخطيب", lblHostL: "أهل الخطيبة",
+        lblPlace: "اسم الصالة / المكان", phPlace: "صالة الروز الذهبي",
+        lblNote: "ملاحظة للضيوف", phNote: "حضوركم يسعدنا ويُبارك خطوتنا الأولى",
+        lblPhoto: "صورة الخطيبين (اختياري)", lblVenueImg: "صورة الصالة (اختياري)",
+        greeting: "يتشرفان بدعوتكم لمشاركتهما فرحة خطوبة نجليهما",
+        closing: "تكتمل فرحتنا بحضوركم",
+        quote: "بداية حكاية جميلة نكتب سطرها الأول بوجود أغلى الأحباب.",
+        verses: [
+          "بَارَكَ اللَّهُ لَهُمَا وَبَارَكَ عَلَيْهِمَا وَجَمَعَ بَيْنَهُمَا فِي خَيْرٍ",
+          "﴿وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُمْ مِنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً﴾",
+          "﴿وَأَلَّفَ بَيْنَ قُلُوبِهِمْ﴾",
+          "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ",
+          "بدون"
+        ]
+      },
+      "حفل تخرج": {
+        group: "grad", icon: "🎓",
+        banner: "الآن تعبّئ نموذج: حفل تخرج (ظهرت حقول التخصص والجامعة والدرجة العلمية)",
+        secNames: "2. اسم الخريج / الخريجة والختم",
+        lblNames: "اسم الخريج / الخريجة بالعربي", phNames: "يوسف القهوجي",
+        lblNamesEn: "الاسم بالإنجليزي (اختياري)", phNamesEn: "Yousef AlQahwaji",
+        lblInit: "حرف الختم أو سنة التخرج", phInit: "2027",
+        secOcc: "4. بيانات التخرج (تظهر في بطاقة الدعوة)",
+        lblPlace: "مكان حفل التخرج", phPlace: "القاعة الكبرى للاحتفالات",
+        lblNote: "ملاحظة (الزي الرسمي / الأطفال)", phNote: "يسعدني حضوركم ومشاركتي صور التخرج",
+        lblPhoto: "صورة الخريج / الخريجة (اختياري)", lblVenueImg: "صورة القاعة أو الجامعة (اختياري)",
+        greeting: "بعد سنوات من الجدّ والطموح، يسعدني دعوتكم لمشاركتي فرحة التخرج",
+        closing: "وجودكم يُضاعف فرحة الإنجاز",
+        quote: "تُطوى صفحات التعب، وتُفتح أبواب الحلم والأمل ببداية رحلة جديدة.",
+        verses: [
+          "﴿يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ﴾",
+          "﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾",
+          "﴿وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ ۚ عَلَيْهِ تَوَكَّلْتُ وَإِلَيْهِ أُنِيبُ﴾",
+          "﴿وَآخِرُ دَعْوَاهُمْ أَنِ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ﴾",
+          "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ",
+          "بدون"
+        ]
+      },
+      "عيد ميلاد": {
+        group: "bday", icon: "🎂",
+        banner: "الآن تعبّئ نموذج: عيد ميلاد (ظهرت حقول العمر وثيم الحفل والداعي)",
+        secNames: "2. اسم صاحب / صاحبة عيد الميلاد",
+        lblNames: "اسم صاحب / صاحبة عيد الميلاد", phNames: "آدم",
+        lblNamesEn: "الاسم بالإنجليزي (اختياري)", phNamesEn: "Adam",
+        lblInit: "العمر أو الحرف الأول", phInit: "5",
+        secOcc: "4. تفاصيل حفلة عيد الميلاد",
+        lblPlace: "مكان الحفلة", phPlace: "حديقة الياسمين / منزل العائلة",
+        lblNote: "ملاحظة ممتعة للضيوف", phNote: "شاركونا اللعب والضحك وتقطيع الكيكة!",
+        lblPhoto: "صورة صاحب عيد الميلاد (اختياري)", lblVenueImg: "صورة المكان / الكيكة (اختياري)",
+        greeting: "انضموا إلينا لنحتفل معاً بعيد ميلاد",
+        closing: "كل عام وأنت بألف خير — ننتظركم!",
+        quote: "سنة جديدة تشرق بالضحك والأمنيات الجميلة في صحبة من نحب.",
+        verses: [
+          "بِسْمِ اللَّهِ، مَا شَاءَ اللَّهُ، لَا قُوَّةَ إِلَّا بِاللَّهِ",
+          "اللَّهُمَّ بَارِكْ فِي عُمُرِهِ وَارْزُقْهُ السَّعَادَةَ وَالتَّوْفِيقَ",
+          "اللَّهُمَّ بَارِكْ فِي عُمُرِهَا وَارْزُقْهَا السَّعَادَةَ وَالتَّوْفِيقَ",
+          "عَامٌ جَدِيدٌ يَزْهَرُ بِالْفَرَحِ وَالضَّحِكِ وَالذِّكْرَيَاتِ الْجَمِيلَةِ",
+          "بدون"
+        ]
+      },
+      "مناسبة عائلية": {
+        group: "family", icon: "✨",
+        banner: "الآن تعبّئ نموذج: مناسبة عائلية",
+        secNames: "2. عنوان المناسبة / اسم العائلة",
+        lblNames: "عنوان المناسبة أو العائلة", phNames: "لمة عائلة القهوجي",
+        lblNamesEn: "العنوان بالإنجليزي (اختياري)", phNamesEn: "Family Gathering",
+        lblInit: "حرف الختم", phInit: "ق",
+        secOcc: "4. تفاصيل التجمّع العائلي",
+        lblFamHost: "الداعي / المستضيف", lblFamKind: "نوع التجمّع (عشاء / استقبال / غداء)",
+        lblPlace: "مكان التجمّع / الديوان", phPlace: "ديوان العائلة",
+        lblNote: "ملاحظة (موعد العشاء / الضيافة)", phNote: "تُقدّم الضيافة والعشاء الساعة 8 مساءً",
+        lblPhoto: "صورة مناسبة (اختياري)", lblVenueImg: "صورة المكان (اختياري)",
+        greeting: "تتشرف العائلة بدعوتكم لحضور هذه الأمسية المباركة",
+        closing: "أهلاً وسهلاً بالأحباب",
+        quote: "تجمعنا المحبة والود في لحظات دافئة تبقى في الذاكرة.",
+        verses: [
+          "﴿ادْخُلُوهَا بِسَلَامٍ آمِنِينَ﴾",
+          "﴿قُلْ بِفَضْلِ اللَّهِ وَبِرَحْمَتِهِ فَبِذَٰلِكَ فَلْيَفْرَحُوا﴾",
+          "﴿رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ الَّتِي أَنْعَمْتَ عَلَيَّ وَعَلَىٰ وَالِدَيَّ﴾",
+          "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ",
+          "بدون"
+        ]
+      },
+      "دعوة خاصة": {
+        group: "family", icon: "✦",
+        banner: "الآن تعبّئ نموذج: دعوة خاصة",
+        secNames: "2. عنوان الدعوة والختم",
+        lblNames: "العنوان / الأسماء بالعربي", phNames: "أمسية خاصة",
+        lblNamesEn: "العنوان بالإنجليزي (اختياري)", phNamesEn: "Special Event",
+        lblInit: "حرف الختم", phInit: "و",
+        secOcc: "4. تفاصيل إضافية",
+        lblFamHost: "الجهة الداعية / المستضيف", lblFamKind: "تفاصيل الفعالية",
+        lblPlace: "المكان", phPlace: "قاعة المناسبات",
+        lblNote: "ملاحظة للضيوف", phNote: "نرجو تأكيد الحضور مسبقاً",
+        lblPhoto: "صورة رئيسية (اختياري)", lblVenueImg: "صورة المكان (اختياري)",
+        greeting: "بكل الحب والتقدير ندعوكم لحضور",
+        closing: "ننتظر تشريفكم بكل شوق",
+        quote: "يسعدنا أن تشاركونا هذه اللحظة المميزة.",
+        verses: [
+          "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ",
+          "﴿ادْخُلُوهَا بِسَلَامٍ آمِنِينَ﴾",
+          "﴿وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ ۚ عَلَيْهِ تَوَكَّلْتُ وَإِلَيْهِ أُنِيبُ﴾",
+          "بدون"
+        ]
+      }
+    };
+
+    function applyOccasionForm(type, autoFillText) {
+      const cfg = OCC_CFG[type] || OCC_CFG["دعوة خاصة"];
+      document.getElementById("occBannerText").textContent = `${cfg.icon} ${cfg.banner}`;
+      document.getElementById("secNamesTitle").textContent = cfg.secNames;
+      document.getElementById("lblNames").textContent = cfg.lblNames;
+      document.getElementById("fNames").placeholder = cfg.phNames;
+      document.getElementById("lblNamesEn").textContent = cfg.lblNamesEn;
+      document.getElementById("fNamesEn").placeholder = cfg.phNamesEn;
+      document.getElementById("lblInit").textContent = cfg.lblInit;
+      document.getElementById("fInit").placeholder = cfg.phInit;
+      document.getElementById("secOccTitle").textContent = cfg.secOcc;
+      document.getElementById("lblPlace").textContent = cfg.lblPlace;
+      document.getElementById("fPlace").placeholder = cfg.phPlace;
+      document.getElementById("lblNote").textContent = cfg.lblNote;
+      document.getElementById("fNote").placeholder = cfg.phNote;
+      document.getElementById("lblPhoto").textContent = cfg.lblPhoto;
+      document.getElementById("lblVenueImg").textContent = cfg.lblVenueImg;
+
+      document.getElementById("grpWedding").hidden = cfg.group !== "wedding";
+      document.getElementById("grpGrad").hidden = cfg.group !== "grad";
+      document.getElementById("grpBday").hidden = cfg.group !== "bday";
+      document.getElementById("grpFamily").hidden = cfg.group !== "family";
+
+      if (cfg.group === "wedding") {
+        document.getElementById("lblHostR").textContent = cfg.lblHostR;
+        document.getElementById("lblHostL").textContent = cfg.lblHostL;
+      }
+      if (cfg.group === "family") {
+        document.getElementById("lblFamHost").textContent = cfg.lblFamHost;
+        document.getElementById("lblFamKind").textContent = cfg.lblFamKind;
+      }
+
+      // Populate Quranic verses / blessings preset dropdown for this occasion
+      const vp = document.getElementById("fVersePreset");
+      vp.innerHTML = cfg.verses.map(v => `<option value="${esc(v)}">${v === "بدون" ? "بدون آية قرآنية" : esc(v.length > 52 ? v.slice(0,52) + "..." : v)}</option>`).join("")
+        + `<option value="__custom__">كتابة نص مخصص يدوياً</option>`;
+
+      if (autoFillText) {
+        document.getElementById("fVerse").value = cfg.verses[0] === "بدون" ? "" : cfg.verses[0];
+        document.getElementById("fGreeting").value = cfg.greeting;
+        document.getElementById("fMsg").value = cfg.closing;
+        document.getElementById("fQuote").value = cfg.quote;
+        if (!document.getElementById("editIid").value) {
+          document.getElementById("fInit").value = cfg.phInit;
+        }
+      }
+    }
+
+    function serializeOccasionHosts(type) {
+      const cfg = OCC_CFG[type] || OCC_CFG["دعوة خاصة"];
+      if (cfg.group === "wedding") {
+        return {
+          host_right: document.getElementById("fHostR").value.trim() || null,
+          host_left: document.getElementById("fHostL").value.trim() || null
+        };
+      }
+      if (cfg.group === "grad") {
+        const deg = document.getElementById("gDegree").value.trim();
+        const maj = document.getElementById("gMajor").value.trim();
+        const uni = document.getElementById("gUni").value.trim();
+        return {
+          host_right: [deg, maj].filter(Boolean).join("\n") || null,
+          host_left: uni || null
+        };
+      }
+      if (cfg.group === "bday") {
+        const age = document.getElementById("bAge").value.trim();
+        const host = document.getElementById("bHost").value.trim();
+        const th = document.getElementById("bTheme").value.trim();
+        return {
+          host_right: age || null,
+          host_left: [host, th ? `الثيم: ${th}` : ""].filter(Boolean).join("\n") || null
+        };
+      }
+      return {
+        host_right: document.getElementById("famHost").value.trim() || null,
+        host_left: document.getElementById("famKind").value.trim() || null
+      };
+    }
+
+    function restoreOccasionHosts(type, hr, hl) {
+      const cfg = OCC_CFG[type] || OCC_CFG["دعوة خاصة"];
+      const r = String(hr || ""), l = String(hl || "");
+      if (cfg.group === "wedding") {
+        document.getElementById("fHostR").value = r;
+        document.getElementById("fHostL").value = l;
+      } else if (cfg.group === "grad") {
+        const rLines = r.split("\n");
+        document.getElementById("gDegree").value = rLines.length > 1 ? rLines[0] : "";
+        document.getElementById("gMajor").value = rLines.length > 1 ? rLines.slice(1).join(" ") : r;
+        document.getElementById("gUni").value = l;
+      } else if (cfg.group === "bday") {
+        document.getElementById("bAge").value = r;
+        const lLines = l.split("\n");
+        document.getElementById("bHost").value = lLines.filter(x => !x.startsWith("الثيم:")).join(" ").trim();
+        const thLine = lLines.find(x => x.startsWith("الثيم:"));
+        document.getElementById("bTheme").value = thLine ? thLine.replace(/^الثيم:\s*/, "") : "";
+      } else {
+        document.getElementById("famHost").value = r;
+        document.getElementById("famKind").value = l;
+      }
+    }
+
+    document.getElementById("fType").onchange = e => applyOccasionForm(e.target.value, true);
+    document.getElementById("fillDefaultsBtn").onclick = () => applyOccasionForm(document.getElementById("fType").value, true);
+    document.getElementById("fVersePreset").onchange = e => {
+      const v = e.target.value;
+      if (v === "__custom__") return document.getElementById("fVerse").focus();
+      document.getElementById("fVerse").value = v === "بدون" ? "" : v;
+    };
 
     let orders = [], tpls = [], invs = [], rsvps = [], activeOid = null, cPoll = null;
     const esc = s => String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
@@ -261,7 +624,20 @@
     document.getElementById("oFilter").onchange = renO;
     window.updO = async (id, st) => { await db.from("orders").update({ status: st }).eq("id", id); const o = orders.find(x => x.id === id); if (o) o.status = st; renO(); };
     window.delO = async id => { if (!confirm("حذف الطلب؟")) return; await db.from("orders").delete().eq("id", id); loadAll(); };
-    window.toInv = id => { const o = orders.find(x => x.id === id); if (!o) return; document.getElementById("editIid").value = ""; document.getElementById("fSlug").value = "invite-" + Math.floor(1000 + Math.random()*9000); document.getElementById("fNames").value = o.names || ""; document.getElementById("fDate").value = o.event_date || ""; document.getElementById("fPlace").value = o.place || ""; openTab("invitesTab"); };
+    window.toInv = id => {
+      const o = orders.find(x => x.id === id); if (!o) return;
+      document.getElementById("editIid").value = "";
+      document.getElementById("iHead").textContent = `تحويل طلب (${o.customer_name}) لدعوة`;
+      const tp = OCC_CFG[o.event_type] ? o.event_type : "دعوة زفاف";
+      document.getElementById("fType").value = tp;
+      applyOccasionForm(tp, true);
+      document.getElementById("fSlug").value = "invite-" + Math.floor(1000 + Math.random()*9000);
+      document.getElementById("fNames").value = o.names || "";
+      document.getElementById("fDate").value = o.event_date || "";
+      document.getElementById("fPlace").value = o.place || "";
+      openTab("invitesTab");
+      scrollTo({top:0,behavior:"smooth"});
+    };
 
     function renTh() {
       document.getElementById("threadsList").innerHTML = orders.length ? orders.map(o => `<button class="th-btn ${o.id===activeOid?"active":""}" onclick="openCh('${esc(o.id)}')"><strong style="display:block;font-size:13px;">${esc(o.customer_name)}</strong><small style="color:var(--muted);font-size:11px;">${esc(o.names||"")} · ${esc(o.status||"")}</small></button>`).join("") : `<p style="color:var(--muted);font-size:12px;">لا محادثات.</p>`;
@@ -311,43 +687,95 @@
     document.getElementById("fMFile").onchange = async e => { const u = await up(e.target.files[0], "music", document.getElementById("fMHint")); if (u) document.getElementById("fMusic").value = u; e.target.value = ""; };
     document.getElementById("btnSoftP").onclick = () => document.getElementById("fMusic").value = "soft-piano";
     document.getElementById("btnNoM").onclick = () => document.getElementById("fMusic").value = "none";
-    document.getElementById("resetI").onclick = () => { document.getElementById("invForm").reset(); document.getElementById("editIid").value = ""; document.getElementById("fMusic").value = "soft-piano"; };
+    document.getElementById("resetI").onclick = () => {
+      document.getElementById("invForm").reset();
+      document.getElementById("editIid").value = "";
+      document.getElementById("iHead").textContent = "إنشاء دعوة جديدة";
+      document.getElementById("fMusic").value = "soft-piano";
+      document.getElementById("fFont").value = "amiri";
+      document.getElementById("fTheme").value = "black-gold";
+      applyOccasionForm("دعوة زفاف", true);
+    };
 
     document.getElementById("invForm").onsubmit = async e => {
-      e.preventDefault(); const sl = cSlug(document.getElementById("fSlug").value), im = document.getElementById("invMsg");
+      e.preventDefault();
+      const sl = cSlug(document.getElementById("fSlug").value), im = document.getElementById("invMsg");
       if (!sl) { im.classList.add("err"); im.textContent = "اكتب رابطاً إنجليزياً بدون مسافات."; return; }
+      const evType = document.getElementById("fType").value;
+      const hosts = serializeOccasionHosts(evType);
+      const rawVerse = document.getElementById("fVerse").value.trim();
+
       const p = {
-        slug: sl, design_style: document.getElementById("fStyle").value, event_type: document.getElementById("fType").value,
-        names: document.getElementById("fNames").value.trim(), names_en: document.getElementById("fNamesEn").value.trim()||null,
-        seal_initials: document.getElementById("fInit").value.trim()||null, event_date: document.getElementById("fDate").value||null,
-        event_time: document.getElementById("fTime").value||"19:30", place: document.getElementById("fPlace").value.trim(),
-        address_line: document.getElementById("fAddr").value.trim()||null, map_url: document.getElementById("fMap").value.trim()||null,
-        host_right: document.getElementById("fHostR").value.trim()||null, host_left: document.getElementById("fHostL").value.trim()||null,
-        message: document.getElementById("fMsg").value.trim()||"بحضوركم تكتمل فرحتنا", event_note: document.getElementById("fNote").value.trim()||null,
-        photo_url: document.getElementById("fPhoto").value.trim()||null, venue_image_url: document.getElementById("fVenueImg").value.trim()||null,
-        music_url: document.getElementById("fMusic").value.trim()||"soft-piano"
+        slug: sl,
+        design_style: document.getElementById("fStyle").value,
+        event_type: evType,
+        font: document.getElementById("fFont").value,
+        theme: document.getElementById("fTheme").value,
+        names: document.getElementById("fNames").value.trim(),
+        names_en: document.getElementById("fNamesEn").value.trim() || null,
+        seal_initials: document.getElementById("fInit").value.trim() || null,
+        greeting: document.getElementById("fGreeting").value.trim() || null,
+        verse_text: rawVerse ? rawVerse : "بدون",
+        quote_text: document.getElementById("fQuote").value.trim() || null,
+        event_date: document.getElementById("fDate").value || null,
+        event_time: document.getElementById("fTime").value || "19:30",
+        place: document.getElementById("fPlace").value.trim(),
+        address_line: document.getElementById("fAddr").value.trim() || null,
+        map_url: document.getElementById("fMap").value.trim() || null,
+        host_right: hosts.host_right,
+        host_left: hosts.host_left,
+        message: document.getElementById("fMsg").value.trim() || null,
+        event_note: document.getElementById("fNote").value.trim() || null,
+        photo_url: document.getElementById("fPhoto").value.trim() || null,
+        venue_image_url: document.getElementById("fVenueImg").value.trim() || null,
+        music_url: document.getElementById("fMusic").value.trim() || "soft-piano"
       };
       const id = document.getElementById("editIid").value;
       const { error } = id ? await db.from("invitations").update(p).eq("id", id) : await db.from("invitations").insert([p]);
       if (error) { im.classList.add("err"); im.textContent = error.message; return; }
-      const u = invU(sl); await cp(u); im.classList.remove("err"); im.textContent = `تم النشر ونسخ الرابط ✓ ${u}`; document.getElementById("resetI").click(); loadAll();
+      const u = invU(sl); await cp(u);
+      im.classList.remove("err"); im.textContent = `تم النشر ونسخ الرابط ✓ ${u}`;
+      document.getElementById("resetI").click(); loadAll();
     };
+
     function renI() {
-      document.getElementById("invsList").innerHTML = invs.length ? invs.map(i => { const u = invU(i.slug); return `<article class="card"><div class="card-head"><div><h3>${esc(i.names)} <span class="badge">${esc(i.design_style==="ivory-collage"?"كولاج عاجي":"أسود وذهبي")}</span></h3><div class="meta"><span>?id=${esc(i.slug)}</span><span>${esc(i.event_date||"—")}</span><span>${esc(i.place)}</span></div></div></div><div class="actions"><a href="${esc(u)}" target="_blank" class="btn btn-gold">فتح ↗</a><button class="btn btn-soft" onclick="cp('${esc(u)}')">نسخ</button><button class="btn btn-green" onclick="sendIL('${esc(u)}','${esc(i.names)}')">إرسال بالمحادثة</button><button class="btn btn-soft" onclick="editI('${esc(i.id)}')">تعديل</button><button class="btn btn-danger" onclick="delI('${esc(i.id)}')">حذف</button></div></article>`; }).join("") : `<p style="color:var(--muted);text-align:center;">لا توجد دعوات بعد.</p>`;
+      document.getElementById("invsList").innerHTML = invs.length ? invs.map(i => {
+        const u = invU(i.slug);
+        const icon = (OCC_CFG[i.event_type] || OCC_CFG["دعوة خاصة"]).icon;
+        return `<article class="card"><div class="card-head"><div><h3>${icon} ${esc(i.names)} <span class="badge">${esc(i.event_type || "دعوة")}</span> <span class="badge">${esc(i.design_style==="ivory-collage"?"كولاج عاجي":"أسود وذهبي")}</span></h3><div class="meta"><span>?id=${esc(i.slug)}</span><span>${esc(i.event_date||"—")}</span><span>${esc(i.place)}</span></div></div></div><div class="actions"><a href="${esc(u)}" target="_blank" class="btn btn-gold">فتح ↗</a><button class="btn btn-soft" onclick="cp('${esc(u)}')">نسخ</button><button class="btn btn-green" onclick="sendIL('${esc(u)}','${esc(i.names)}')">إرسال بالمحادثة</button><button class="btn btn-soft" onclick="editI('${esc(i.id)}')">تعديل</button><button class="btn btn-danger" onclick="delI('${esc(i.id)}')">حذف</button></div></article>`;
+      }).join("") : `<p style="color:var(--muted);text-align:center;">لا توجد دعوات بعد.</p>`;
     }
     window.sendIL = async (u, n) => { if (!activeOid) { if (!orders.length) return alert("لا يوجد عملاء."); activeOid = orders[0].id; } await sendAdm(`🎉 تم تجهيز دعوتكم (${n})!\n${u}`); openCh(activeOid); };
     window.editI = id => {
       const i = invs.find(x => x.id === id); if (!i) return;
-      document.getElementById("editIid").value = i.id; document.getElementById("fSlug").value = i.slug;
-      document.getElementById("fStyle").value = i.design_style||"black-gold"; document.getElementById("fType").value = i.event_type||"دعوة زفاف";
-      document.getElementById("fNames").value = i.names||""; document.getElementById("fNamesEn").value = i.names_en||"";
-      document.getElementById("fInit").value = i.seal_initials||""; document.getElementById("fDate").value = i.event_date||"";
-      document.getElementById("fTime").value = i.event_time||"19:30"; document.getElementById("fPlace").value = i.place||"";
-      document.getElementById("fAddr").value = i.address_line||""; document.getElementById("fMap").value = i.map_url||"";
-      document.getElementById("fHostR").value = i.host_right||""; document.getElementById("fHostL").value = i.host_left||"";
-      document.getElementById("fMsg").value = i.message||""; document.getElementById("fNote").value = i.event_note||"";
-      document.getElementById("fPhoto").value = i.photo_url||""; document.getElementById("fVenueImg").value = i.venue_image_url||"";
-      document.getElementById("fMusic").value = i.music_url||"soft-piano"; scrollTo({top:0,behavior:"smooth"});
+      document.getElementById("editIid").value = i.id;
+      document.getElementById("iHead").textContent = `تعديل: ${i.names}`;
+      const tp = OCC_CFG[i.event_type] ? i.event_type : "دعوة خاصة";
+      document.getElementById("fType").value = tp;
+      applyOccasionForm(tp, false);
+
+      document.getElementById("fSlug").value = i.slug;
+      document.getElementById("fStyle").value = i.design_style || "black-gold";
+      document.getElementById("fFont").value = ["amiri","ruqaa","cairo"].includes(i.font) ? i.font : "amiri";
+      document.getElementById("fTheme").value = ["black-gold","navy","emerald","rose"].includes(i.theme) ? i.theme : "black-gold";
+      document.getElementById("fNames").value = i.names || "";
+      document.getElementById("fNamesEn").value = i.names_en || "";
+      document.getElementById("fInit").value = i.seal_initials || "";
+      document.getElementById("fGreeting").value = i.greeting || (OCC_CFG[tp].greeting);
+      document.getElementById("fVerse").value = (i.verse_text === "بدون" || i.verse_text === "none") ? "" : (i.verse_text || "");
+      document.getElementById("fQuote").value = i.quote_text || "";
+      document.getElementById("fDate").value = i.event_date || "";
+      document.getElementById("fTime").value = i.event_time || "19:30";
+      document.getElementById("fPlace").value = i.place || "";
+      document.getElementById("fAddr").value = i.address_line || "";
+      document.getElementById("fMap").value = i.map_url || "";
+      restoreOccasionHosts(tp, i.host_right, i.host_left);
+      document.getElementById("fMsg").value = i.message || "";
+      document.getElementById("fNote").value = i.event_note || "";
+      document.getElementById("fPhoto").value = i.photo_url || "";
+      document.getElementById("fVenueImg").value = i.venue_image_url || "";
+      document.getElementById("fMusic").value = i.music_url || "soft-piano";
+      scrollTo({top:0,behavior:"smooth"});
     };
     window.delI = async id => { if (!confirm("حذف الدعوة؟")) return; await db.from("invitations").delete().eq("id", id); loadAll(); };
 
@@ -364,6 +792,9 @@
       await cp([`✦ تقرير حضور وِصال (${l.length} رد) ✦`, ...l.map((r,i) => `${i+1}. ${r.guest_name} — ${r.attendance} (${r.guests_count||"0"})${r.wish?` | "${r.wish}"`:""}`)].join("\n"));
       document.getElementById("rsvpMsg").textContent = "تم نسخ التقرير ✓";
     };
+
+    // Init dynamic occasion fields right away
+    applyOccasionForm("دعوة زفاف", true);
 
     (async () => {
       if (!db) { document.getElementById("loginMsg").textContent = "تعذر تحميل Supabase."; return; }
