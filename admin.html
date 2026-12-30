@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#140d26">
+  <title>لوحة التحكم | وِصال WESAL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --bg: #0f0a1c;
+      --surface: #18112b;
+      --surface-2: #21183a;
+      --ink: #f7f4fc;
+      --muted: #a699bf;
+      --purple: #8454f6;
+      --purple-light: #a981ff;
+      --gold: #d4af62;
+      --green: #27c26c;
+      --red: #eb5769;
+      --border: rgba(212, 175, 98, 0.22);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Cairo", sans-serif;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(132, 84, 246, 0.18), transparent 32%),
+        radial-gradient(circle at 90% 15%, rgba(212, 175, 98, 0.12), transparent 30%),
+        var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.7;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; border: 0; background: none; color: inherit; }
+
+    .wrap { width: min(1160px, 94%); margin: 0 auto; padding: 24px 0 60px; }
+
+    /* Login Card */
+    .login-shell {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+
+    .login-card {
+      width: min(420px, 100%);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 34px 26px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.45);
+      text-align: center;
+    }
+
+    .logo-circle {
+      width: 56px; height: 56px; border-radius: 50%; margin: 0 auto 12px;
+      display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--purple), var(--purple-light));
+      font-family: "Amiri", serif; font-size: 28px; color: #fff;
+      box-shadow: 0 10px 25px rgba(132, 84, 246, 0.4);
+    }
+
+    .login-card h1 { font-size: 22px; margin-bottom: 4px; }
+    .login-card > p { font-size: 12.5px; color: var(--muted); margin-bottom: 22px; }
+
+    /* Top Bar */
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 14px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 22px; padding: 14px 20px; margin-bottom: 22px;
+    }
+
+    .brand-row { display: flex; align-items: center; gap: 10px; }
+    .brand-row strong { font-size: 18px; display: block; line-height: 1.1; }
+    .brand-row small { font-size: 10px; color: var(--gold); letter-spacing: 1.5px; }
+
+    .top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 16px; border-radius: 12px; font-size: 12.5px; font-weight: 800;
+      transition: 0.2s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: linear-gradient(120deg, var(--purple), var(--purple-light)); color: #fff; }
+    .btn-gold { background: linear-gradient(120deg, #b88c42, var(--gold)); color: #161024; }
+    .btn-soft { background: var(--surface-2); color: var(--ink); border: 1px solid rgba(255,255,255,0.08); }
+    .btn-green { background: rgba(39, 194, 108, 0.16); color: #5ce69a; border: 1px solid rgba(39, 194, 108, 0.3); }
+    .btn-danger { background: rgba(235, 87, 105, 0.14); color: #ff8c9a; border: 1px solid rgba(235, 87, 105, 0.28); }
+
+    /* Stats */
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px;
+    }
+    .stat-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 18px;
+    }
+    .stat-card span { font-size: 12px; color: var(--muted); display: block; }
+    .stat-card strong { font-size: 28px; font-weight: 900; color: var(--gold); }
+
+    /* Tabs */
+    .tabs {
+      display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px;
+    }
+    .tab-btn {
+      padding: 10px 18px; border-radius: 14px; font-size: 13px; font-weight: 800;
+      background: var(--surface); border: 1px solid rgba(255,255,255,0.08); color: var(--muted);
+    }
+    .tab-btn.active {
+      background: linear-gradient(120deg, var(--purple), var(--purple-light));
+      color: #fff; border-color: transparent;
+    }
+
+    /* Panels & Forms */
+    .panel {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 24px; padding: 24px; margin-bottom: 20px;
+    }
+    .panel[hidden] { display: none; }
+    .panel-title { font-size: 18px; font-weight: 900; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+
+    .form-grid { display: grid; gap: 12px; text-align: right; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+
+    .field label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 10px 13px; border-radius: 12px;
+      background: var(--surface-2); border: 1px solid rgba(255,255,255,0.1);
+      color: var(--ink); font-size: 13px; outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--purple-light);
+    }
+
+    .status-msg { font-size: 12.5px; font-weight: 800; color: var(--gold); min-height: 20px; margin-top: 8px; text-align: center; }
+
+    /* Cards List */
+    .items-grid { display: grid; gap: 14px; }
+    .item-card {
+      background: var(--surface-2); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 18px; padding: 16px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .item-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+    .item-head h3 { font-size: 15.5px; font-weight: 800; }
+    .item-meta { font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 12px; }
+    .badge {
+      font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+      background: rgba(132, 84, 246, 0.22); color: #cbb2ff;
+    }
+    .badge-gold { background: rgba(212, 175, 98, 0.2); color: var(--gold); }
+    .badge-green { background: rgba(39, 194, 108, 0.2); color: #6ef0a6; }
+    .badge-red { background: rgba(235, 87, 105, 0.2); color: #ff99a5; }
+    .item-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .empty-msg { text-align: center; color: var(--muted); font-size: 13px; padding: 24px; }
+
+    @media (max-width: 820px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .row-2, .row-3 { grid-template-columns: 1fr; }
+      .panel { padding: 18px 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Login View -->
+  <section class="login-shell" id="loginView">
+    <div class="login-card">
+      <div class="logo-circle">و</div>
+      <h1>لوحة إدارة وِصال</h1>
+      <p>سجّل دخولك بحساب الأدمن الذي أنشأته في Supabase</p>
+
+      <form class="form-grid" id="loginForm">
+        <div class="field">
+          <label for="adminEmail">البريد الإلكتروني</label>
+          <input type="email" id="adminEmail" placeholder="name@example.com" required>
+        </div>
+        <div class="field">
+          <label for="adminPassword">كلمة المرور</label>
+          <input type="password" id="adminPassword" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn btn-primary" id="loginBtn" style="width:100%;padding:12px;">تسجيل الدخول ←</button>
+        <div class="status-msg" id="loginMsg"></div>
+      </form>
+
+      <a href="./index.html" style="display:inline-block;margin-top:14px;font-size:12px;color:var(--muted);text-decoration:underline;">العودة للموقع الرئيسي</a>
+    </div>
+  </section>
+
+  <!-- Dashboard View -->
+  <div class="wrap" id="dashboardView" hidden>
+    <header class="topbar">
+      <div class="brand-row">
+        <div class="logo-circle" style="width:42px;height:42px;font-size:21px;margin:0;">و</div>
+        <div>
+          <strong>لوحة تحكم وِصال</strong>
+          <small id="adminUserLabel">WESAL ADMIN</small>
+        </div>
+      </div>
+      <div class="top-actions">
+        <a href="./index.html" target="_blank" class="btn btn-soft">فتح الموقع ↗</a>
+        <button type="button" class="btn btn-soft" id="refreshAllBtn">تحديث البيانات ↻</button>
+        <button type="button" class="btn btn-danger" id="logoutBtn">تسجيل خروج</button>
+      </div>
+    </header>
+
+    <!-- Stats -->
+    <section class="stats-grid">
+      <div class="stat-card"><span>إجمالي الطلبات</span><strong id="statOrders">0</strong></div>
+      <div class="stat-card"><span>الدعوات المنشورة</span><strong id="statInvites">0</strong></div>
+      <div class="stat-card"><span>إجمالي ردود الضيوف</span><strong id="statRsvps">0</strong></div>
+      <div class="stat-card"><span>المؤكدون للحضور</span><strong id="statAttending" style="color:var(--green);">0</strong></div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs">
+      <button type="button" class="tab-btn active" data-tab="ordersTab">📋 الطلبات الواردة</button>
+      <button type="button" class="tab-btn" data-tab="invitesTab">💌 إنشاء وإدارة الدعوات</button>
+      <button type="button" class="tab-btn" data-tab="rsvpsTab">🎉 تأكيد الحضور والتهاني</button>
+    </nav>
+
+    <!-- Tab 1: Orders -->
+    <section class="panel" id="ordersTab">
+      <div class="panel-title">
+        <span>طلبات الزبائن</span>
+        <select id="orderStatusFilter" style="padding:7px 12px;border-radius:10px;background:var(--surface-2);color:var(--ink);border:1px solid rgba(255,255,255,0.1);font-size:12px;">
+          <option value="all">كل الحالات</option>
+          <option value="جديد">جديد</option>
+          <option value="قيد التنفيذ">قيد التنفيذ</option>
+          <option value="مكتمل">مكتمل</option>
+          <option value="ملغي">ملغي</option>
+        </select>
+      </div>
+      <div class="items-grid" id="ordersList"></div>
+    </section>
+
+    <!-- Tab 2: Invitations -->
+    <section class="panel" id="invitesTab" hidden>
+      <div class="panel-title">
+        <span id="invFormHeading">إنشاء دعوة جديدة برابط قصير</span>
+        <button type="button" class="btn btn-soft" id="resetInvFormBtn" style="font-size:11.5px;">تفريغ الحقول</button>
+      </div>
+
+      <form class="form-grid" id="inviteForm" style="margin-bottom:28px;">
+        <input type="hidden" id="editingInviteId">
+        <div class="row-3">
+          <div class="field">
+            <label for="fSlug">اسم الرابط القصير (إنجليزي بدون مسافات)</label>
+            <input type="text" id="fSlug" placeholder="مثال: sara-yousef" required>
+          </div>
+          <div class="field">
+            <label for="fType">نوع المناسبة</label>
+            <select id="fType">
+              <option value="دعوة زفاف">دعوة زفاف</option>
+              <option value="دعوة خطوبة">دعوة خطوبة</option>
+              <option value="حفل تخرج">حفل تخرج</option>
+              <option value="عيد ميلاد">عيد ميلاد</option>
+              <option value="مناسبة عائلية">مناسبة عائلية</option>
+              <option value="تهنئة خاصة">تهنئة خاصة</option>
+              <option value="دعوة خاصة">دعوة خاصة</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fNames">الأسماء / العنوان</label>
+            <input type="text" id="fNames" placeholder="أحمد ونور" required>
+          </div>
+        </div>
+
+        <div class="row-3">
+          <div class="field">
+            <label for="fDate">تاريخ المناسبة</label>
+            <input type="date" id="fDate">
+          </div>
+          <div class="field">
+            <label for="fTime">وقت المناسبة</label>
+            <input type="time" id="fTime" value="20:00">
+          </div>
+          <div class="field">
+            <label for="fPlace">المكان / القاعة</label>
+            <input type="text" id="fPlace" placeholder="قاعة الأمير الملكية" required>
+          </div>
+        </div>
+
+        <div class="row-3">
+          <div class="field">
+            <label for="fTheme">ثيم البطاقة</label>
+            <select id="fTheme">
+              <option value="theme-ivory">عاجي ملكي (Ivory)</option>
+              <option value="theme-royal">أسود وذهبي (Royal)</option>
+              <option value="theme-navy">كحلي وذهبي (Navy)</option>
+              <option value="theme-rose">وردي رومانسي (Rose)</option>
+              <option value="theme-purple">بنفسجي عصري (Purple)</option>
+              <option value="theme-sage">أخضر هادئ (Sage)</option>
+              <option value="theme-sky">سماوي ناعم (Sky)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fFont">الخط العربي</label>
+            <select id="fFont">
+              <option value="amiri">أميري كلاسيكي</option>
+              <option value="ruqaa">خط الرقعة</option>
+              <option value="cairo">كايرو عصري</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fSealColor">لون الختم الشمعي</label>
+            <select id="fSealColor">
+              <option value="burgundy">عنابي كلاسيكي</option>
+              <option value="gold">ذهبي ملكي</option>
+              <option value="purple">بنفسجي</option>
+              <option value="navy">كحلي</option>
+              <option value="emerald">زمردي</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row-3">
+          <div class="field">
+            <label for="fSealLetter">حرف الختم</label>
+            <input type="text" id="fSealLetter" maxlength="2" value="و">
+          </div>
+          <div class="field">
+            <label for="fHostWa">واتساب صاحب المناسبة (لاستقبال الردود)</label>
+            <input type="text" id="fHostWa" placeholder="97059XXXXXXX">
+          </div>
+          <div class="field">
+            <label for="fGreeting">عبارة الترحيب العلوية</label>
+            <input type="text" id="fGreeting" value="بكل الحب والتقدير ندعوكم">
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="fMap">رابط خرائط جوجل (اختياري)</label>
+            <input type="url" id="fMap" placeholder="https://maps.google.com/...">
+          </div>
+          <div class="field">
+            <label for="fPhoto">رابط صورة المناسبة المباشر (اختياري)</label>
+            <input type="url" id="fPhoto" placeholder="https://...">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="fMessage">نص رسالة الدعوة</label>
+          <textarea id="fMessage" rows="2" placeholder="نتشرف بدعوتكم لمشاركتنا فرحتنا...">نتشرف بدعوتكم لمشاركتنا أجمل لحظات حياتنا، فبوجودكم تكتمل الفرحة.</textarea>
+        </div>
+
+        <button type="submit" class="btn btn-gold" id="saveInviteBtn" style="padding:12px;">حفظ ونشر الدعوة الآن ✦</button>
+        <div class="status-msg" id="inviteFormMsg"></div>
+      </form>
+
+      <div class="panel-title"><span>الدعوات المنشورة حالياً</span></div>
+      <div class="items-grid" id="invitesList"></div>
+    </section>
+
+    <!-- Tab 3: RSVPs -->
+    <section class="panel" id="rsvpsTab" hidden>
+      <div class="panel-title">
+        <span>ردود الضيوف ودفتر التهاني</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <select id="rsvpInviteFilter" style="padding:7px 12px;border-radius:10px;background:var(--surface-2);color:var(--ink);border:1px solid rgba(255,255,255,0.1);font-size:12px;">
+            <option value="all">كل الدعوات</option>
+          </select>
+          <button type="button" class="btn btn-gold" id="copyRsvpReportBtn" style="font-size:11.5px;">نسخ تقرير الحضور للعميل 📋</button>
+        </div>
+      </div>
+      <div class="status-msg" id="rsvpActionMsg" style="margin-bottom:10px;"></div>
+      <div class="items-grid" id="rsvpsList"></div>
+    </section>
+  </div>
+
+  <script src="supabase-config.js"></script>
+  <script>
+    const loginView = document.getElementById("loginView");
+    const dashboardView = document.getElementById("dashboardView");
+    const loginMsg = document.getElementById("loginMsg");
+
+    let cachedOrders = [];
+    let cachedInvites = [];
+    let cachedRsvps = [];
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function cleanSlug(str) {
+      return String(str || "")
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, "-")
+        .replace(/[^a-z0-9-_]/g, "");
+    }
+
+    function getInvitePublicUrl(slug) {
+      const u = new URL("invite.html", window.location.href);
+      u.searchParams.set("id", slug);
+      return u.toString();
+    }
+
+    async function copyText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        const t = document.createElement("textarea");
+        t.value = text;
+        document.body.appendChild(t);
+        t.select();
+        document.execCommand("copy");
+        t.remove();
+        return true;
+      }
+    }
+
+    // ===== Auth =====
+    async function checkSession() {
+      if (!sb) {
+        loginMsg.textContent = "تعذر تحميل مكتبة Supabase. تأكد من اتصالك بالإنترنت.";
+        return;
+      }
+      const { data: { session } } = await sb.auth.getSession();
+      if (session) {
+        showDashboard(session.user);
+      } else {
+        loginView.hidden = false;
+        dashboardView.hidden = true;
+      }
+    }
+
+    function showDashboard(user) {
+      loginView.hidden = true;
+      dashboardView.hidden = false;
+      document.getElementById("adminUserLabel").textContent = user.email || "WESAL ADMIN";
+      loadAllData();
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const email = document.getElementById("adminEmail").value.trim();
+      const password = document.getElementById("adminPassword").value;
+      const btn = document.getElementById("loginBtn");
+
+      btn.disabled = true;
+      loginMsg.textContent = "جاري التحقق...";
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      btn.disabled = false;
+
+      if (error) {
+        loginMsg.textContent = "بيانات الدخول غير صحيحة أو الحساب غير مؤكد.";
+        return;
+      }
+      loginMsg.textContent = "";
+      showDashboard(data.user);
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      await sb.auth.signOut();
+      loginView.hidden = false;
+      dashboardView.hidden = true;
+    });
+
+    // ===== Tabs =====
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const panels = ["ordersTab", "invitesTab", "rsvpsTab"];
+    function activateTab(tabId) {
+      tabBtns.forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+      panels.forEach(p => { document.getElementById(p).hidden = p !== tabId; });
+    }
+    tabBtns.forEach(btn => btn.addEventListener("click", () => activateTab(btn.dataset.tab)));
+
+    // ===== Load All Data =====
+    async function loadAllData() {
+      const [ordRes, invRes, rsvpRes] = await Promise.all([
+        sb.from("orders").select("*").order("created_at", { ascending: false }),
+        sb.from("invitations").select("*").order("created_at", { ascending: false }),
+        sb.from("rsvps").select("*").order("created_at", { ascending: false })
+      ]);
+
+      cachedOrders = ordRes.data || [];
+      cachedInvites = invRes.data || [];
+      cachedRsvps = rsvpRes.data || [];
+
+      updateStats();
+      renderOrders();
+      renderInvites();
+      populateRsvpFilter();
+      renderRsvps();
+    }
+
+    document.getElementById("refreshAllBtn").addEventListener("click", loadAllData);
+
+    function updateStats() {
+      document.getElementById("statOrders").textContent = cachedOrders.length;
+      document.getElementById("statInvites").textContent = cachedInvites.length;
+      document.getElementById("statRsvps").textContent = cachedRsvps.length;
+      const attending = cachedRsvps.filter(r => !String(r.attendance).includes("أعتذر")).length;
+      document.getElementById("statAttending").textContent = attending;
+    }
+
+    // ===== Render Orders =====
+    const orderStatusFilter = document.getElementById("orderStatusFilter");
+    orderStatusFilter.addEventListener("change", renderOrders);
+
+    function renderOrders() {
+      const list = document.getElementById("ordersList");
+      const filter = orderStatusFilter.value;
+      const items = filter === "all" ? cachedOrders : cachedOrders.filter(o => o.status === filter);
+
+      if (!items.length) {
+        list.innerHTML = `<p class="empty-msg">لا توجد طلبات في هذا التصنيف حالياً.</p>`;
+        return;
+      }
+
+      list.innerHTML = items.map(o => {
+        const badgeClass = o.status === "مكتمل" ? "badge-green" : o.status === "ملغي" ? "badge-red" : "badge-gold";
+        const cleanPhone = String(o.customer_phone || "").replace(/[^\d]/g, "");
+        const waPhone = cleanPhone.startsWith("0") ? "970" + cleanPhone.slice(1) : cleanPhone;
+        const waMsg = `مرحباً ${o.customer_name}، معك فريق منصة وِصال بخصوص طلبك (${o.package_name}) لمناسبة ${o.names || ""}.`;
+
+        return `
+          <article class="item-card">
+            <div class="item-head">
+              <div>
+                <h3>${escapeHtml(o.customer_name)} — <span style="color:var(--gold);">${escapeHtml(o.names || "بدون اسم")}</span></h3>
+                <div class="item-meta">
+                  <span>📦 ${escapeHtml(o.package_name)}</span>
+                  <span>📱 ${escapeHtml(o.customer_phone)}</span>
+                  <span>💳 ${escapeHtml(o.payment_method || "—")}</span>
+                  <span>📅 ${escapeHtml(o.event_date || "—")}</span>
+                  <span>📍 ${escapeHtml(o.place || "—")}</span>
+                </div>
+              </div>
+              <span class="badge ${badgeClass}">${escapeHtml(o.status || "جديد")}</span>
+            </div>
+            ${o.notes ? `<p style="font-size:12px;color:var(--ink);">ملاحظات: ${escapeHtml(o.notes)}</p>` : ""}
+            <div class="item-actions">
+              <select class="btn btn-soft" style="padding:7px 10px;" onchange="updateOrderStatus('${o.id}', this.value)">
+                ${["جديد", "قيد التنفيذ", "مكتمل", "ملغي"].map(st => `<option value="${st}" ${o.status === st ? "selected" : ""}>${st}</option>`).join("")}
+              </select>
+              <button type="button" class="btn btn-primary" onclick="convertOrderToInvite('${o.id}')">تحويل لدعوة جاهزة ✦</button>
+              ${waPhone ? `<a href="https://wa.me/${waPhone}?text=${encodeURIComponent(waMsg)}" target="_blank" class="btn btn-green">مراسلة واتساب 💬</a>` : ""}
+              <button type="button" class="btn btn-danger" onclick="deleteOrder('${o.id}')">حذف</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    window.updateOrderStatus = async function(id, status) {
+      await sb.from("orders").update({ status }).eq("id", id);
+      const found = cachedOrders.find(o => o.id === id);
+      if (found) found.status = status;
+      renderOrders();
+    };
+
+    window.deleteOrder = async function(id) {
+      if (!confirm("هل تريد حذف هذا الطلب نهائياً؟")) return;
+      await sb.from("orders").delete().eq("id", id);
+      loadAllData();
+    };
+
+    window.convertOrderToInvite = function(orderId) {
+      const o = cachedOrders.find(x => x.id === orderId);
+      if (!o) return;
+      const d = o.design_data || {};
+      document.getElementById("editingInviteId").value = "";
+      document.getElementById("invFormHeading").textContent = `تحويل طلب (${o.customer_name}) إلى دعوة منشورة`;
+      document.getElementById("fSlug").value = "invite-" + Math.floor(1000 + Math.random() * 9000);
+      document.getElementById("fType").value = d.type || o.event_type || "دعوة زفاف";
+      document.getElementById("fNames").value = d.names || o.names || "";
+      document.getElementById("fDate").value = d.date || o.event_date || "";
+      document.getElementById("fTime").value = d.time || "20:00";
+      document.getElementById("fPlace").value = d.place || o.place || "";
+      document.getElementById("fTheme").value = d.theme || "theme-ivory";
+      document.getElementById("fFont").value = d.font || "amiri";
+      document.getElementById("fSealColor").value = d.sealColor || "burgundy";
+      document.getElementById("fSealLetter").value = d.seal || "و";
+      document.getElementById("fMap").value = d.map || "";
+      document.getElementById("fMessage").value = d.msg || "نتشرف بدعوتكم لمشاركتنا أجمل لحظات حياتنا.";
+      const cleanPhone = String(o.customer_phone || "").replace(/[^\d]/g, "");
+      document.getElementById("fHostWa").value = cleanPhone.startsWith("0") ? "970" + cleanPhone.slice(1) : cleanPhone;
+      activateTab("invitesTab");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    // ===== Create / Edit Invitations =====
+    const inviteForm = document.getElementById("inviteForm");
+    const inviteFormMsg = document.getElementById("inviteFormMsg");
+
+    function resetInviteForm() {
+      inviteForm.reset();
+      document.getElementById("editingInviteId").value = "";
+      document.getElementById("invFormHeading").textContent = "إنشاء دعوة جديدة برابط قصير";
+      document.getElementById("fGreeting").value = "بكل الحب والتقدير ندعوكم";
+      document.getElementById("fSealLetter").value = "و";
+      document.getElementById("fTime").value = "20:00";
+      inviteFormMsg.textContent = "";
+    }
+
+    document.getElementById("resetInvFormBtn").addEventListener("click", resetInviteForm);
+
+    inviteForm.addEventListener("submit", async e => {
+      e.preventDefault();
+      const editId = document.getElementById("editingInviteId").value;
+      const slugVal = cleanSlug(document.getElementById("fSlug").value);
+      if (!slugVal) {
+        inviteFormMsg.textContent = "يرجى كتابة اسم رابط صحيح بالأحرف الإنجليزية أو الأرقام فقط (مثال: ahmed-noor).";
+        return;
+      }
+
+      const payload = {
+        slug: slugVal,
+        event_type: document.getElementById("fType").value,
+        names: document.getElementById("fNames").value.trim(),
+        event_date: document.getElementById("fDate").value || null,
+        event_time: document.getElementById("fTime").value || "20:00",
+        place: document.getElementById("fPlace").value.trim(),
+        theme: document.getElementById("fTheme").value,
+        font: document.getElementById("fFont").value,
+        seal_color: document.getElementById("fSealColor").value,
+        seal_letter: (document.getElementById("fSealLetter").value.trim() || "و").slice(0, 2),
+        host_whatsapp: document.getElementById("fHostWa").value.trim() || null,
+        greeting: document.getElementById("fGreeting").value.trim() || "بكل الحب والتقدير ندعوكم",
+        map_url: document.getElementById("fMap").value.trim() || null,
+        photo_url: document.getElementById("fPhoto").value.trim() || null,
+        message: document.getElementById("fMessage").value.trim()
+      };
+
+      const btn = document.getElementById("saveInviteBtn");
+      btn.disabled = true;
+      inviteFormMsg.textContent = "جاري الحفظ...";
+
+      let res;
+      if (editId) {
+        res = await sb.from("invitations").update(payload).eq("id", editId);
+      } else {
+        res = await sb.from("invitations").insert([payload]);
+      }
+
+      btn.disabled = false;
+      if (res.error) {
+        inviteFormMsg.textContent = res.error.message.includes("duplicate")
+          ? "اسم الرابط مستخدم مسبقاً! اختر اسماً آخر."
+          : "حدث خطأ أثناء الحفظ: " + res.error.message;
+        return;
+      }
+
+      const url = getInvitePublicUrl(slugVal);
+      await copyText(url);
+      resetInviteForm();
+      inviteFormMsg.textContent = `تم حفظ الدعوة ونسخ رابطها تلقائياً ✓ (${url})`;
+      loadAllData();
+    });
+
+    function renderInvites() {
+      const list = document.getElementById("invitesList");
+      if (!cachedInvites.length) {
+        list.innerHTML = `<p class="empty-msg">لا توجد دعوات منشورة بعد.</p>`;
+        return;
+      }
+
+      list.innerHTML = cachedInvites.map(inv => {
+        const link = getInvitePublicUrl(inv.slug);
+        const count = cachedRsvps.filter(r => r.invitation_slug === inv.slug).length;
+        return `
+          <article class="item-card">
+            <div class="item-head">
+              <div>
+                <h3>${escapeHtml(inv.names)} <span class="badge">${escapeHtml(inv.event_type)}</span></h3>
+                <div class="item-meta">
+                  <span>🔗 ?id=${escapeHtml(inv.slug)}</span>
+                  <span>📅 ${escapeHtml(inv.event_date || "—")}</span>
+                  <span>📍 ${escapeHtml(inv.place)}</span>
+                  <span>💬 ردود الضيوف: ${count}</span>
+                </div>
+              </div>
+              <span class="badge badge-gold">${escapeHtml(inv.theme)}</span>
+            </div>
+            <div class="item-actions">
+              <a href="${link}" target="_blank" class="btn btn-primary">فتح الدعوة ↗</a>
+              <button type="button" class="btn btn-gold" onclick="copyInviteUrl('${escapeHtml(inv.slug)}')">نسخ الرابط 🔗</button>
+              <button type="button" class="btn btn-soft" onclick="editInvite('${inv.id}')">تعديل ✏️</button>
+              <button type="button" class="btn btn-danger" onclick="deleteInvite('${inv.id}', '${escapeHtml(inv.slug)}')">حذف</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    window.copyInviteUrl = async function(slug) {
+      const link = getInvitePublicUrl(slug);
+      await copyText(link);
+      inviteFormMsg.textContent = `تم نسخ رابط الدعوة ✓ (${link})`;
+    };
+
+    window.editInvite = function(id) {
+      const inv = cachedInvites.find(x => x.id === id);
+      if (!inv) return;
+      document.getElementById("editingInviteId").value = inv.id;
+      document.getElementById("invFormHeading").textContent = `تعديل دعوة: ${inv.names}`;
+      document.getElementById("fSlug").value = inv.slug;
+      document.getElementById("fType").value = inv.event_type || "دعوة زفاف";
+      document.getElementById("fNames").value = inv.names || "";
+      document.getElementById("fDate").value = inv.event_date || "";
+      document.getElementById("fTime").value = inv.event_time || "20:00";
+      document.getElementById("fPlace").value = inv.place || "";
+      document.getElementById("fTheme").value = inv.theme || "theme-ivory";
+      document.getElementById("fFont").value = inv.font || "amiri";
+      document.getElementById("fSealColor").value = inv.seal_color || "burgundy";
+      document.getElementById("fSealLetter").value = inv.seal_letter || "و";
+      document.getElementById("fHostWa").value = inv.host_whatsapp || "";
+      document.getElementById("fGreeting").value = inv.greeting || "بكل الحب والتقدير ندعوكم";
+      document.getElementById("fMap").value = inv.map_url || "";
+      document.getElementById("fPhoto").value = inv.photo_url || "";
+      document.getElementById("fMessage").value = inv.message || "";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.deleteInvite = async function(id, slug) {
+      if (!confirm(`هل تريد حذف الدعوة (${slug}) وكل ردود الضيوف المرتبطة بها؟`)) return;
+      await sb.from("invitations").delete().eq("id", id);
+      loadAllData();
+    };
+
+    // ===== Render RSVPs =====
+    const rsvpInviteFilter = document.getElementById("rsvpInviteFilter");
+    rsvpInviteFilter.addEventListener("change", renderRsvps);
+
+    function populateRsvpFilter() {
+      const current = rsvpInviteFilter.value;
+      rsvpInviteFilter.innerHTML = `<option value="all">كل الدعوات</option>` +
+        cachedInvites.map(i => `<option value="${escapeHtml(i.slug)}">${escapeHtml(i.names)} (${escapeHtml(i.slug)})</option>`).join("");
+      if ([...rsvpInviteFilter.options].some(o => o.value === current)) {
+        rsvpInviteFilter.value = current;
+      }
+    }
+
+    function renderRsvps() {
+      const list = document.getElementById("rsvpsList");
+      const filter = rsvpInviteFilter.value;
+      const items = filter === "all" ? cachedRsvps : cachedRsvps.filter(r => r.invitation_slug === filter);
+
+      if (!items.length) {
+        list.innerHTML = `<p class="empty-msg">لا توجد ردود ضيوف مسجلة حتى الآن.</p>`;
+        return;
+      }
+
+      list.innerHTML = items.map(r => {
+        const isNo = String(r.attendance).includes("أعتذر");
+        return `
+          <article class="item-card">
+            <div class="item-head">
+              <div>
+                <h3>${escapeHtml(r.guest_name)} <span class="badge">${escapeHtml(r.invitation_slug)}</span></h3>
+                <div class="item-meta">
+                  <span>الحالة: ${escapeHtml(r.attendance)}</span>
+                  ${isNo ? "" : `<span>العدد: ${escapeHtml(r.guests_count || "1")}</span>`}
+                </div>
+              </div>
+              <span class="badge ${isNo ? "badge-red" : "badge-green"}">${isNo ? "اعتذار" : "حاضر ✓"}</span>
+            </div>
+            ${r.wish ? `<p style="font-size:13px;color:var(--ink);">"${escapeHtml(r.wish)}"</p>` : ""}
+            <div class="item-actions">
+              <button type="button" class="btn btn-danger" onclick="deleteRsvp('${r.id}')">حذف الرد</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    window.deleteRsvp = async function(id) {
+      if (!confirm("حذف هذا الرد؟")) return;
+      await sb.from("rsvps").delete().eq("id", id);
+      loadAllData();
+    };
+
+    document.getElementById("copyRsvpReportBtn").addEventListener("click", async () => {
+      const filter = rsvpInviteFilter.value;
+      const items = filter === "all" ? cachedRsvps : cachedRsvps.filter(r => r.invitation_slug === filter);
+      const attending = items.filter(r => !String(r.attendance).includes("أعتذر"));
+      const declined = items.filter(r => String(r.attendance).includes("أعتذر"));
+
+      const report = [
+        `✦ تقرير حضور الضيوف - منصة وِصال | WESAL ✦`,
+        filter === "all" ? "• النطاق: جميع الدعوات" : `• الدعوة: ${filter}`,
+        `• إجمالي الردود: ${items.length} (حاضرون: ${attending.length} | معتذرون: ${declined.length})`,
+        "———— قائمة الضيوف ————",
+        ...items.map((r, i) => `${i + 1}. ${r.guest_name} — ${r.attendance}${String(r.attendance).includes("أعتذر") ? "" : ` (${r.guests_count || "1"})`}${r.wish ? ` | التهنئة: "${r.wish}"` : ""}`)
+      ].join("\n");
+
+      await copyText(report);
+      document.getElementById("rsvpActionMsg").textContent = "تم نسخ التقرير الكامل ✓ يمكنك إرساله لصاحب المناسبة عبر واتساب.";
+    });
+
+    checkSession();
+  </script>
+</body>
+</html>
