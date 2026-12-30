@@ -8,7 +8,8 @@
   <title>وِصال | WESAL - دعوات رقمية تصنع الذكريات</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
   <style>
     :root {
       --bg-ivory: #faf6f0;
@@ -22,17 +23,15 @@
       --purple-soft: #f2ebff;
       --gold: #c69a55;
       --gold-soft: #f3e6cf;
-      --rose: #b85c6b;
-      --wax: #9e3d4c;
-      --wax-dark: #742633;
+      --wax-1: #c95f6e;
+      --wax-2: #9e3d4c;
+      --wax-3: #742633;
       --border: rgba(110, 63, 232, 0.12);
       --border-warm: rgba(198, 154, 85, 0.28);
       --shadow-sm: 0 8px 24px rgba(31, 22, 51, 0.06);
       --shadow-md: 0 18px 45px rgba(31, 22, 51, 0.10);
       --shadow-lg: 0 28px 70px rgba(31, 22, 51, 0.14);
-      --radius-lg: 26px;
-      --radius-md: 18px;
-      --radius-sm: 12px;
+      --studio-font: "Amiri", serif;
     }
 
     * {
@@ -95,7 +94,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      background: rgba(255, 252, 247, 0.84);
+      background: rgba(255, 252, 247, 0.86);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid rgba(255, 255, 255, 0.85);
@@ -148,14 +147,10 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 22px;
       font-size: 13px;
       font-weight: 700;
       color: var(--ink-soft);
-    }
-
-    .nav-links a {
-      transition: color 0.2s ease;
     }
 
     .nav-links a:hover {
@@ -191,8 +186,10 @@
       box-shadow: 0 10px 24px rgba(110, 63, 232, 0.28);
     }
 
-    .btn-primary:hover {
-      box-shadow: 0 14px 30px rgba(110, 63, 232, 0.36);
+    .btn-whatsapp {
+      background: linear-gradient(120deg, #1b9b4f, #25d366);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(37, 211, 102, 0.28);
     }
 
     .btn-gold {
@@ -202,7 +199,7 @@
     }
 
     .btn-outline {
-      background: rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.85);
       color: var(--ink);
       border: 1px solid var(--border-warm);
     }
@@ -243,7 +240,7 @@
       gap: 8px;
       padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.82);
+      background: rgba(255, 255, 255, 0.85);
       border: 1px solid var(--border-warm);
       color: var(--purple);
       font-size: 12px;
@@ -295,11 +292,6 @@
       transition: all 0.2s ease;
     }
 
-    .occasion-pill:hover {
-      border-color: var(--purple-light);
-      color: var(--purple);
-    }
-
     .occasion-pill.active {
       background: var(--ink);
       color: #fff;
@@ -334,7 +326,7 @@
       color: var(--gold);
     }
 
-    /* ===== Interactive Phone & Wax-Seal Envelope ===== */
+    /* ===== Hero Phone Mockup ===== */
     .hero-stage {
       position: relative;
       display: flex;
@@ -371,16 +363,8 @@
       animation: floatY 4.5s ease-in-out infinite;
     }
 
-    .chip-top {
-      top: 24px;
-      right: 4px;
-    }
-
-    .chip-bottom {
-      bottom: 28px;
-      left: 0;
-      animation-delay: -2s;
-    }
+    .chip-top { top: 24px; right: 4px; }
+    .chip-bottom { bottom: 28px; left: 0; animation-delay: -2s; }
 
     .chip-dot {
       width: 9px;
@@ -432,7 +416,6 @@
       padding: 36px 18px 20px;
     }
 
-    /* Envelope closed view */
     .envelope-view {
       width: 100%;
       display: flex;
@@ -518,7 +501,7 @@
       width: 56px;
       height: 56px;
       border-radius: 50%;
-      background: radial-gradient(circle at 32% 30%, #c95f6e, var(--wax) 58%, var(--wax-dark));
+      background: radial-gradient(circle at 32% 30%, var(--wax-1), var(--wax-2) 58%, var(--wax-3));
       box-shadow: 0 8px 18px rgba(116, 38, 51, 0.4), inset 0 2px 5px rgba(255, 255, 255, 0.35);
       display: grid;
       place-items: center;
@@ -537,21 +520,20 @@
     }
 
     @keyframes pulseSeal {
-      0%, 100% { box-shadow: 0 8px 18px rgba(116, 38, 51, 0.38), 0 0 0 0 rgba(158, 61, 76, 0.35); }
-      50% { box-shadow: 0 8px 22px rgba(116, 38, 51, 0.45), 0 0 0 11px rgba(158, 61, 76, 0); }
+      0%, 100% { box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3), 0 0 0 0 rgba(158, 61, 76, 0.35); }
+      50% { box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35), 0 0 0 11px rgba(158, 61, 76, 0); }
     }
 
     .tap-hint {
       font-size: 12px;
       font-weight: 800;
-      color: var(--wax);
+      color: #9e3d4c;
       background: rgba(255, 255, 255, 0.85);
       padding: 6px 14px;
       border-radius: 999px;
       border: 1px solid rgba(158, 61, 76, 0.18);
     }
 
-    /* Opened Invitation Card Inside Phone */
     .opened-card-view {
       position: absolute;
       inset: 38px 14px 14px;
@@ -657,35 +639,18 @@
       color: var(--muted);
     }
 
-    .rsvp-box {
-      width: 100%;
-      margin-top: auto;
-    }
-
-    .rsvp-btns {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
+    .rsvp-box { width: 100%; margin-top: auto; }
+    .rsvp-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
 
     .rsvp-btn {
       padding: 8px 10px;
       border-radius: 10px;
       font-size: 11px;
       font-weight: 800;
-      transition: 0.2s;
     }
 
-    .rsvp-yes {
-      background: linear-gradient(120deg, var(--purple), var(--purple-light));
-      color: #fff;
-    }
-
-    .rsvp-no {
-      background: #f4eef6;
-      color: var(--ink-soft);
-    }
+    .rsvp-yes { background: linear-gradient(120deg, var(--purple), var(--purple-light)); color: #fff; }
+    .rsvp-no { background: #f4eef6; color: var(--ink-soft); }
 
     .rsvp-status {
       font-size: 11px;
@@ -721,10 +686,8 @@
       100% { opacity: 0; transform: translateY(150px) scale(1.25) rotate(180deg); }
     }
 
-    /* ===== Shared Section Header ===== */
-    .section {
-      padding: 82px 0;
-    }
+    /* ===== Shared Sections ===== */
+    .section { padding: 82px 0; }
 
     .section-alt {
       background: rgba(255, 255, 255, 0.58);
@@ -800,9 +763,7 @@
       border: 1px solid rgba(31, 22, 51, 0.07);
     }
 
-    .template-count strong {
-      color: var(--purple);
-    }
+    .template-count strong { color: var(--purple); }
 
     .filter-pills {
       display: flex;
@@ -870,59 +831,41 @@
       position: absolute;
       inset: 10px;
       border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      border: 1px solid currentColor;
+      opacity: 0.24;
       pointer-events: none;
     }
 
-    .tpl-sample span {
-      font-size: 9px;
-      letter-spacing: 2.5px;
-      font-weight: 800;
-      opacity: 0.8;
-    }
+    .tpl-sample span { font-size: 9px; letter-spacing: 2.5px; font-weight: 800; opacity: 0.8; }
+    .tpl-sample strong { font-family: "Amiri", serif; font-size: 30px; line-height: 1.25; }
+    .tpl-sample em { font-style: normal; font-size: 12px; opacity: 0.88; }
+    .tpl-sample b { font-size: 18px; margin-top: 4px; }
 
-    .tpl-sample strong {
-      font-family: "Amiri", serif;
-      font-size: 30px;
-      line-height: 1.25;
-    }
-
-    .tpl-sample em {
-      font-style: normal;
-      font-size: 12px;
-      opacity: 0.88;
-    }
-
-    .tpl-sample b {
-      font-size: 18px;
-      margin-top: 4px;
-    }
-
+    /* Shared Card Themes */
     .theme-ivory {
       background: radial-gradient(circle at top, #fffdf8, transparent 60%), linear-gradient(145deg, #ebd6b8, #fff7eb);
       color: #6a4d36;
     }
-
     .theme-rose {
       background: linear-gradient(145deg, #fce7ee, #fff9f7, #ecc7d9);
       color: #7d455c;
     }
-
     .theme-purple {
       background: radial-gradient(circle at top left, #c99eff, transparent 55%), linear-gradient(145deg, #4b2688, #8e52d8);
       color: #ffffff;
     }
-
     .theme-navy {
-      background: radial-gradient(circle at top, #4b5580, transparent 58%), linear-gradient(145deg, #141c38, #2c3158);
+      background: radial-gradient(circle at top, #29456b, transparent 58%), linear-gradient(145deg, #071629, #183451);
       color: #f4dca4;
     }
-
+    .theme-royal {
+      background: radial-gradient(circle at top, #362d1e, transparent 60%), linear-gradient(145deg, #0d0c10, #1f1b24);
+      color: #e5c47a;
+    }
     .theme-sage {
       background: linear-gradient(145deg, #dfece0, #fffaf0, #c8dfd1);
       color: #3f5d4d;
     }
-
     .theme-sky {
       background: linear-gradient(145deg, #dcebff, #f9f6ff, #c5d9f5);
       color: #35507a;
@@ -936,21 +879,8 @@
       padding: 14px 6px 4px;
     }
 
-    .tpl-footer h3 {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--ink);
-    }
-
-    .tpl-footer p {
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .tpl-actions {
-      display: flex;
-      gap: 6px;
-    }
+    .tpl-footer h3 { font-size: 15px; font-weight: 800; color: var(--ink); }
+    .tpl-footer p { font-size: 11px; color: var(--muted); }
 
     .btn-mini {
       padding: 7px 12px;
@@ -962,42 +892,25 @@
       transition: 0.2s;
     }
 
-    .btn-mini:hover {
-      background: var(--purple);
-      color: #fff;
-    }
-
-    .empty-state {
-      text-align: center;
-      color: var(--muted);
-      padding: 28px;
-      font-weight: 700;
-    }
+    .btn-mini:hover { background: var(--purple); color: #fff; }
+    .empty-state { text-align: center; color: var(--muted); padding: 28px; font-weight: 700; }
 
     /* ===== Live Design Studio ===== */
     .studio-card {
-      background: rgba(255, 255, 255, 0.84);
+      background: rgba(255, 255, 255, 0.86);
       backdrop-filter: blur(16px);
       border: 1px solid #fff;
       border-radius: 30px;
       box-shadow: var(--shadow-lg);
       padding: 32px;
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1.05fr 0.95fr;
       gap: 34px;
       align-items: start;
     }
 
-    .form-grid {
-      display: grid;
-      gap: 12px;
-    }
-
-    .form-row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
+    .form-grid { display: grid; gap: 12px; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
     .field label {
       display: block;
@@ -1011,7 +924,7 @@
     .field select,
     .field textarea {
       width: 100%;
-      padding: 11px 14px;
+      padding: 10px 14px;
       border-radius: 12px;
       border: 1px solid rgba(110, 63, 232, 0.16);
       background: #fff;
@@ -1028,37 +941,26 @@
       box-shadow: 0 0 0 4px rgba(110, 63, 232, 0.1);
     }
 
-    .theme-swatches {
+    .theme-swatches, .seal-swatches {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 9px;
       margin-top: 4px;
     }
 
     .swatch {
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       border: 3px solid #fff;
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
       transition: transform 0.2s ease, outline 0.2s ease;
     }
 
-    .swatch:hover {
-      transform: scale(1.1);
-    }
+    .swatch:hover { transform: scale(1.1); }
+    .swatch.active { outline: 2.5px solid var(--purple); transform: scale(1.12); }
 
-    .swatch.active {
-      outline: 2.5px solid var(--purple);
-      transform: scale(1.12);
-    }
-
-    .photo-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .photo-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .remove-photo-btn {
       padding: 8px 12px;
@@ -1069,12 +971,13 @@
       font-weight: 800;
     }
 
-    /* Preview Side */
     .studio-preview-wrap {
       background: #fbf8f4;
       border: 1px solid var(--border-warm);
       border-radius: 24px;
       padding: 20px;
+      position: sticky;
+      top: 96px;
     }
 
     .preview-tabs {
@@ -1084,7 +987,7 @@
       background: #efe8df;
       padding: 5px;
       border-radius: 999px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .preview-tab {
@@ -1128,67 +1031,39 @@
       pointer-events: none;
     }
 
-    .live-top {
-      font-size: 12px;
-      font-weight: 700;
-      opacity: 0.85;
-    }
+    .live-top { font-size: 12px; font-weight: 700; opacity: 0.85; }
 
     .live-type {
-      font-family: "Amiri", serif;
-      font-size: 36px;
+      font-family: var(--studio-font);
+      font-size: 34px;
       font-weight: 700;
       line-height: 1.25;
       margin: 6px 0;
     }
 
-    .live-divider {
-      letter-spacing: 5px;
-      font-size: 12px;
-      opacity: 0.7;
-      margin: 4px 0 8px;
-    }
+    .live-divider { letter-spacing: 5px; font-size: 12px; opacity: 0.7; margin: 4px 0 8px; }
 
     .live-name {
-      font-family: "Amiri", serif;
-      font-size: 27px;
+      font-family: var(--studio-font);
+      font-size: 29px;
       font-weight: 700;
       margin-bottom: 10px;
     }
 
     .live-photo {
-      width: 125px;
-      height: 125px;
+      width: 122px;
+      height: 122px;
       object-fit: cover;
       border-radius: 50%;
       border: 3px solid rgba(255, 255, 255, 0.9);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
       margin: 8px 0 12px;
     }
 
-    .live-details {
-      font-size: 13px;
-      font-weight: 700;
-      display: grid;
-      gap: 4px;
-      margin: 6px 0 10px;
-    }
+    .live-details { font-size: 13px; font-weight: 700; display: grid; gap: 4px; margin: 6px 0 10px; }
+    .live-message { font-size: 12.5px; max-width: 310px; opacity: 0.92; }
+    .live-footer-tag { margin-top: 20px; font-size: 9px; letter-spacing: 3px; font-weight: 800; opacity: 0.65; }
 
-    .live-message {
-      font-size: 12.5px;
-      max-width: 310px;
-      opacity: 0.9;
-    }
-
-    .live-footer-tag {
-      margin-top: 20px;
-      font-size: 9px;
-      letter-spacing: 3px;
-      font-weight: 800;
-      opacity: 0.65;
-    }
-
-    /* Studio Envelope Preview Mode */
     .studio-envelope-stage {
       min-height: 430px;
       border-radius: 20px;
@@ -1207,6 +1082,51 @@
     .studio-envelope-stage[hidden],
     .live-card[hidden] {
       display: none;
+    }
+
+    .studio-tools-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .tool-btn {
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 11.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.2s;
+    }
+
+    .tool-btn-main {
+      grid-column: 1 / -1;
+      background: linear-gradient(120deg, var(--purple), var(--purple-light));
+      color: #fff;
+    }
+
+    .tool-btn-soft {
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid var(--border-warm);
+    }
+
+    .tool-btn-soft:hover {
+      border-color: var(--purple);
+      color: var(--purple);
+    }
+
+    .studio-feedback {
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--purple);
+      min-height: 18px;
+      margin-top: 8px;
     }
 
     /* ===== How It Works ===== */
@@ -1237,15 +1157,8 @@
       margin-bottom: 14px;
     }
 
-    .step-card h3 {
-      font-size: 17px;
-      margin-bottom: 6px;
-    }
-
-    .step-card p {
-      font-size: 13px;
-      color: var(--muted);
-    }
+    .step-card h3 { font-size: 17px; margin-bottom: 6px; }
+    .step-card p { font-size: 13px; color: var(--muted); }
 
     /* ===== Packages & Order ===== */
     .packages-grid {
@@ -1268,9 +1181,7 @@
       flex-direction: column;
     }
 
-    .pkg-card:hover {
-      transform: translateY(-4px);
-    }
+    .pkg-card:hover { transform: translateY(-4px); }
 
     .pkg-card.selected {
       border-color: var(--purple);
@@ -1290,23 +1201,22 @@
       border-radius: 999px;
     }
 
-    .pkg-card h3 {
-      font-size: 18px;
-      font-weight: 900;
-      margin-bottom: 4px;
-    }
+    .pkg-card h3 { font-size: 18px; font-weight: 900; margin-bottom: 4px; }
 
     .pkg-price {
-      font-size: 28px;
+      font-size: 32px;
       font-weight: 900;
       color: var(--purple);
-      margin-bottom: 12px;
+      line-height: 1.2;
     }
 
-    .pkg-price small {
-      font-size: 12px;
-      color: var(--muted);
+    .pkg-price small { font-size: 13px; color: var(--muted); font-weight: 700; }
+
+    .pkg-ils {
+      font-size: 11.5px;
       font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 14px;
     }
 
     .pkg-list {
@@ -1335,13 +1245,10 @@
       font-weight: 800;
     }
 
-    .pkg-card.selected .pkg-select-btn {
-      background: var(--purple);
-      color: #fff;
-    }
+    .pkg-card.selected .pkg-select-btn { background: var(--purple); color: #fff; }
 
     .order-box {
-      max-width: 720px;
+      max-width: 740px;
       margin: 0 auto;
       background: #fff;
       border: 1px solid rgba(198, 154, 85, 0.25);
@@ -1355,26 +1262,17 @@
       border: 1px solid rgba(110, 63, 232, 0.16);
       border-radius: 16px;
       padding: 16px;
-      margin: 8px 0;
+      margin: 6px 0;
     }
 
-    .payment-box strong {
-      display: block;
-      font-size: 13px;
-      color: var(--purple);
-      margin-bottom: 4px;
-    }
-
-    .payment-box p {
-      font-size: 12px;
-      color: var(--muted);
-    }
+    .payment-box strong { display: block; font-size: 13px; color: var(--purple); margin-bottom: 4px; }
+    .payment-box p { font-size: 12px; color: var(--muted); }
 
     .order-actions {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1.25fr 0.75fr;
       gap: 12px;
-      margin-top: 10px;
+      margin-top: 8px;
     }
 
     .form-status {
@@ -1382,9 +1280,74 @@
       font-size: 13px;
       font-weight: 800;
       color: var(--purple);
-      margin-top: 12px;
+      margin-top: 10px;
       min-height: 22px;
     }
+
+    /* ===== FAQ ===== */
+    .faq-list {
+      max-width: 760px;
+      margin: 0 auto;
+      display: grid;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: #fff;
+      border: 1px solid rgba(198, 154, 85, 0.22);
+      border-radius: 18px;
+      padding: 16px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .faq-item summary {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .faq-item summary::after {
+      content: "+";
+      color: var(--purple);
+      font-size: 20px;
+      font-weight: 900;
+    }
+
+    .faq-item[open] summary::after { content: "−"; }
+
+    .faq-item p {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    /* ===== Floating WhatsApp Button ===== */
+    .wa-float {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 90;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      background: linear-gradient(120deg, #1b9b4f, #25d366);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 800;
+      box-shadow: 0 12px 28px rgba(37, 211, 102, 0.36);
+      transition: transform 0.2s ease;
+    }
+
+    .wa-float:hover { transform: translateY(-3px); }
 
     /* ===== Footer ===== */
     .footer {
@@ -1394,25 +1357,10 @@
       text-align: center;
     }
 
-    .footer .brand {
-      justify-content: center;
-      color: #fff;
-      margin-bottom: 10px;
-    }
-
-    .footer .brand-text small {
-      color: #d7b8ff;
-    }
-
-    .footer p {
-      font-size: 13px;
-      margin-bottom: 10px;
-    }
-
-    .footer span {
-      font-size: 11px;
-      color: #9e91b5;
-    }
+    .footer .brand { justify-content: center; color: #fff; margin-bottom: 10px; }
+    .footer .brand-text small { color: #d7b8ff; }
+    .footer p { font-size: 13px; margin-bottom: 10px; }
+    .footer span { font-size: 11px; color: #9e91b5; }
 
     /* ===== Modal ===== */
     .modal {
@@ -1427,9 +1375,7 @@
       padding: 18px;
     }
 
-    .modal.open {
-      display: flex;
-    }
+    .modal.open { display: flex; }
 
     .modal-panel {
       width: min(430px, 100%);
@@ -1466,57 +1412,23 @@
       gap: 6px;
     }
 
-    .modal-preview strong {
-      font-family: "Amiri", serif;
-      font-size: 32px;
-    }
+    .modal-preview strong { font-family: "Amiri", serif; font-size: 32px; }
 
     /* ===== Responsive ===== */
     @media (max-width: 960px) {
-      .hero-grid,
-      .studio-card {
-        grid-template-columns: 1fr;
-      }
-
-      .hero-copy {
-        text-align: center;
-      }
-
-      .hero-desc {
-        margin-inline: auto;
-      }
-
-      .occasion-pills,
-      .hero-actions,
-      .hero-trust {
-        justify-content: center;
-      }
-
-      .templates-grid,
-      .packages-grid,
-      .steps-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
+      .hero-grid, .studio-card { grid-template-columns: 1fr; }
+      .studio-preview-wrap { position: static; }
+      .hero-copy { text-align: center; }
+      .hero-desc { margin-inline: auto; }
+      .occasion-pills, .hero-actions, .hero-trust { justify-content: center; }
+      .templates-grid, .packages-grid, .steps-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
     @media (max-width: 720px) {
-      .header-wrap {
-        top: 10px;
-        padding: 0 10px;
-      }
-
-      .navbar {
-        border-radius: 20px;
-        padding: 10px 14px;
-      }
-
-      .menu-toggle {
-        display: grid;
-      }
-
-      .nav-actions .btn-primary {
-        display: none;
-      }
+      .header-wrap { top: 10px; padding: 0 10px; }
+      .navbar { border-radius: 20px; padding: 10px 14px; }
+      .menu-toggle { display: grid; }
+      .nav-actions .btn-primary { display: none; }
 
       .nav-links {
         display: none;
@@ -1534,39 +1446,24 @@
         box-shadow: var(--shadow-lg);
       }
 
-      .nav-links.show {
-        display: flex;
-      }
-
-      .nav-links a {
-        padding: 8px 12px;
-        border-radius: 10px;
-      }
-
-      .nav-links a:hover {
-        background: var(--purple-soft);
-      }
-
-      .floating-chip {
-        display: none;
-      }
+      .nav-links.show { display: flex; }
+      .nav-links a { padding: 8px 12px; border-radius: 10px; }
+      .nav-links a:hover { background: var(--purple-soft); }
+      .floating-chip { display: none; }
 
       .templates-grid,
       .packages-grid,
       .steps-grid,
       .form-row-2,
-      .order-actions {
+      .order-actions,
+      .studio-tools-bar {
         grid-template-columns: 1fr;
       }
 
-      .studio-card,
-      .order-box {
-        padding: 20px 16px;
-      }
-
-      .section {
-        padding: 62px 0;
-      }
+      .studio-card, .order-box { padding: 20px 16px; }
+      .section { padding: 62px 0; }
+      .wa-float span { display: none; }
+      .wa-float { width: 50px; height: 50px; padding: 0; justify-content: center; font-size: 22px; }
     }
   </style>
 </head>
@@ -1587,8 +1484,8 @@
         <a href="#home">الرئيسية</a>
         <a href="#templates">القوالب</a>
         <a href="#editor">صمّم دعوتك</a>
-        <a href="#how">كيف نعمل؟</a>
         <a href="#order">الباقات والطلب</a>
+        <a href="#faq">الأسئلة الشائعة</a>
       </nav>
 
       <div class="nav-actions">
@@ -1609,7 +1506,7 @@
             وكل دعوة تصنع <em>ذكرى</em>
           </h1>
           <p class="hero-desc">
-            رابط واحد أنيق يجمع سحر الورق الفاخر، تجربة فتح الظرف بالختم الشمعي، العدّاد التنازلي، وتأكيد حضور ضيوفك بلمسة واحدة.
+            رابط واحد أنيق يجمع فخامة الورق العاجي، تجربة فتح الظرف بالختم الشمعي، العدّاد التنازلي، خريطة القاعة، وتأكيد حضور ضيوفك بلمسة واحدة.
           </p>
 
           <div class="occasion-pills" id="heroOccasions">
@@ -1622,13 +1519,13 @@
 
           <div class="hero-actions">
             <a href="#editor" class="btn btn-primary">صمّم دعوتك الآن ←</a>
-            <a href="#templates" class="btn btn-outline">تصفّح القوالب</a>
+            <a href="./invite.html" target="_blank" class="btn btn-outline">جرّب دعوة حقيقية ↗</a>
           </div>
 
           <div class="hero-trust">
-            <span><i>✓</i> جاهزة خلال دقائق</span>
-            <span><i>✓</i> تأكيد حضور مباشر RSVP</span>
-            <span><i>✓</i> مشاركة فورية عبر واتساب</span>
+            <span><i>✓</i> تبدأ من $15 فقط</span>
+            <span><i>✓</i> خريطة + عدّاد تنازلي + RSVP</span>
+            <span><i>✓</i> تسليم سريع عبر واتساب</span>
           </div>
         </div>
 
@@ -1649,7 +1546,6 @@
             <div class="phone-screen" id="heroPhone">
               <div class="sparkle-layer" id="sparkleLayer"></div>
 
-              <!-- Closed Envelope View -->
               <div class="envelope-view">
                 <span class="env-top-label" id="envGreeting">بكل الحب ندعوكم</span>
                 <div class="env-names-preview" id="envNames">أحمد ونور</div>
@@ -1661,7 +1557,6 @@
                 <span class="tap-hint">اضغط على الختم لفتح الدعوة ✦</span>
               </div>
 
-              <!-- Opened Card View -->
               <div class="opened-card-view">
                 <span class="opened-badge">WESAL · INVITATION</span>
                 <span class="opened-type" id="openedType">دعوة زفاف</span>
@@ -1707,7 +1602,7 @@
 
         <div class="gallery-controls">
           <div class="search-row">
-            <input type="search" id="searchInput" class="search-input" placeholder="ابحث عن قالب... (مثل: زفاف، خطوبة، تخرج)" aria-label="البحث عن قالب">
+            <input type="search" id="searchInput" class="search-input" placeholder="ابحث عن قالب... (مثل: زفاف، ملكي، خطوبة، تخرج)" aria-label="البحث عن قالب">
             <div class="template-count">عدد القوالب: <strong id="tplCount">6</strong></div>
           </div>
           <div class="filter-pills" id="filterPills">
@@ -1721,21 +1616,29 @@
         </div>
 
         <div class="templates-grid" id="templatesGrid">
-          <article class="tpl-card" data-cat="wedding" data-name="ليلة العمر دعوة زفاف ملكية" data-title="ليلة العمر" data-type="دعوة زفاف" data-sub="بكل الحب ننتظركم" data-theme="theme-ivory">
+          <article class="tpl-card" data-cat="wedding" data-name="ليلة العمر دعوة زفاف عاجي ذهبي" data-title="ليلة العمر" data-type="دعوة زفاف" data-sub="بكل الحب ننتظركم" data-theme="theme-ivory">
             <div class="tpl-sample theme-ivory">
-              <span>WESAL ROYAL</span>
+              <span>WESAL IVORY</span>
               <strong>دعوة زفاف</strong>
               <em>بكل الحب ننتظركم</em>
               <b>✦</b>
             </div>
             <div class="tpl-footer">
-              <div>
-                <h3>ليلة العمر</h3>
-                <p>عاجي وذهبي ملكي</p>
-              </div>
-              <div class="tpl-actions">
-                <button type="button" class="btn-mini" data-preview>معاينة</button>
-              </div>
+              <div><h3>ليلة العمر</h3><p>عاجي وذهبي دافئ</p></div>
+              <button type="button" class="btn-mini" data-preview>معاينة</button>
+            </div>
+          </article>
+
+          <article class="tpl-card" data-cat="wedding" data-name="الفخامة الملكية دعوة زفاف اسود وذهبي" data-title="الفخامة الملكية" data-type="دعوة زفاف" data-sub="ليلة استثنائية بلمسة ملكية" data-theme="theme-royal">
+            <div class="tpl-sample theme-royal">
+              <span>ROYAL EDITION</span>
+              <strong>دعوة ملكية</strong>
+              <em>فخامة الأسود والذهبي</em>
+              <b>♛</b>
+            </div>
+            <div class="tpl-footer">
+              <div><h3>الفخامة الملكية</h3><p>أسود وذهبي فاخر</p></div>
+              <button type="button" class="btn-mini" data-preview>معاينة</button>
             </div>
           </article>
 
@@ -1747,35 +1650,12 @@
               <b>♡</b>
             </div>
             <div class="tpl-footer">
-              <div>
-                <h3>بداية حكاية</h3>
-                <p>لمسة وردية رومانسية</p>
-              </div>
-              <div class="tpl-actions">
-                <button type="button" class="btn-mini" data-preview>معاينة</button>
-              </div>
+              <div><h3>بداية حكاية</h3><p>لمسة وردية رومانسية</p></div>
+              <button type="button" class="btn-mini" data-preview>معاينة</button>
             </div>
           </article>
 
-          <article class="tpl-card" data-cat="birthday" data-name="يوم مميز عيد ميلاد" data-title="يوم مميز" data-type="عيد ميلاد" data-sub="يوم مليء بالفرح والبهجة" data-theme="theme-purple">
-            <div class="tpl-sample theme-purple">
-              <span>IT'S YOUR DAY</span>
-              <strong>عيد ميلاد</strong>
-              <em>يوم مليء بالفرح</em>
-              <b>✧</b>
-            </div>
-            <div class="tpl-footer">
-              <div>
-                <h3>يوم مميز</h3>
-                <p>بنفسجي عصري نابض</p>
-              </div>
-              <div class="tpl-actions">
-                <button type="button" class="btn-mini" data-preview>معاينة</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="tpl-card" data-cat="graduation" data-name="ثمرة النجاح حفل تخرج" data-title="ثمرة النجاح" data-type="حفل تخرج" data-sub="ثمرة تعب وسنوات من الطموح" data-theme="theme-navy">
+          <article class="tpl-card" data-cat="graduation" data-name="ثمرة النجاح حفل تخرج كحلي وذهبي" data-title="ثمرة النجاح" data-type="حفل تخرج" data-sub="ثمرة تعب وسنوات من الطموح" data-theme="theme-navy">
             <div class="tpl-sample theme-navy">
               <span>NEXT CHAPTER</span>
               <strong>حفل تخرج</strong>
@@ -1783,13 +1663,21 @@
               <b>✦</b>
             </div>
             <div class="tpl-footer">
-              <div>
-                <h3>ثمرة النجاح</h3>
-                <p>كحلي فاخر مع ذهبي</p>
-              </div>
-              <div class="tpl-actions">
-                <button type="button" class="btn-mini" data-preview>معاينة</button>
-              </div>
+              <div><h3>ثمرة النجاح</h3><p>كحلي فاخر مع ذهبي</p></div>
+              <button type="button" class="btn-mini" data-preview>معاينة</button>
+            </div>
+          </article>
+
+          <article class="tpl-card" data-cat="birthday" data-name="يوم مميز عيد ميلاد بنفسجي" data-title="يوم مميز" data-type="عيد ميلاد" data-sub="يوم مليء بالفرح والبهجة" data-theme="theme-purple">
+            <div class="tpl-sample theme-purple">
+              <span>IT'S YOUR DAY</span>
+              <strong>عيد ميلاد</strong>
+              <em>يوم مليء بالفرح</em>
+              <b>✧</b>
+            </div>
+            <div class="tpl-footer">
+              <div><h3>يوم مميز</h3><p>بنفسجي عصري نابض</p></div>
+              <button type="button" class="btn-mini" data-preview>معاينة</button>
             </div>
           </article>
 
@@ -1801,31 +1689,8 @@
               <b>❀</b>
             </div>
             <div class="tpl-footer">
-              <div>
-                <h3>لمة أحباب</h3>
-                <p>أخضر هادئ ودافئ</p>
-              </div>
-              <div class="tpl-actions">
-                <button type="button" class="btn-mini" data-preview>معاينة</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="tpl-card" data-cat="family" data-name="بكل المحبة تهنئة وكرت رقمي" data-title="بكل المحبة" data-type="تهنئة خاصة" data-sub="أجمل الأمنيات لكم دائماً" data-theme="theme-sky">
-            <div class="tpl-sample theme-sky">
-              <span>SPECIAL CARD</span>
-              <strong>تهنئة خاصة</strong>
-              <em>أجمل الأمنيات لكم</em>
-              <b>✧</b>
-            </div>
-            <div class="tpl-footer">
-              <div>
-                <h3>بكل المحبة</h3>
-                <p>كرت تهنئة سماوي راقٍ</p>
-              </div>
-              <div class="tpl-actions">
-                <button type="button" class="btn-mini" data-preview>معاينة</button>
-              </div>
+              <div><h3>لمة أحباب</h3><p>أخضر هادئ ودافئ</p></div>
+              <button type="button" class="btn-mini" data-preview>معاينة</button>
             </div>
           </article>
         </div>
@@ -1838,24 +1703,34 @@
     <section class="section" id="editor">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">مساحتك الإبداعية</span>
-          <h2>صمّم دعوتك <em>بنفسك</em></h2>
-          <p>عدّل البيانات والألوان وأضف صورتك وشاهد التغيير لحظياً، ثم جرّب فتح الظرف مباشرة.</p>
+          <span class="eyebrow">استوديو التصميم المباشر</span>
+          <h2>صمّم دعوتك <em>وجرّبها فوراً</em></h2>
+          <p>خصّص البيانات والألوان والخط والختم الشمعي، وافتحها بصفحة دعوة كاملة أو احفظها كصورة PNG.</p>
         </div>
 
         <div class="studio-card">
           <div class="form-grid">
-            <div class="field">
-              <label for="eventType">نوع المناسبة</label>
-              <select id="eventType">
-                <option value="دعوة زفاف">دعوة زفاف</option>
-                <option value="دعوة خطوبة">دعوة خطوبة</option>
-                <option value="حفل تخرج">حفل تخرج</option>
-                <option value="عيد ميلاد">عيد ميلاد</option>
-                <option value="مناسبة عائلية">مناسبة عائلية</option>
-                <option value="تهنئة خاصة">تهنئة خاصة</option>
-                <option value="دعوة خاصة">دعوة خاصة</option>
-              </select>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="eventType">نوع المناسبة</label>
+                <select id="eventType">
+                  <option value="دعوة زفاف">دعوة زفاف</option>
+                  <option value="دعوة خطوبة">دعوة خطوبة</option>
+                  <option value="حفل تخرج">حفل تخرج</option>
+                  <option value="عيد ميلاد">عيد ميلاد</option>
+                  <option value="مناسبة عائلية">مناسبة عائلية</option>
+                  <option value="تهنئة خاصة">تهنئة خاصة</option>
+                  <option value="دعوة خاصة">دعوة خاصة</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fontChoice">نوع الخط العربي</label>
+                <select id="fontChoice">
+                  <option value="amiri">أميري كلاسيكي فاخر</option>
+                  <option value="ruqaa">خط الرقعة الأصيل</option>
+                  <option value="cairo">كايرو عصري أنيق</option>
+                </select>
+              </div>
             </div>
 
             <div class="field">
@@ -1866,7 +1741,7 @@
             <div class="form-row-2">
               <div class="field">
                 <label for="eventDate">تاريخ المناسبة</label>
-                <input type="date" id="eventDate">
+                <input type="date" id="eventDate" value="2027-01-15">
               </div>
               <div class="field">
                 <label for="eventTime">وقت المناسبة</label>
@@ -1874,616 +1749,24 @@
               </div>
             </div>
 
-            <div class="field">
-              <label for="eventPlace">مكان المناسبة</label>
-              <input type="text" id="eventPlace" placeholder="مثلاً: قاعة الأمير الملكية" value="قاعة الأمير الملكية">
+            <div class="form-row-2">
+              <div class="field">
+                <label for="eventPlace">مكان المناسبة</label>
+                <input type="text" id="eventPlace" placeholder="مثلاً: قاعة الأمير الملكية" value="قاعة الأمير الملكية">
+              </div>
+              <div class="field">
+                <label for="eventMap">رابط خرائط جوجل (اختياري)</label>
+                <input type="url" id="eventMap" placeholder="https://maps.google.com/...">
+              </div>
             </div>
 
             <div class="field">
               <label for="eventMessage">رسالة الدعوة</label>
-              <textarea id="eventMessage" rows="3" placeholder="يسعدنا حضوركم ومشاركتنا فرحتنا">يسعدنا حضوركم ومشاركتنا أجمل لحظات حياتنا، فبوجودكم تكتمل الفرحة.</textarea>
+              <textarea id="eventMessage" rows="2" placeholder="يسعدنا حضوركم ومشاركتنا فرحتنا">يسعدنا حضوركم ومشاركتنا أجمل لحظات حياتنا، فبوجودكم تكتمل الفرحة.</textarea>
             </div>
 
             <div class="field">
-              <label>لون وثيم البطاقة</label>
+              <label>ثيم وألوان البطاقة</label>
               <div class="theme-swatches" id="themeSwatches">
                 <button type="button" class="swatch active" data-theme="theme-ivory" style="background:linear-gradient(135deg,#ebd6b8,#fff7eb)" title="عاجي ملكي"></button>
-                <button type="button" class="swatch" data-theme="theme-rose" style="background:linear-gradient(135deg,#fce7ee,#ecc7d9)" title="وردي رومانسي"></button>
-                <button type="button" class="swatch" data-theme="theme-purple" style="background:linear-gradient(135deg,#4b2688,#9e67f5)" title="بنفسجي عصري"></button>
-                <button type="button" class="swatch" data-theme="theme-navy" style="background:linear-gradient(135deg,#141c38,#353c6b)" title="كحلي وذهبي"></button>
-                <button type="button" class="swatch" data-theme="theme-sage" style="background:linear-gradient(135deg,#dfece0,#b7d6c3)" title="أخضر هادئ"></button>
-                <button type="button" class="swatch" data-theme="theme-sky" style="background:linear-gradient(135deg,#dcebff,#bdd5f7)" title="سماوي ناعم"></button>
-              </div>
-            </div>
-
-            <div class="field">
-              <label for="eventPhoto">صورة المناسبة (اختياري)</label>
-              <div class="photo-controls">
-                <input type="file" id="eventPhoto" accept="image/*">
-                <button type="button" class="remove-photo-btn" id="removePhotoBtn" hidden>حذف الصورة</button>
-              </div>
-            </div>
-
-            <a href="#order" class="btn btn-primary" style="width:100%;margin-top:6px;">اعتماد التصميم والانتقال للطلب ←</a>
-          </div>
-
-          <div class="studio-preview-wrap">
-            <div class="preview-tabs">
-              <button type="button" class="preview-tab active" id="tabCard">معاينة البطاقة</button>
-              <button type="button" class="preview-tab" id="tabEnvelope">تجربة فتح الظرف 💌</button>
-            </div>
-
-            <!-- Live Card Preview -->
-            <div class="live-card theme-ivory" id="liveCard">
-              <span class="live-top">بكل الحب ندعوكم</span>
-              <h3 class="live-type" id="previewType">دعوة زفاف</h3>
-              <div class="live-divider">✦ ✦ ✦</div>
-              <h2 class="live-name" id="previewName">أحمد ونور</h2>
-              <img id="previewPhoto" class="live-photo" alt="صورة المناسبة" hidden>
-              <div class="live-details">
-                <span id="previewDate">📅 سيتم تحديد الموعد · 8:00 مساءً</span>
-                <span id="previewPlace">📍 قاعة الأمير الملكية</span>
-              </div>
-              <p class="live-message" id="previewMessage">يسعدنا حضوركم ومشاركتنا أجمل لحظات حياتنا، فبوجودكم تكتمل الفرحة.</p>
-              <span class="live-footer-tag">WESAL · WITH LOVE</span>
-            </div>
-
-            <!-- Studio Envelope Test Mode -->
-            <div class="studio-envelope-stage" id="studioEnvelopeStage" hidden>
-              <span class="env-top-label">بكل الحب ندعوكم</span>
-              <div class="env-names-preview" id="studioEnvNames">أحمد ونور</div>
-              <div class="envelope-box" id="studioEnvelope" role="button" tabindex="0" aria-label="اضغط لفتح الظرف">
-                <div class="env-liner"></div>
-                <div class="env-flap"></div>
-                <div class="wax-seal">و</div>
-              </div>
-              <span class="tap-hint">اضغط على الختم الشمعي لفتح بطاقتك ✦</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- How It Works -->
-    <section class="section section-alt" id="how">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">بكل سهولة وسرعة</span>
-          <h2>كيف تعمل <em>وِصال؟</em></h2>
-          <p>ثلاث خطوات بسيطة تفصلك عن رابط دعوتك التفاعلية الخاصة.</p>
-        </div>
-
-        <div class="steps-grid">
-          <div class="step-card">
-            <span class="step-num">01</span>
-            <h3>اختر قالبك</h3>
-            <p>تصفح قوالبنا المصممة بعناية واختر الأسلوب والألوان التي تعبّر عن مناسبتك.</p>
-          </div>
-          <div class="step-card">
-            <span class="step-num">02</span>
-            <h3>خصّص التفاصيل</h3>
-            <p>أضف الأسماء والتاريخ والمكان ورسالتك الخاصة، وجرّب فتح الظرف مباشرة قبل الطلب.</p>
-          </div>
-          <div class="step-card">
-            <span class="step-num">03</span>
-            <h3>استلم رابطك وشاركه</h3>
-            <p>اختر الباقة وأرسل طلبك، لنجهز لك رابطاً خاصاً وجاهزاً للمشاركة مع ضيوفك عبر واتساب.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Packages & Order Section -->
-    <section class="section" id="order">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">اختر الباقة المناسبة</span>
-          <h2>الباقات وتأكيد <em>الطلب</em></h2>
-          <p>اضغط على الباقة لاختيارها تلقائياً ثم أكمل بيانات التواصل.</p>
-        </div>
-
-        <div class="packages-grid" id="packagesGrid">
-          <div class="pkg-card" data-pkg="الباقة الأساسية">
-            <h3>الباقة الأساسية</h3>
-            <div class="pkg-price">25 <small>شيكل</small></div>
-            <ul class="pkg-list">
-              <li>بطاقة رقمية أنيقة بدقة عالية</li>
-              <li>تخصيص الأسماء والموعد والمكان</li>
-              <li>رابط مباشر للمشاركة عبر واتساب</li>
-            </ul>
-            <button type="button" class="pkg-select-btn">اختيار الباقة</button>
-          </div>
-
-          <div class="pkg-card selected" data-pkg="الباقة المميزة">
-            <span class="pkg-badge">الأكثر طلباً ✦</span>
-            <h3>الباقة المميزة</h3>
-            <div class="pkg-price">50 <small>شيكل</small></div>
-            <ul class="pkg-list">
-              <li>تجربة فتح الظرف بالختم الشمعي التفاعلي</li>
-              <li>عدّاد تنازلي وموقع القاعة على الخريطة</li>
-              <li>تأكيد حضور الضيوف (RSVP)</li>
-              <li>إضافة صورة أو خلفية موسيقية هادئة</li>
-            </ul>
-            <button type="button" class="pkg-select-btn">تم الاختيار ✓</button>
-          </div>
-
-          <div class="pkg-card" data-pkg="الباقة الملكية">
-            <h3>الباقة الملكية</h3>
-            <div class="pkg-price">85 <small>شيكل</small></div>
-            <ul class="pkg-list">
-              <li>تصميم خاص وحصري من الصفر لمناسبتك</li>
-              <li>كل مزايا الباقة المميزة مع لوحة متابعة الضيوف</li>
-              <li>ألبوم صور ومباركات الضيوف</li>
-              <li>أولوية التنفيذ وتعديلات مفتوحة</li>
-            </ul>
-            <button type="button" class="pkg-select-btn">اختيار الباقة</button>
-          </div>
-        </div>
-
-        <form class="order-box form-grid" id="orderForm">
-          <div class="form-row-2">
-            <div class="field">
-              <label for="customerName">اسم العميل</label>
-              <input type="text" id="customerName" placeholder="الاسم الكامل" required>
-            </div>
-            <div class="field">
-              <label for="customerPhone">رقم الهاتف أو واتساب</label>
-              <input type="tel" id="customerPhone" placeholder="مثال: 059XXXXXXX" required>
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="packageSelect">الباقة المختارة</label>
-            <select id="packageSelect" required>
-              <option value="الباقة الأساسية">الباقة الأساسية (25 شيكل)</option>
-              <option value="الباقة المميزة" selected>الباقة المميزة (50 شيكل)</option>
-              <option value="الباقة الملكية">الباقة الملكية (85 شيكل)</option>
-            </select>
-          </div>
-
-          <div class="payment-box">
-            <strong>طريقة الدفع المعتمدة</strong>
-            <p>التحويل عبر بنك فلسطين أو PalPay. بعد إرسال الطلب أو نسخه لواتساب، سيتم تأكيد تفاصيل الحساب وتنفيذ دعوتك مباشرة.</p>
-          </div>
-
-          <div class="field">
-            <label for="paymentReceipt">صورة إشعار الدفع (اختياري حالياً)</label>
-            <input type="file" id="paymentReceipt" accept="image/*,.pdf">
-          </div>
-
-          <div class="order-actions">
-            <button type="submit" class="btn btn-primary">تأكيد الطلب للمراجعة</button>
-            <button type="button" class="btn btn-gold" id="copyOrderBtn">نسخ تفاصيل الطلب لواتساب 📋</button>
-          </div>
-          <div class="form-status" id="orderStatus" role="status"></div>
-        </form>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container">
-      <a href="#home" class="brand">
-        <span class="brand-mark">و</span>
-        <span class="brand-text">
-          <strong>وِصال</strong>
-          <small>WESAL</small>
-        </span>
-      </a>
-      <p>كل مناسبة تبدأ بدعوة.. وكل دعوة تصنع ذكرى.</p>
-      <span>© 2026 WESAL · جميع الحقوق محفوظة</span>
-    </div>
-  </footer>
-
-  <!-- Template Preview Modal -->
-  <div class="modal" id="previewModal" aria-hidden="true">
-    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <button type="button" class="modal-close" id="modalClose" aria-label="إغلاق">×</button>
-      <span class="eyebrow" style="margin-bottom:8px;">معاينة القالب</span>
-      <h2 id="modalTitle" style="font-size:22px;">اسم القالب</h2>
-      <div class="modal-preview theme-ivory" id="modalPreview">
-        <span>WESAL</span>
-        <strong id="modalType">دعوة زفاف</strong>
-        <p id="modalSub" style="font-size:13px;">بكل الحب ننتظركم</p>
-        <b>✦</b>
-      </div>
-      <button type="button" class="btn btn-primary" id="applyTemplateBtn" style="width:100%;">تطبيق القالب في المصمم ←</button>
-    </div>
-  </div>
-
-  <script>
-    // ===== Mobile Menu =====
-    const menuToggle = document.getElementById("menuToggle");
-    const navLinks = document.getElementById("navLinks");
-    menuToggle.addEventListener("click", () => {
-      navLinks.classList.toggle("show");
-    });
-    navLinks.querySelectorAll("a").forEach(link => {
-      link.addEventListener("click", () => navLinks.classList.remove("show"));
-    });
-
-    // ===== Hero Interactive Occasions & Wax-Seal Envelope =====
-    const heroData = {
-      wedding: {
-        greeting: "بكل الحب ندعوكم",
-        type: "دعوة زفاف",
-        names: "أحمد ونور",
-        msg: "نتشرف بدعوتكم لمشاركتنا فرحتنا الكبرى في هذه الليلة المميزة.",
-        date: "📅 الجمعة 25 سبتمبر 2026 · 8:00 مساءً",
-        place: "📍 قاعة الأمير الملكية"
-      },
-      engagement: {
-        greeting: "تكتمل فرحتنا بحضوركم",
-        type: "دعوة خطوبة",
-        names: "يوسف وسارة",
-        msg: "بداية حكاية جديدة نكتب سطرها الأول بوجود أغلى الناس على قلوبنا.",
-        date: "📅 الخميس 12 نوفمبر 2026 · 7:30 مساءً",
-        place: "📍 صالة الروز الذهبي"
-      },
-      graduation: {
-        greeting: "لحظة فخر وإنجاز",
-        type: "حفل تخرج",
-        names: "الخريجة لينا",
-        msg: "بعد سنوات من الجهد والطموح، يسعدني أن تشاركوني فرحة التخرج.",
-        date: "📅 السبت 18 يوليو 2026 · 6:00 مساءً",
-        place: "📍 القاعة الكبرى للاحتفالات"
-      },
-      birthday: {
-        greeting: "يوم مليء بالبهجة",
-        type: "عيد ميلاد",
-        names: "عيد ميلاد آدم",
-        msg: "انضموا إلينا لنحتفل معاً بيوم مميز مليء بالضحك والذكريات الجميلة.",
-        date: "📅 الأحد 4 أكتوبر 2026 · 5:00 مساءً",
-        place: "📍 حديقة الياسمين"
-      },
-      family: {
-        greeting: "أهلاً وسهلاً بالأحباب",
-        type: "مناسبة خاصة",
-        names: "عائلة القهوجي",
-        msg: "تجمعنا المحبة والود في أمسية عائلية دافئة ننتظركم فيها بشوق.",
-        date: "📅 الجمعة 30 أكتوبر 2026 · 7:00 مساءً",
-        place: "📍 ديوان العائلة"
-      }
-    };
-
-    const heroPhone = document.getElementById("heroPhone");
-    const heroEnvelope = document.getElementById("heroEnvelope");
-    const closeHeroEnv = document.getElementById("closeHeroEnv");
-    const sparkleLayer = document.getElementById("sparkleLayer");
-    const rsvpStatus = document.getElementById("rsvpStatus");
-
-    function triggerSparkles() {
-      const icons = ["✦", "✧", "✨", "💛", "💜"];
-      for (let i = 0; i < 16; i++) {
-        const s = document.createElement("span");
-        s.className = "sparkle";
-        s.textContent = icons[Math.floor(Math.random() * icons.length)];
-        s.style.left = Math.random() * 90 + 5 + "%";
-        s.style.top = Math.random() * 35 + 10 + "%";
-        s.style.animationDelay = Math.random() * 0.25 + "s";
-        sparkleLayer.appendChild(s);
-        setTimeout(() => s.remove(), 1600);
-      }
-    }
-
-    function openHeroEnvelope() {
-      heroEnvelope.classList.add("opening");
-      setTimeout(() => {
-        heroPhone.classList.add("is-open");
-        triggerSparkles();
-      }, 360);
-    }
-
-    function resetHeroEnvelope() {
-      heroPhone.classList.remove("is-open");
-      heroEnvelope.classList.remove("opening");
-      rsvpStatus.textContent = "";
-    }
-
-    heroEnvelope.addEventListener("click", openHeroEnvelope);
-    heroEnvelope.addEventListener("keydown", e => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        openHeroEnvelope();
-      }
-    });
-    closeHeroEnv.addEventListener("click", resetHeroEnvelope);
-
-    document.getElementById("rsvpYes").addEventListener("click", () => {
-      rsvpStatus.textContent = "تم تسجيل حضورك بنجاح! ننتظرك بشوق ✦";
-      triggerSparkles();
-    });
-    document.getElementById("rsvpNo").addEventListener("click", () => {
-      rsvpStatus.textContent = "تم استلام اعتذارك، نتمنى لك كل الخير.";
-    });
-
-    document.querySelectorAll("#heroOccasions .occasion-pill").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#heroOccasions .occasion-pill").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        const data = heroData[btn.dataset.occ];
-        document.getElementById("envGreeting").textContent = data.greeting;
-        document.getElementById("envNames").textContent = data.names;
-        document.getElementById("openedType").textContent = data.type;
-        document.getElementById("openedNames").textContent = data.names;
-        document.getElementById("openedMsg").textContent = data.msg;
-        document.getElementById("openedDate").textContent = data.date;
-        document.getElementById("openedPlace").textContent = data.place;
-        rsvpStatus.textContent = "";
-      });
-    });
-
-    // Live ticking countdown in Hero phone
-    let cdTotalSeconds = (18 * 86400) + (14 * 3600) + (32 * 60) + 45;
-    setInterval(() => {
-      if (cdTotalSeconds > 0) cdTotalSeconds--;
-      const d = Math.floor(cdTotalSeconds / 86400);
-      const h = Math.floor((cdTotalSeconds % 86400) / 3600);
-      const m = Math.floor((cdTotalSeconds % 3600) / 60);
-      const s = cdTotalSeconds % 60;
-      document.getElementById("cdDays").textContent = String(d).padStart(2, "0");
-      document.getElementById("cdHours").textContent = String(h).padStart(2, "0");
-      document.getElementById("cdMins").textContent = String(m).padStart(2, "0");
-      document.getElementById("cdSecs").textContent = String(s).padStart(2, "0");
-    }, 1000);
-
-    // ===== Templates Search, Filter & Modal =====
-    const searchInput = document.getElementById("searchInput");
-    const filterButtons = document.querySelectorAll("#filterPills .filter-btn");
-    const templateCards = document.querySelectorAll("#templatesGrid .tpl-card");
-    const tplCount = document.getElementById("tplCount");
-    const emptyState = document.getElementById("emptyState");
-    let activeFilter = "all";
-
-    function filterTemplates() {
-      const q = searchInput.value.trim().toLowerCase();
-      let visible = 0;
-      templateCards.forEach(card => {
-        const catMatch = activeFilter === "all" || card.dataset.cat === activeFilter;
-        const textMatch = !q || card.dataset.name.toLowerCase().includes(q);
-        const show = catMatch && textMatch;
-        card.style.display = show ? "" : "none";
-        if (show) visible++;
-      });
-      tplCount.textContent = visible;
-      emptyState.hidden = visible > 0;
-    }
-
-    searchInput.addEventListener("input", filterTemplates);
-    filterButtons.forEach(btn => {
-      btn.addEventListener("click", () => {
-        filterButtons.forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeFilter = btn.dataset.filter;
-        filterTemplates();
-      });
-    });
-
-    // Modal logic
-    const previewModal = document.getElementById("previewModal");
-    const modalTitle = document.getElementById("modalTitle");
-    const modalPreview = document.getElementById("modalPreview");
-    const modalType = document.getElementById("modalType");
-    const modalSub = document.getElementById("modalSub");
-    const applyTemplateBtn = document.getElementById("applyTemplateBtn");
-    let selectedModalTpl = null;
-
-    document.querySelectorAll("[data-preview]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const card = btn.closest(".tpl-card");
-        selectedModalTpl = {
-          title: card.dataset.title,
-          type: card.dataset.type,
-          sub: card.dataset.sub,
-          theme: card.dataset.theme
-        };
-        modalTitle.textContent = selectedModalTpl.title;
-        modalType.textContent = selectedModalTpl.type;
-        modalSub.textContent = selectedModalTpl.sub;
-        modalPreview.className = "modal-preview " + selectedModalTpl.theme;
-        previewModal.classList.add("open");
-        previewModal.setAttribute("aria-hidden", "false");
-      });
-    });
-
-    function closeModal() {
-      previewModal.classList.remove("open");
-      previewModal.setAttribute("aria-hidden", "true");
-    }
-
-    document.getElementById("modalClose").addEventListener("click", closeModal);
-    previewModal.addEventListener("click", e => {
-      if (e.target === previewModal) closeModal();
-    });
-    document.addEventListener("keydown", e => {
-      if (e.key === "Escape") closeModal();
-    });
-
-    // ===== Live Design Studio =====
-    const eventType = document.getElementById("eventType");
-    const personName = document.getElementById("personName");
-    const eventDate = document.getElementById("eventDate");
-    const eventTime = document.getElementById("eventTime");
-    const eventPlace = document.getElementById("eventPlace");
-    const eventMessage = document.getElementById("eventMessage");
-    const eventPhoto = document.getElementById("eventPhoto");
-    const removePhotoBtn = document.getElementById("removePhotoBtn");
-    const liveCard = document.getElementById("liveCard");
-    const previewType = document.getElementById("previewType");
-    const previewName = document.getElementById("previewName");
-    const previewDate = document.getElementById("previewDate");
-    const previewPlace = document.getElementById("previewPlace");
-    const previewMessage = document.getElementById("previewMessage");
-    const previewPhoto = document.getElementById("previewPhoto");
-    const studioEnvNames = document.getElementById("studioEnvNames");
-    const swatches = document.querySelectorAll("#themeSwatches .swatch");
-    let currentTheme = "theme-ivory";
-
-    function formatArabicTime(timeStr) {
-      if (!timeStr) return "";
-      const [hRaw, m] = timeStr.split(":");
-      let h = parseInt(hRaw, 10);
-      const period = h >= 12 ? "مساءً" : "صباحاً";
-      h = h % 12 || 12;
-      return `${h}:${m} ${period}`;
-    }
-
-    function updateStudioPreview() {
-      const nameVal = personName.value.trim() || "اسم صاحب المناسبة";
-      previewType.textContent = eventType.value;
-      previewName.textContent = nameVal;
-      studioEnvNames.textContent = nameVal;
-
-      let dateText = "سيتم تحديد الموعد";
-      if (eventDate.value) {
-        const d = new Date(eventDate.value + "T00:00:00");
-        dateText = d.toLocaleDateString("ar-EG", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
-      }
-      const timeText = formatArabicTime(eventTime.value);
-      previewDate.textContent = "📅 " + dateText + (timeText ? " · " + timeText : "");
-      previewPlace.textContent = "📍 " + (eventPlace.value.trim() || "مكان المناسبة");
-      previewMessage.textContent = eventMessage.value.trim() || "يسعدنا حضوركم ومشاركتنا فرحتنا";
-    }
-
-    function setStudioTheme(themeName) {
-      currentTheme = themeName;
-      liveCard.className = "live-card " + themeName;
-      swatches.forEach(s => s.classList.toggle("active", s.dataset.theme === themeName));
-    }
-
-    [eventType, personName, eventDate, eventTime, eventPlace, eventMessage].forEach(el => {
-      el.addEventListener("input", updateStudioPreview);
-      el.addEventListener("change", updateStudioPreview);
-    });
-
-    swatches.forEach(s => {
-      s.addEventListener("click", () => setStudioTheme(s.dataset.theme));
-    });
-
-    eventPhoto.addEventListener("change", () => {
-      const file = eventPhoto.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = e => {
-        previewPhoto.src = e.target.result;
-        previewPhoto.hidden = false;
-        removePhotoBtn.hidden = false;
-      };
-      reader.readAsDataURL(file);
-    });
-
-    removePhotoBtn.addEventListener("click", () => {
-      eventPhoto.value = "";
-      previewPhoto.src = "";
-      previewPhoto.hidden = true;
-      removePhotoBtn.hidden = true;
-    });
-
-    applyTemplateBtn.addEventListener("click", () => {
-      if (!selectedModalTpl) return;
-      eventType.value = selectedModalTpl.type;
-      setStudioTheme(selectedModalTpl.theme);
-      updateStudioPreview();
-      closeModal();
-      document.getElementById("editor").scrollIntoView({ behavior: "smooth" });
-    });
-
-    // Toggle between Card View and Envelope View in Studio
-    const tabCard = document.getElementById("tabCard");
-    const tabEnvelope = document.getElementById("tabEnvelope");
-    const studioEnvelopeStage = document.getElementById("studioEnvelopeStage");
-    const studioEnvelope = document.getElementById("studioEnvelope");
-
-    function showCardTab() {
-      tabCard.classList.add("active");
-      tabEnvelope.classList.remove("active");
-      liveCard.hidden = false;
-      studioEnvelopeStage.hidden = true;
-      studioEnvelope.classList.remove("opening");
-    }
-
-    function showEnvelopeTab() {
-      tabEnvelope.classList.add("active");
-      tabCard.classList.remove("active");
-      liveCard.hidden = true;
-      studioEnvelopeStage.hidden = false;
-      studioEnvelope.classList.remove("opening");
-    }
-
-    tabCard.addEventListener("click", showCardTab);
-    tabEnvelope.addEventListener("click", showEnvelopeTab);
-
-    studioEnvelope.addEventListener("click", () => {
-      studioEnvelope.classList.add("opening");
-      setTimeout(() => {
-        showCardTab();
-      }, 480);
-    });
-
-    // ===== Packages & Order Form =====
-    const pkgCards = document.querySelectorAll("#packagesGrid .pkg-card");
-    const packageSelect = document.getElementById("packageSelect");
-    const orderForm = document.getElementById("orderForm");
-    const orderStatus = document.getElementById("orderStatus");
-    const copyOrderBtn = document.getElementById("copyOrderBtn");
-
-    function syncPackageCards(selectedValue) {
-      pkgCards.forEach(card => {
-        const isMatch = card.dataset.pkg === selectedValue;
-        card.classList.toggle("selected", isMatch);
-        card.querySelector(".pkg-select-btn").textContent = isMatch ? "تم الاختيار ✓" : "اختيار الباقة";
-      });
-    }
-
-    pkgCards.forEach(card => {
-      card.addEventListener("click", () => {
-        packageSelect.value = card.dataset.pkg;
-        syncPackageCards(card.dataset.pkg);
-      });
-    });
-
-    packageSelect.addEventListener("change", () => {
-      syncPackageCards(packageSelect.value);
-    });
-
-    function buildOrderSummary() {
-      const cName = document.getElementById("customerName").value.trim() || "غير محدد";
-      const cPhone = document.getElementById("customerPhone").value.trim() || "غير محدد";
-      return [
-        "✦ طلب دعوة رقمية جديدة - منصة وِصال | WESAL ✦",
-        `• اسم العميل: ${cName}`,
-        `• رقم التواصل: ${cPhone}`,
-        `• الباقة: ${packageSelect.value}`,
-        `• نوع المناسبة: ${eventType.value}`,
-        `• الأسماء: ${personName.value.trim() || "غير محدد"}`,
-        `• الموعد: ${eventDate.value || "غير محدد"} (${formatArabicTime(eventTime.value) || "غير محدد"})`,
-        `• المكان: ${eventPlace.value.trim() || "غير محدد"}`,
-        `• الرسالة: ${eventMessage.value.trim() || "—"}`
-      ].join("\n");
-    }
-
-    orderForm.addEventListener("submit", e => {
-      e.preventDefault();
-      orderStatus.textContent = "تم تجهيز طلبك بنجاح ✦ اضغط على زر (نسخ تفاصيل الطلب لواتساب) لإرساله مباشرة.";
-    });
-
-    copyOrderBtn.addEventListener("click", async () => {
-      const text = buildOrderSummary();
-      try {
-        await navigator.clipboard.writeText(text);
-        orderStatus.textContent = "تم نسخ تفاصيل الطلب بالكامل ✓ يمكنك لصقها وإرسالها الآن عبر واتساب.";
-      } catch {
-        const area = document.createElement("textarea");
-        area.value = text;
-        document.body.appendChild(area);
-        area.select();
-        document.execCommand("copy");
-        area.remove();
-        orderStatus.textContent = "تم نسخ تفاصيل الطلب بالكامل ✓ يمكنك لصقها الآن في واتساب.";
-      }
-    });
-
-    updateStudioPreview();
-  </script>
-</body>
-</html>
+    
