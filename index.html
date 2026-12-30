@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#110f0d">
+  <title>وِصال | WESAL — دعوات رقمية فاخرة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="header-wrap">
+    <header class="navbar">
+      <a href="#home" class="brand"><span class="brand-mark">و</span><span class="brand-text"><strong>وِصال</strong><small>WESAL</small></span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">الرئيسية</a><a href="#designs">التصاميم</a><a href="#packages">الباقات</a><a href="#order">ابدأ طلبك</a>
+        <a href="./chat.html" id="navChatLink">محادثاتي 💬</a><a href="#faq">الأسئلة</a>
+      </nav>
+      <div class="nav-actions"><a href="#order" class="btn btn-gold">اطلب دعوتك ←</a><button class="menu-toggle" id="menuToggle" type="button" aria-label="القائمة">☰</button></div>
+    </header>
+  </div>
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow-pill">✦ دعوات رقمية بختم شمعي ذهبي وموسيقى ✦</span>
+          <h1 class="hero-title">بكبسة وحدة بتنفتح <em>دعوتك</em><br>وبأجمل تفاصيل تصنع <em>ذكرى</em></h1>
+          <p class="hero-desc">اختر بين ستايل <strong>الأسود والذهبي الملكي</strong> أو <strong>الكولاج العاجي والبرونزي</strong> مع أسطوانة موسيقى بتلف، تقويم بخاتمين ذهبيين على يوم الحفل، عدّاد تنازلي حي، خريطة داخل الدعوة، وتأكيد حضور ومباركات.</p>
+          <div class="hero-actions">
+            <a href="#designs" class="btn btn-gold">تصفح التصاميم ($15) ←</a>
+            <a href="./invite.html?id=ahmed-noor" target="_blank" rel="noopener" class="btn btn-outline">شاهد مثالاً حياً ↗</a>
+          </div>
+          <div class="hero-features"><span><b>✦</b> محادثة داخل الموقع</span><span><b>✦</b> خريطة داخل الدعوة</span><span><b>✦</b> رفع صور وMP3 مباشرة</span></div>
+        </div>
+        <div class="hero-stage">
+          <div class="phone-mock"><div class="phone-notch"></div>
+            <div class="mock-stage" id="mockStage">
+              <div class="mock-env-wrap">
+                <div class="mock-type">دعوة زفاف</div>
+                <div class="mock-names">محمد <span class="amp">&amp;</span> سارة</div>
+                <div class="luxury-env" id="heroEnv" role="button" tabindex="0">
+                  <div class="env-side-left"></div><div class="env-side-right"></div><div class="env-bottom"></div><div class="env-top"></div>
+                  <div class="wax-seal-gold"><span>م &amp; س</span></div>
+                </div>
+                <div class="tap-hint-dark">☝️ اضغطوا على الختم لفتح الدعوة</div>
+              </div>
+              <div class="mock-opened">
+                <div class="ivory-frame" style="width:100%;padding:22px 14px;">
+                  <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+                  <div style="font-family:'Aref Ruqaa',serif;font-size:28px;">محمد</div>
+                  <div style="font-family:'Cormorant Garamond',serif;font-style:italic;color:#b88a34;font-size:22px;">&amp;</div>
+                  <div style="font-family:'Aref Ruqaa',serif;font-size:28px;">سارة</div>
+                  <div style="font-family:'Cormorant Garamond',serif;font-style:italic;color:#7a674a;font-size:13px;">Mohammad &amp; Sara</div>
+                  <div class="ornament-line"><span>✦</span></div>
+                  <div style="font-size:12px;font-weight:700;color:#4a3d2b;">الجمعة 29 أكتوبر 2027 · 7:30 مساءً</div>
+                  <div style="font-family:'Aref Ruqaa',serif;font-size:15px;color:#5c4829;margin:6px 0 12px;">بحضوركم تكتمل فرحتنا</div>
+                  <button type="button" class="btn btn-dark" id="closeMockBtn" style="padding:6px 14px;font-size:11px;">إغلاق الظرف</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="designs">
+      <div class="container">
+        <div class="section-head"><span class="head-pill">مجموعة الـ $15 العادية</span><h2>اختر تصميمك <em>المناسب</em></h2><p>تظهر هنا التصاميم العادية بسعر $15 فقط؛ أما التصاميم المميزة والملكية فمخفية تماماً.</p></div>
+        <div class="filter-pills" id="filterPills">
+          <button type="button" class="filter-btn active" data-filter="all">الكل</button>
+          <button type="button" class="filter-btn" data-filter="wedding">زفاف</button>
+          <button type="button" class="filter-btn" data-filter="engagement">خطوبة</button>
+          <button type="button" class="filter-btn" data-filter="graduation">تخرج</button>
+          <button type="button" class="filter-btn" data-filter="birthday">عيد ميلاد</button>
+          <button type="button" class="filter-btn" data-filter="family">مناسبات</button>
+        </div>
+        <div class="templates-grid" id="templatesGrid"></div>
+        <p id="templatesEmpty" style="text-align:center;color:var(--muted);padding:20px;" hidden>لا توجد تصاميم في هذا القسم حالياً.</p>
+        <div class="vip-note"><strong>♛ تبحث عن تصاميم الباقة المميزة ($25) أو الملكية ($40)؟</strong><br>نرسل لك النماذج الملكية والخاصة داخل <strong>المحادثة الخاصة في الموقع</strong> بعد بدء طلبك.</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head"><span class="head-pill">بكل سهولة</span><h2>كيف تعمل <em>وِصال؟</em></h2></div>
+        <div class="steps-grid">
+          <div class="step-card"><span class="step-num">01</span><h3>اختر تصميمك</h3><p>حدّد تصميماً عادياً أو اطلب تصميماً ملكياً خاصاً وأدخل بيانات مناسبتك.</p></div>
+          <div class="step-card"><span class="step-num">02</span><h3>محادثة داخل الموقع</h3><p>تفتح لك غرفة دردشة خاصة فوراً لإرسال الصور وملف MP3 وإشعار الدفع.</p></div>
+          <div class="step-card"><span class="step-num">03</span><h3>استلم رابطك النظيف</h3><p>نجهز دعوتك برابط مرتب مع ظهور تدريجي وموسيقى وخريطة وتأكيد حضور.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="packages">
+      <div class="container">
+        <div class="section-head"><span class="head-pill">الأسعار بالدولار</span><h2>باقات <em>وِصال</em></h2><p>ما يعادل 50 إلى 150 شيكل — اضغط لاختيار الباقة.</p></div>
+        <div class="packages-grid" id="packagesGrid">
+          <div class="pkg-card selected" data-pkg="الباقة الأساسية ($15)"><span class="pkg-badge">متاحة للعامة ✦</span><h3>الباقة الأساسية</h3><div class="pkg-price">$15</div><div class="pkg-ils">~50 شيكل</div><ul class="pkg-list"><li>اختيار من التصاميم العادية المعروضة</li><li>رابط نظيف باسم المناسبة</li><li>خريطة داخل الدعوة</li><li>تأكيد حضور ومباركات</li></ul><button type="button" class="btn btn-gold" style="margin-top:auto;">تم الاختيار ✓</button></div>
+          <div class="pkg-card" data-pkg="الباقة المميزة ($25)"><h3>الباقة المميزة</h3><div class="pkg-price">$25</div><div class="pkg-ils">~90 شيكل</div><ul class="pkg-list"><li>تصاميم حصرية تُعرض بالمحادثة</li><li>موسيقى أو زفة MP3 + صور</li><li>تقويم تلقائي بخاتمين ذهبيين</li><li>تقرير حضور الضيوف والمرافقين</li></ul><button type="button" class="btn btn-outline" style="margin-top:auto;">اختيار الباقة</button></div>
+          <div class="pkg-card" data-pkg="الباقة الملكية ($40)"><h3>الباقة الملكية</h3><div class="pkg-price">$40</div><div class="pkg-ils">~150 شيكل</div><ul class="pkg-list"><li>تصميم ملكي مخفي مفصّل لك</li><li>ستايل الكولاج العاجي أو الأسود الذهبي</li><li>ظهور تدريجي ناعم + تعديلات مفتوحة</li><li>أولوية تنفيذ ودعم مباشر</li></ul><button type="button" class="btn btn-outline" style="margin-top:auto;">اختيار الباقة</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="order">
+      <div class="container">
+        <div class="section-head"><span class="head-pill">مباشرة من الموقع</span><h2>ابدأ طلبك <em>وافتح المحادثة</em></h2><p>بعد الإرسال ستنتقل تلقائياً لغرفة محادثتك الخاصة معنا.</p></div>
+        <form class="order-card form-grid" id="orderForm">
+          <div class="selected-tpl-banner" id="selectedTplBanner" hidden><span>التصميم المختار: <strong id="selectedTplName">—</strong></span><button type="button" class="btn-ghost-sm" id="clearTplBtn">تغيير</button></div>
+          <div class="row-2">
+            <div class="field"><label for="customerName">اسمك الكامل</label><input type="text" id="customerName" required placeholder="الاسم الكامل"></div>
+            <div class="field"><label for="customerPhone">رقم التواصل</label><input type="tel" id="customerPhone" required placeholder="059XXXXXXX"></div>
+          </div>
+          <div class="row-2">
+            <div class="field"><label for="packageSelect">الباقة</label><select id="packageSelect"><option value="الباقة الأساسية ($15)" selected>الأساسية — $15 (~50 شيكل)</option><option value="الباقة المميزة ($25)">المميزة — $25 (~90 شيكل)</option><option value="الباقة الملكية ($40)">الملكية — $40 (~150 شيكل)</option></select></div>
+            <div class="field"><label for="paymentMethod">وسيلة الدفع</label><select id="paymentMethod"><option value="بنك فلسطين">بنك فلسطين</option><option value="PalPay">PalPay</option><option value="Jawwal Pay">Jawwal Pay</option><option value="PayPal">PayPal</option></select></div>
+          </div>
+          <div class="row-2">
+            <div class="field"><label for="eventType">نوع المناسبة</label><select id="eventType"><option value="دعوة زفاف">دعوة زفاف</option><option value="دعوة خطوبة">دعوة خطوبة</option><option value="حفل تخرج">حفل تخرج</option><option value="عيد ميلاد">عيد ميلاد</option><option value="مناسبة عائلية">مناسبة عائلية</option><option value="دعوة خاصة">دعوة خاصة</option></select></div>
+            <div class="field"><label for="eventNames">الأسماء</label><input type="text" id="eventNames" required placeholder="مثال: حسن وأميرة"></div>
+          </div>
+          <div class="row-2">
+            <div class="field"><label for="eventDate">تاريخ المناسبة</label><input type="date" id="eventDate"></div>
+            <div class="field"><label for="eventPlace">القاعة / المكان</label><input type="text" id="eventPlace" placeholder="مثال: صالة روان"></div>
+          </div>
+          <div class="field"><label for="orderNotes">ملاحظات إضافية</label><textarea id="orderNotes" rows="2" placeholder="أرغب بستايل الكولاج العاجي / الأسود والذهبي، أو رؤية التصاميم الملكية..."></textarea></div>
+          <div class="info-strip"><strong>💬 محادثة خاصة داخل الموقع</strong>تُفتح لك صفحة دردشة خاصة لإرفاق الصور وملف الموسيقى MP3 وإشعار الدفع مباشرة بدون واتساب.</div>
+          <button type="submit" class="btn btn-gold" id="submitOrderBtn" style="width:100%;padding:13px;">إرسال الطلب وفتح المحادثة 💬</button>
+          <div class="form-status" id="orderStatus"></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="faq">
+      <div class="container">
+        <div class="section-head"><span class="head-pill">إجابات</span><h2>الأسئلة <em>الشائعة</em></h2></div>
+        <div class="faq-list">
+          <details class="faq-item" open><summary>أين التصاميم الملكية؟</summary><p>الموقع يعرض تصاميم $15 العادية فقط، والتصاميم المميزة والملكية مخفية تماماً وتُرسل لك داخل المحادثة الخاصة.</p></details>
+          <details class="faq-item"><summary>كيف أرسل صورة أو أغنية MP3؟</summary><p>من داخل غرفة المحادثة الخاصة مباشرة عبر أزرار إرفاق الصورة وإرفاق الصوت من جوالك.</p></details>
+          <details class="faq-item"><summary>هل أقدر أرجع لمحادثتي لاحقاً؟</summary><p>نعم، المتصفح يحفظ رابط محادثتك تلقائياً وتجدها في زر «محادثاتي» بالأعلى.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <a href="#home" class="brand"><span class="brand-mark">و</span><span class="brand-text"><strong>وِصال</strong><small>WESAL</small></span></a>
+      <p>فخامة الورق والختم الشمعي… في رابط واحد أنيق.</p>
+      <div class="footer-links"><span>© 2026 WESAL</span><a href="./chat.html">محادثاتي</a><a href="./admin.html" style="color:var(--gold);">لوحة الإدارة</a></div>
+    </div>
+  </footer>
+  <a href="./chat.html" class="chat-float" id="floatChatBtn">💬 <span>محادثة الطلب</span></a>
+  <script src="supabase-config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
