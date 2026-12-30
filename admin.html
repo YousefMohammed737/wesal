@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#110f0d">
+  <title>لوحة الإدارة | وِصال WESAL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root { --bg:#110f0d; --surface:#191512; --surface-2:#221d18; --ivory:#f7f1e3; --muted:#b0a48d; --gold:#d4af62; --gold-b:#ecd08d; --green:#38c172; --red:#e0616f; --line:rgba(212,175,98,.25); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden], .login-shell[hidden], .wrap[hidden], .panel[hidden] { display: none !important; }
+    body { font-family: "Cairo", sans-serif; background: radial-gradient(circle at 10% 10%, rgba(212,175,98,.11), transparent 32%), var(--bg); color: var(--ivory); min-height: 100vh; line-height: 1.65; }
+    a { color: inherit; text-decoration: none; } button, input, select, textarea { font: inherit; } button { cursor: pointer; border: 0; background: none; color: inherit; }
+    .wrap { width: min(1180px, 94%); margin: 0 auto; padding: 20px 0 60px; }
+    .login-shell { min-height: 100vh; display: grid; place-items: center; padding: 20px; }
+    .login-card { width: min(420px, 100%); background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 32px 24px; text-align: center; box-shadow: 0 28px 80px rgba(0,0,0,.55); }
+    .logo { width: 52px; height: 52px; border-radius: 50%; margin: 0 auto 12px; display: grid; place-items: center; background: radial-gradient(circle at 32% 28%, #f3dda2, #c79a42 60%, #7d591f); color: #1a1309; font-family: "Amiri", serif; font-size: 26px; font-weight: 700; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 12px 16px; margin-bottom: 16px; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
+    .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 13px 15px; }
+    .stat span { font-size: 11px; color: var(--muted); display: block; } .stat strong { font-size: 24px; font-weight: 900; color: var(--gold-b); }
+    .tabs { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 16px; }
+    .tab-btn { padding: 8px 15px; border-radius: 11px; font-size: 12.5px; font-weight: 800; background: var(--surface); border: 1px solid rgba(255,255,255,.08); color: var(--muted); }
+    .tab-btn.active { background: linear-gradient(125deg, #c69a43, #ecd08d); color: #191208; border-color: transparent; }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 20px; margin-bottom: 16px; }
+    .panel-title { font-size: 16.5px; font-weight: 900; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; color: var(--gold-b); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 7px 13px; border-radius: 10px; font-size: 12px; font-weight: 800; }
+    .btn-gold { background: linear-gradient(125deg, #c69a43, #ecd08d); color: #191208; }
+    .btn-soft { background: var(--surface-2); color: var(--ivory); border: 1px solid rgba(255,255,255,.1); }
+    .btn-green { background: rgba(56,193,114,.16); color: #67e49c; border: 1px solid rgba(56,193,114,.35); }
+    .btn-danger { background: rgba(224,97,111,.15); color: #ff99a4; border: 1px solid rgba(224,97,111,.32); }
+    .form-grid { display: grid; gap: 11px; text-align: right; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+    .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; }
+    .field label { display: block; font-size: 11.5px; font-weight: 800; color: var(--muted); margin-bottom: 3px; }
+    .field input, .field select, .field textarea { width: 100%; padding: 9px 12px; border-radius: 10px; background: var(--surface-2); border: 1px solid rgba(212,175,98,.18); color: var(--ivory); font-size: 13px; outline: none; }
+    .upload-box { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; background: #14110e; border: 1px dashed var(--line); border-radius: 10px; padding: 7px 10px; }
+    .up-lbl { padding: 5px 11px; border-radius: 8px; background: rgba(212,175,98,.15); color: var(--gold-b); font-size: 11.5px; font-weight: 800; cursor: pointer; }
+    .status-msg { font-size: 12.5px; font-weight: 800; color: var(--gold-b); min-height: 20px; text-align: center; margin-top: 6px; }
+    .status-msg.err { color: #ff99a4; }
+    .alert-bar { background: rgba(224,97,111,.14); border: 1px solid rgba(224,97,111,.35); color: #ff99a4; border-radius: 12px; padding: 10px 14px; font-size: 12px; font-weight: 700; margin-bottom: 14px; }
+    .items-grid { display: grid; gap: 11px; } .tpl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; }
+    .card { background: var(--surface-2); border: 1px solid rgba(255,255,255,.08); border-radius: 14px; padding: 13px; display: flex; flex-direction: column; gap: 8px; }
+    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
+    .meta { font-size: 11.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 9px; }
+    .badge { font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: rgba(212,175,98,.18); color: var(--gold-b); }
+    .badge-h { background: rgba(224,97,111,.18); color: #ff9aa6; } .badge-g { background: rgba(56,193,114,.18); color: #67e49c; }
+    .actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .inbox { display: grid; grid-template-columns: 260px 1fr; gap: 12px; min-height: 440px; }
+    .threads { display: flex; flex-direction: column; gap: 7px; max-height: 500px; overflow-y: auto; }
+    .th-btn { text-align: right; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); border: 1px solid rgba(255,255,255,.07); }
+    .th-btn.active { border-color: var(--gold); background: rgba(212,175,98,.1); }
+    .chat-box { background: #14110e; border: 1px solid var(--line); border-radius: 14px; display: flex; flex-direction: column; overflow: hidden; max-height: 500px; }
+    .chat-msgs { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 9px; min-height: 220px; }
+    .adm-m { max-width: 82%; padding: 8px 12px; border-radius: 14px; font-size: 13px; word-break: break-word; }
+    .adm-m.a { align-self: flex-start; background: linear-gradient(125deg, #c69a43, #e4c274); color: #191208; font-weight: 600; }
+    .adm-m.c { align-self: flex-end; background: #26211b; border: 1px solid rgba(212,175,98,.18); }
+    .adm-m img { max-width: 100%; border-radius: 8px; margin-top: 5px; display: block; }
+    .adm-m audio { width: 100%; min-width: 190px; height: 34px; margin-top: 5px; }
+    .thumb { width: 100%; height: 120px; object-fit: cover; border-radius: 9px; }
+    @media (max-width: 880px) { .stats { grid-template-columns: repeat(2,1fr); } .row-2, .row-3, .inbox, .tpl-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <section class="login-shell" id="loginView">
+    <div class="login-card">
+      <div class="logo">و</div><h1 style="font-size:21px;margin-bottom:4px;">لوحة إدارة وِصال</h1><p style="font-size:12px;color:var(--muted);margin-bottom:18px;">دخول المشرف عبر Supabase</p>
+      <form class="form-grid" id="loginForm">
+        <div class="field"><label for="adminEmail">البريد الإلكتروني</label><input type="email" id="adminEmail" required></div>
+        <div class="field"><label for="adminPassword">كلمة المرور</label><input type="password" id="adminPassword" required></div>
+        <button type="submit" class="btn btn-gold" id="loginBtn" style="width:100%;padding:11px;">دخول ←</button>
+        <div class="status-msg" id="loginMsg"></div>
+      </form>
+      <a href="./index.html" style="display:inline-block;margin-top:10px;font-size:12px;color:var(--muted);text-decoration:underline;">العودة للموقع</a>
+    </div>
+  </section>
+
+  <div class="wrap" id="dashboardView" hidden style="display:none;">
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:9px;"><div class="logo" style="width:38px;height:38px;font-size:20px;margin:0;">و</div><div><strong style="display:block;font-size:16px;">لوحة تحكم وِصال</strong><small id="admEmail" style="font-size:10px;color:var(--gold);"></small></div></div>
+      <div class="actions"><a href="./index.html" target="_blank" class="btn btn-soft">الموقع ↗</a><button type="button" class="btn btn-soft" id="refreshBtn">تحديث ↻</button><button type="button" class="btn btn-danger" id="logoutBtn">خروج</button></div>
+    </header>
+    <div class="alert-bar" id="dashAlert" hidden></div>
+    <section class="stats">
+      <div class="stat"><span>الطلبات</span><strong id="stO">0</strong></div>
+      <div class="stat"><span>التصاميم</span><strong id="stT">0</strong></div>
+      <div class="stat"><span>الدعوات</span><strong id="stI">0</strong></div>
+      <div class="stat"><span>الحاضرون</span><strong id="stY" style="color:var(--green);">0</strong></div>
+    </section>
+    <nav class="tabs">
+      <button type="button" class="tab-btn active" data-tab="ordersTab">📋 الطلبات</button>
+      <button type="button" class="tab-btn" data-tab="chatTab">💬 المحادثات</button>
+      <button type="button" class="tab-btn" data-tab="templatesTab">🎨 التصاميم</button>
+      <button type="button" class="tab-btn" data-tab="invitesTab">💌 الدعوات</button>
+      <button type="button" class="tab-btn" data-tab="rsvpsTab">🎉 الحضور</button>
+    </nav>
+
+    <section class="panel" id="ordersTab">
+      <div class="panel-title"><span>الطلبات الواردة</span><select id="oFilter" class="btn btn-soft"><option value="all">الكل</option><option value="جديد">جديد</option><option value="قيد التنفيذ">قيد التنفيذ</option><option value="مكتمل">مكتمل</option><option value="ملغي">ملغي</option></select></div>
+      <div class="items-grid" id="ordersList"></div>
+    </section>
+
+    <section class="panel" id="chatTab" hidden>
+      <div class="panel-title"><span>محادثات العملاء</span></div>
+      <div class="inbox">
+        <div class="threads" id="threadsList"></div>
+        <div class="chat-box">
+          <div style="padding:10px 13px;border-bottom:1px solid rgba(212,175,98,.15);display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;"><strong id="cTitle" style="font-size:13.5px;">اختر عميلاً</strong><button type="button" class="btn btn-soft" id="copyChatUrl" hidden style="font-size:11px;">نسخ رابط المحادثة 🔗</button></div>
+          <div class="chat-msgs" id="admMsgs"><p style="margin:auto;color:var(--muted);font-size:12.5px;">اضغط على أي عميل من القائمة.</p></div>
+          <div id="admComp" style="padding:9px;border-top:1px solid rgba(212,175,98,.15);display:flex;flex-direction:column;gap:6px;" hidden>
+            <div class="actions" style="justify-content:space-between;"><div class="actions"><label class="up-lbl">📷 صورة/تصميم<input type="file" id="admImg" accept="image/*" hidden></label><label class="up-lbl">🎵 MP3<input type="file" id="admAud" accept="audio/*,.mp3,.m4a,.wav" hidden></label></div><span id="admUpHint" style="font-size:11px;color:var(--gold-b);"></span></div>
+            <form id="admSend" style="display:flex;gap:6px;"><input type="text" id="admTxt" placeholder="اكتب ردك..." style="flex:1;padding:8px 12px;border-radius:999px;background:var(--surface-2);border:1px solid rgba(212,175,98,.2);color:var(--ivory);"><button type="submit" class="btn btn-gold">إرسال</button></form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="templatesTab" hidden>
+      <div class="panel-title"><span id="tHead">إضافة تصميم للمكتبة</span><button type="button" class="btn btn-soft" id="resetT">تفريغ</button></div>
+      <form class="form-grid" id="tplForm" style="margin-bottom:20px;">
+        <input type="hidden" id="editTid">
+        <div class="row-3">
+          <div class="field"><label>الاسم</label><input type="text" id="tTitle" required placeholder="الملكي الأسود"></div>
+          <div class="field"><label>المناسبة</label><select id="tCat"><option value="wedding">زفاف</option><option value="engagement">خطوبة</option><option value="graduation">تخرج</option><option value="birthday">عيد ميلاد</option><option value="family">مناسبات</option></select></div>
+          <div class="field"><label>الفئة</label><select id="tTier"><option value="basic">عادي ($15) — ظاهر للعامة</option><option value="premium">مميز ($25) — مخفي</option><option value="royal">ملكي ($40) — مخفي</option></select></div>
+        </div>
+        <div class="row-3">
+          <div class="field"><label>السعر ($)</label><input type="number" id="tPrice" value="15" min="5" required></div>
+          <div class="field"><label>لون احتياطي</label><select id="tTheme"><option value="black-gold">أسود وذهبي</option><option value="bronze">عاجي وبرونزي</option><option value="ivory">عاجي</option><option value="champagne">شامبانيا</option><option value="emerald">زمردي</option><option value="navy-gold">كحلي</option><option value="rose-gold">وردي</option></select></div>
+          <div class="field"><label>الظهور بالموقع</label><select id="tPub"><option value="true">ظاهر (عادي $15 فقط)</option><option value="false">مخفي تماماً</option></select></div>
+        </div>
+        <div class="field"><label>صورة التصميم (رفع مباشر من الجوال)</label><div class="upload-box"><label class="up-lbl">📷 اختر صورة<input type="file" id="tFile" accept="image/*" hidden></label><span id="tHint" style="font-size:11px;color:var(--gold-b);"></span></div><input type="text" id="tCover" placeholder="أو رابط مباشر" style="margin-top:5px;"></div>
+        <button type="submit" class="btn btn-gold" style="padding:10px;">حفظ التصميم ✦</button>
+        <div class="status-msg" id="tplMsg"></div>
+      </form>
+      <div class="tpl-grid" id="tplsList"></div>
+    </section>
+
+    <section class="panel" id="invitesTab" hidden>
+      <div class="panel-title"><span id="iHead">إنشاء دعوة جديدة</span><button type="button" class="btn btn-soft" id="resetI">تفريغ</button></div>
+      <form class="form-grid" id="invForm" style="margin-bottom:20px;">
+        <input type="hidden" id="editIid">
+        <div class="row-3">
+          <div class="field"><label>الرابط القصير (إنجليزي)</label><input type="text" id="fSlug" required placeholder="hassan-amira"></div>
+          <div class="field"><label>ستايل الدعوة</label><select id="fStyle"><option value="black-gold">الأسود والذهبي (ظرف وختم شمعي)</option><option value="ivory-collage">الكولاج العاجي والبرونزي (أسطوانة + تقويم + دانتيل)</option></select></div>
+          <div class="field"><label>نوع المناسبة</label><select id="fType"><option value="دعوة زفاف">دعوة زفاف</option><option value="دعوة خطوبة">دعوة خطوبة</option><option value="حفل تخرج">حفل تخرج</option><option value="عيد ميلاد">عيد ميلاد</option><option value="مناسبة عائلية">مناسبة عائلية</option><option value="دعوة خاصة">دعوة خاصة</option></select></div>
+        </div>
+        <div class="row-3">
+          <div class="field"><label>الأسماء بالعربي</label><input type="text" id="fNames" required placeholder="حسن & أميرة"></div>
+          <div class="field"><label>الأسماء بالإنجليزي</label><input type="text" id="fNamesEn" placeholder="Hassan & Amira"></div>
+          <div class="field"><label>حرف/حروف الختم</label><input type="text" id="fInit" maxlength="6" placeholder="ح" value="م & س"></div>
+        </div>
+        <div class="row-3">
+          <div class="field"><label>التاريخ</label><input type="date" id="fDate"></div>
+          <div class="field"><label>الوقت</label><input type="time" id="fTime" value="19:30"></div>
+          <div class="field"><label>اسم القاعة</label><input type="text" id="fPlace" required placeholder="صالة روان"></div>
+        </div>
+        <div class="row-2">
+          <div class="field"><label>العنوان التفصيلي</label><input type="text" id="fAddr" placeholder="نابلس - شارع رفيديا"></div>
+          <div class="field"><label>رابط خرائط جوجل (اختياري)</label><input type="url" id="fMap" placeholder="https://maps.google.com/..."></div>
+        </div>
+        <div class="row-2">
+          <div class="field"><label>اسم أهل العريس / الطرف الأول (للكولاج)</label><textarea id="fHostR" rows="2" placeholder="السيد سعيد أحمد&#10;(أبو أنس)"></textarea></div>
+          <div class="field"><label>اسم أهل العروس / الطرف الثاني (للكولاج)</label><textarea id="fHostL" rows="2" placeholder="السيد خالد المغني&#10;(أبو يوسف)"></textarea></div>
+        </div>
+        <div class="row-2">
+          <div class="field"><label>عبارة ختامية / اقتباس</label><input type="text" id="fMsg" value="بحضوركم تكتمل فرحتنا"></div>
+          <div class="field"><label>ملاحظة (مثل: يمنع التصوير)</label><input type="text" id="fNote" placeholder="لعدم الإحراج يمنع التصوير منعاً باتاً"></div>
+        </div>
+        <div class="row-3">
+          <div class="field"><label>صورة العروسين (رفع مباشر)</label><div class="upload-box"><label class="up-lbl">📷 رفع<input type="file" id="fPFile" accept="image/*" hidden></label><span id="fPHint" style="font-size:11px;color:var(--gold-b);"></span></div><input type="text" id="fPhoto" placeholder="أو رابط مباشر" style="margin-top:4px;"></div>
+          <div class="field"><label>صورة القاعة/القصر (رفع مباشر)</label><div class="upload-box"><label class="up-lbl">📷 رفع<input type="file" id="fVFile" accept="image/*" hidden></label><span id="fVHint" style="font-size:11px;color:var(--gold-b);"></span></div><input type="text" id="fVenueImg" placeholder="أو رابط مباشر" style="margin-top:4px;"></div>
+          <div class="field"><label>الموسيقى MP3 (رفع مباشر)</label><div class="upload-box"><label class="up-lbl">🎵 MP3<input type="file" id="fMFile" accept="audio/*,.mp3,.m4a,.wav" hidden></label><button type="button" class="btn-soft" id="btnSoftP" style="padding:4px 8px;border-radius:7px;font-size:10.5px;">هادئة</button><button type="button" class="btn-soft" id="btnNoM" style="padding:4px 8px;border-radius:7px;font-size:10.5px;">بدون</button><span id="fMHint" style="font-size:11px;color:var(--gold-b);"></span></div><input type="text" id="fMusic" value="soft-piano" style="margin-top:4px;"></div>
+        </div>
+        <button type="submit" class="btn btn-gold" style="padding:11px;">حفظ ونشر الدعوة ونسخ رابطها ✦</button>
+        <div class="status-msg" id="invMsg"></div>
+      </form>
+      <div class="items-grid" id="invsList"></div>
+    </section>
+
+    <section class="panel" id="rsvpsTab" hidden>
+      <div class="panel-title"><span>الحضور والمباركات</span><div class="actions"><select id="rFilter" class="btn btn-soft"><option value="all">كل الدعوات</option></select><button type="button" class="btn btn-gold" id="copyRep">نسخ التقرير 📋</button></div></div>
+      <div class="status-msg" id="rsvpMsg"></div>
+      <div class="items-grid" id="rsvpsList"></div>
+    </section>
+  </div>
+
+  <script src="supabase-config.js"></script>
+  <script>
+    const FB = { SUPABASE_URL: "https://blsgalyxhucdzarombdj.supabase.co", SUPABASE_KEY: "sb_publishable_j3cpqFjcuWCFbpFd0oeKOQ_EWeAAd8Q", STORAGE_BUCKET: "wesal-media" };
+    const CFG = (typeof WESAL_CONFIG !== "undefined" && WESAL_CONFIG) ? WESAL_CONFIG : FB;
+    const BK = CFG.STORAGE_BUCKET || "wesal-media";
+    const db = (typeof sb !== "undefined" && sb) ? sb : (window.supabase ? window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_KEY) : null);
+
+    let orders = [], tpls = [], invs = [], rsvps = [], activeOid = null, cPoll = null;
+    const esc = s => String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    const cSlug = s => String(s || "").trim().toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-_]/g, "");
+    const invU = sl => { const u = new URL("invite.html", location.href); u.searchParams.set("id", sl); return u.toString(); };
+    const chU = tk => { const u = new URL("chat.html", location.href); u.searchParams.set("token", tk); return u.toString(); };
+    const cp = async t => { try { await navigator.clipboard.writeText(t); } catch { const a = document.createElement("textarea"); a.value = t; document.body.appendChild(a); a.select(); document.execCommand("copy"); a.remove(); } };
+    const alertBox = m => { const el = document.getElementById("dashAlert"); el.textContent = m || ""; el.hidden = !m; };
+
+    async function up(file, folder, hint) {
+      if (!file) return null; if (file.size > 19 * 1024 * 1024) { if (hint) hint.textContent = "أكبر من 19 ميجا"; return null; }
+      const ext = (file.name.split(".").pop() || "bin").toLowerCase().replace(/[^a-z0-9]/g, "");
+      const p = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2,7)}.${ext}`;
+      if (hint) hint.textContent = "جاري الرفع...";
+      const { error } = await db.storage.from(BK).upload(p, file, { upsert: false });
+      if (error) { if (hint) hint.textContent = "فشل: " + error.message; return null; }
+      const { data } = db.storage.from(BK).getPublicUrl(p);
+      if (hint) hint.textContent = "تم ✓"; return data.publicUrl;
+    }
+
+    const setAuth = ok => {
+      const l = document.getElementById("loginView"), d = document.getElementById("dashboardView");
+      l.hidden = ok; d.hidden = !ok; l.style.display = ok ? "none" : "grid"; d.style.display = ok ? "block" : "none";
+    };
+    const openTab = id => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === id));
+      ["ordersTab","chatTab","templatesTab","invitesTab","rsvpsTab"].forEach(p => document.getElementById(p).hidden = p !== id);
+    };
+    document.querySelectorAll(".tab-btn").forEach(b => b.onclick = () => openTab(b.dataset.tab));
+
+    document.getElementById("loginForm").onsubmit = async e => {
+      e.preventDefault(); const lm = document.getElementById("loginMsg"), btn = document.getElementById("loginBtn");
+      btn.disabled = true; lm.classList.remove("err"); lm.textContent = "جاري التحقق...";
+      const { data, error } = await db.auth.signInWithPassword({ email: document.getElementById("adminEmail").value.trim().toLowerCase(), password: document.getElementById("adminPassword").value });
+      btn.disabled = false;
+      if (error || !data.user) { lm.classList.add("err"); lm.textContent = error ? error.message : "بيانات خطأ"; return; }
+      lm.textContent = ""; document.getElementById("admEmail").textContent = data.user.email; setAuth(true); loadAll();
+    };
+    document.getElementById("logoutBtn").onclick = async () => { if (cPoll) clearInterval(cPoll); await db.auth.signOut(); setAuth(false); };
+    document.getElementById("refreshBtn").onclick = () => loadAll();
+
+    async function loadAll() {
+      alertBox("");
+      const [oR, tR, iR, rR] = await Promise.all([
+        db.from("orders").select("*").order("created_at", { ascending: false }),
+        db.from("templates").select("*").order("created_at", { ascending: false }),
+        db.from("invitations").select("*").order("created_at", { ascending: false }),
+        db.from("rsvps").select("*").order("created_at", { ascending: false })
+      ]);
+      const errs = [oR.error, tR.error, iR.error, rR.error].filter(Boolean).map(x => x.message);
+      if (errs.length) alertBox("تنبيه: " + errs.join(" | "));
+      orders = oR.data || []; tpls = tR.data || []; invs = iR.data || []; rsvps = rR.data || [];
+      document.getElementById("stO").textContent = orders.length;
+      document.getElementById("stT").textContent = tpls.length;
+      document.getElementById("stI").textContent = invs.length;
+      document.getElementById("stY").textContent = rsvps.filter(r => !String(r.attendance).includes("أعتذر")).length;
+      renO(); renTh(); renT(); renI(); popRF(); renR();
+    }
+
+    function renO() {
+      const f = document.getElementById("oFilter").value, list = f === "all" ? orders : orders.filter(o => o.status === f);
+      document.getElementById("ordersList").innerHTML = list.length ? list.map(o => `<article class="card"><div class="card-head"><div><h3>${esc(o.customer_name)} — <span style="color:var(--gold-b);">${esc(o.names || "")}</span></h3><div class="meta"><span>📦 ${esc(o.package_name)}</span><span>📱 ${esc(o.customer_phone)}</span><span>💳 ${esc(o.payment_method || "")}</span><span>📅 ${esc(o.event_date || "")}</span></div></div><span class="badge ${o.status==="مكتمل"?"badge-g":""}">${esc(o.status||"جديد")}</span></div>${o.notes?`<p style="font-size:12px;">${esc(o.notes)}</p>`:""}<div class="actions"><select class="btn btn-soft" onchange="updO('${esc(o.id)}',this.value)">${["جديد","قيد التنفيذ","مكتمل","ملغي"].map(s=>`<option ${o.status===s?"selected":""}>${s}</option>`).join("")}</select><button class="btn btn-gold" onclick="openCh('${esc(o.id)}')">المحادثة 💬</button><button class="btn btn-soft" onclick="toInv('${esc(o.id)}')">تحويل لدعوة ✦</button><button class="btn btn-danger" onclick="delO('${esc(o.id)}')">حذف</button></div></article>`).join("") : `<p style="color:var(--muted);text-align:center;">لا توجد طلبات.</p>`;
+    }
+    document.getElementById("oFilter").onchange = renO;
+    window.updO = async (id, st) => { await db.from("orders").update({ status: st }).eq("id", id); const o = orders.find(x => x.id === id); if (o) o.status = st; renO(); };
+    window.delO = async id => { if (!confirm("حذف الطلب؟")) return; await db.from("orders").delete().eq("id", id); loadAll(); };
+    window.toInv = id => { const o = orders.find(x => x.id === id); if (!o) return; document.getElementById("editIid").value = ""; document.getElementById("fSlug").value = "invite-" + Math.floor(1000 + Math.random()*9000); document.getElementById("fNames").value = o.names || ""; document.getElementById("fDate").value = o.event_date || ""; document.getElementById("fPlace").value = o.place || ""; openTab("invitesTab"); };
+
+    function renTh() {
+      document.getElementById("threadsList").innerHTML = orders.length ? orders.map(o => `<button class="th-btn ${o.id===activeOid?"active":""}" onclick="openCh('${esc(o.id)}')"><strong style="display:block;font-size:13px;">${esc(o.customer_name)}</strong><small style="color:var(--muted);font-size:11px;">${esc(o.names||"")} · ${esc(o.status||"")}</small></button>`).join("") : `<p style="color:var(--muted);font-size:12px;">لا محادثات.</p>`;
+    }
+    window.openCh = id => {
+      activeOid = id; openTab("chatTab"); renTh(); loadCh(id);
+      if (cPoll) clearInterval(cPoll); cPoll = setInterval(() => { if (activeOid && !document.getElementById("chatTab").hidden) loadCh(activeOid); }, 4500);
+    };
+    async function loadCh(id) {
+      const o = orders.find(x => x.id === id); if (!o) return;
+      document.getElementById("cTitle").textContent = `${o.customer_name} — ${o.names || ""}`;
+      document.getElementById("admComp").hidden = false;
+      const cb = document.getElementById("copyChatUrl"); cb.hidden = !o.chat_token;
+      cb.onclick = async () => { await cp(chU(o.chat_token)); document.getElementById("admUpHint").textContent = "تم نسخ الرابط ✓"; };
+      const { data } = await db.from("messages").select("*").eq("order_id", id).order("created_at", { ascending: true });
+      const b = document.getElementById("admMsgs");
+      b.innerHTML = (data || []).length ? data.map(m => `<div class="adm-m ${m.sender==="admin"?"a":"c"}">${m.body?`<div>${esc(m.body)}</div>`:""}${m.attachment_url?(m.attachment_type==="audio"?`<audio controls src="${esc(m.attachment_url)}"></audio>`:`<a href="${esc(m.attachment_url)}" target="_blank"><img src="${esc(m.attachment_url)}"></a>`):""}</div>`).join("") : `<p style="margin:auto;color:var(--muted);">ابدأ الرد.</p>`;
+      b.scrollTop = b.scrollHeight;
+    }
+    async function sendAdm(body, url = null, type = null) { if (!activeOid) return; await db.from("messages").insert([{ order_id: activeOid, sender: "admin", body: body || "", attachment_url: url, attachment_type: type }]); loadCh(activeOid); }
+    document.getElementById("admSend").onsubmit = async e => { e.preventDefault(); const i = document.getElementById("admTxt"), t = i.value.trim(); if (!t) return; i.value = ""; await sendAdm(t); };
+    document.getElementById("admImg").onchange = async e => { const u = await up(e.target.files[0], "admin-chat", document.getElementById("admUpHint")); if (u) await sendAdm("📷 تصميم / صورة", u, "image"); e.target.value = ""; };
+    document.getElementById("admAud").onchange = async e => { const u = await up(e.target.files[0], "admin-audio", document.getElementById("admUpHint")); if (u) await sendAdm("🎵 ملف صوتي", u, "audio"); e.target.value = ""; };
+
+    // Templates
+    document.getElementById("tTier").onchange = e => { const v = e.target.value; document.getElementById("tPrice").value = v==="basic"?15:(v==="premium"?25:40); document.getElementById("tPub").value = v==="basic"?"true":"false"; };
+    document.getElementById("tFile").onchange = async e => { const u = await up(e.target.files[0], "templates", document.getElementById("tHint")); if (u) document.getElementById("tCover").value = u; e.target.value = ""; };
+    document.getElementById("resetT").onclick = () => { document.getElementById("tplForm").reset(); document.getElementById("editTid").value = ""; document.getElementById("tPrice").value = 15; };
+    document.getElementById("tplForm").onsubmit = async e => {
+      e.preventDefault(); const tier = document.getElementById("tTier").value;
+      const p = { title: document.getElementById("tTitle").value.trim(), category: document.getElementById("tCat").value, tier, price_usd: Number(document.getElementById("tPrice").value||15), theme_key: document.getElementById("tTheme").value, cover_url: document.getElementById("tCover").value.trim()||null, is_public: tier==="basic" && document.getElementById("tPub").value==="true" };
+      const id = document.getElementById("editTid").value;
+      const { error } = id ? await db.from("templates").update(p).eq("id", id) : await db.from("templates").insert([p]);
+      const m = document.getElementById("tplMsg"); if (error) { m.classList.add("err"); m.textContent = error.message; return; }
+      m.classList.remove("err"); m.textContent = tier==="basic" ? "تم الحفظ ✓" : "تم الحفظ (مخفي عن العامة ♛)"; document.getElementById("resetT").click(); loadAll();
+    };
+    function renT() {
+      document.getElementById("tplsList").innerHTML = tpls.length ? tpls.map(t => `<article class="card">${t.cover_url?`<img src="${esc(t.cover_url)}" class="thumb">`:""}<div class="card-head"><h3>${esc(t.title)}</h3><span class="badge ${t.is_public?"badge-g":"badge-h"}">${t.is_public?"ظاهر":"مخفي ♛"}</span></div><div class="meta"><span>$${t.price_usd}</span><span>${esc(t.tier)}</span></div><div class="actions"><button class="btn btn-gold" onclick="sendT('${esc(t.id)}')">إرسال لمحادثة العميل</button><button class="btn btn-soft" onclick="editT('${esc(t.id)}')">تعديل</button><button class="btn btn-danger" onclick="delT('${esc(t.id)}')">حذف</button></div></article>`).join("") : `<p style="color:var(--muted);grid-column:1/-1;text-align:center;">لا توجد تصاميم بعد.</p>`;
+    }
+    window.editT = id => { const t = tpls.find(x => x.id === id); if (!t) return; document.getElementById("editTid").value = t.id; document.getElementById("tTitle").value = t.title; document.getElementById("tCat").value = t.category; document.getElementById("tTier").value = t.tier; document.getElementById("tPrice").value = t.price_usd; document.getElementById("tTheme").value = t.theme_key; document.getElementById("tPub").value = t.is_public?"true":"false"; document.getElementById("tCover").value = t.cover_url||""; scrollTo({top:0,behavior:"smooth"}); };
+    window.delT = async id => { if (!confirm("حذف التصميم؟")) return; await db.from("templates").delete().eq("id", id); loadAll(); };
+    window.sendT = async id => { const t = tpls.find(x => x.id === id); if (!t) return; if (!activeOid) { if (!orders.length) return alert("لا يوجد عملاء."); activeOid = orders[0].id; } await sendAdm(`تصميم خاص لك: ${t.title} — $${t.price_usd}`, t.cover_url||null, t.cover_url?"image":null); openCh(activeOid); };
+
+    // Invitations
+    document.getElementById("fPFile").onchange = async e => { const u = await up(e.target.files[0], "photos", document.getElementById("fPHint")); if (u) document.getElementById("fPhoto").value = u; e.target.value = ""; };
+    document.getElementById("fVFile").onchange = async e => { const u = await up(e.target.files[0], "venues", document.getElementById("fVHint")); if (u) document.getElementById("fVenueImg").value = u; e.target.value = ""; };
+    document.getElementById("fMFile").onchange = async e => { const u = await up(e.target.files[0], "music", document.getElementById("fMHint")); if (u) document.getElementById("fMusic").value = u; e.target.value = ""; };
+    document.getElementById("btnSoftP").onclick = () => document.getElementById("fMusic").value = "soft-piano";
+    document.getElementById("btnNoM").onclick = () => document.getElementById("fMusic").value = "none";
+    document.getElementById("resetI").onclick = () => { document.getElementById("invForm").reset(); document.getElementById("editIid").value = ""; document.getElementById("fMusic").value = "soft-piano"; };
+
+    document.getElementById("invForm").onsubmit = async e => {
+      e.preventDefault(); const sl = cSlug(document.getElementById("fSlug").value), im = document.getElementById("invMsg");
+      if (!sl) { im.classList.add("err"); im.textContent = "اكتب رابطاً إنجليزياً بدون مسافات."; return; }
+      const p = {
+        slug: sl, design_style: document.getElementById("fStyle").value, event_type: document.getElementById("fType").value,
+        names: document.getElementById("fNames").value.trim(), names_en: document.getElementById("fNamesEn").value.trim()||null,
+        seal_initials: document.getElementById("fInit").value.trim()||null, event_date: document.getElementById("fDate").value||null,
+        event_time: document.getElementById("fTime").value||"19:30", place: document.getElementById("fPlace").value.trim(),
+        address_line: document.getElementById("fAddr").value.trim()||null, map_url: document.getElementById("fMap").value.trim()||null,
+        host_right: document.getElementById("fHostR").value.trim()||null, host_left: document.getElementById("fHostL").value.trim()||null,
+        message: document.getElementById("fMsg").value.trim()||"بحضوركم تكتمل فرحتنا", event_note: document.getElementById("fNote").value.trim()||null,
+        photo_url: document.getElementById("fPhoto").value.trim()||null, venue_image_url: document.getElementById("fVenueImg").value.trim()||null,
+        music_url: document.getElementById("fMusic").value.trim()||"soft-piano"
+      };
+      const id = document.getElementById("editIid").value;
+      const { error } = id ? await db.from("invitations").update(p).eq("id", id) : await db.from("invitations").insert([p]);
+      if (error) { im.classList.add("err"); im.textContent = error.message; return; }
+      const u = invU(sl); await cp(u); im.classList.remove("err"); im.textContent = `تم النشر ونسخ الرابط ✓ ${u}`; document.getElementById("resetI").click(); loadAll();
+    };
+    function renI() {
+      document.getElementById("invsList").innerHTML = invs.length ? invs.map(i => { const u = invU(i.slug); return `<article class="card"><div class="card-head"><div><h3>${esc(i.names)} <span class="badge">${esc(i.design_style==="ivory-collage"?"كولاج عاجي":"أسود وذهبي")}</span></h3><div class="meta"><span>?id=${esc(i.slug)}</span><span>${esc(i.event_date||"—")}</span><span>${esc(i.place)}</span></div></div></div><div class="actions"><a href="${esc(u)}" target="_blank" class="btn btn-gold">فتح ↗</a><button class="btn btn-soft" onclick="cp('${esc(u)}')">نسخ</button><button class="btn btn-green" onclick="sendIL('${esc(u)}','${esc(i.names)}')">إرسال بالمحادثة</button><button class="btn btn-soft" onclick="editI('${esc(i.id)}')">تعديل</button><button class="btn btn-danger" onclick="delI('${esc(i.id)}')">حذف</button></div></article>`; }).join("") : `<p style="color:var(--muted);text-align:center;">لا توجد دعوات بعد.</p>`;
+    }
+    window.sendIL = async (u, n) => { if (!activeOid) { if (!orders.length) return alert("لا يوجد عملاء."); activeOid = orders[0].id; } await sendAdm(`🎉 تم تجهيز دعوتكم (${n})!\n${u}`); openCh(activeOid); };
+    window.editI = id => {
+      const i = invs.find(x => x.id === id); if (!i) return;
+      document.getElementById("editIid").value = i.id; document.getElementById("fSlug").value = i.slug;
+      document.getElementById("fStyle").value = i.design_style||"black-gold"; document.getElementById("fType").value = i.event_type||"دعوة زفاف";
+      document.getElementById("fNames").value = i.names||""; document.getElementById("fNamesEn").value = i.names_en||"";
+      document.getElementById("fInit").value = i.seal_initials||""; document.getElementById("fDate").value = i.event_date||"";
+      document.getElementById("fTime").value = i.event_time||"19:30"; document.getElementById("fPlace").value = i.place||"";
+      document.getElementById("fAddr").value = i.address_line||""; document.getElementById("fMap").value = i.map_url||"";
+      document.getElementById("fHostR").value = i.host_right||""; document.getElementById("fHostL").value = i.host_left||"";
+      document.getElementById("fMsg").value = i.message||""; document.getElementById("fNote").value = i.event_note||"";
+      document.getElementById("fPhoto").value = i.photo_url||""; document.getElementById("fVenueImg").value = i.venue_image_url||"";
+      document.getElementById("fMusic").value = i.music_url||"soft-piano"; scrollTo({top:0,behavior:"smooth"});
+    };
+    window.delI = async id => { if (!confirm("حذف الدعوة؟")) return; await db.from("invitations").delete().eq("id", id); loadAll(); };
+
+    // RSVPs
+    function popRF() { const s = document.getElementById("rFilter"), c = s.value; s.innerHTML = `<option value="all">الكل</option>` + invs.map(i => `<option value="${esc(i.slug)}">${esc(i.names)}</option>`).join(""); if ([...s.options].some(o => o.value === c)) s.value = c; }
+    function renR() {
+      const f = document.getElementById("rFilter").value, l = f === "all" ? rsvps : rsvps.filter(r => r.invitation_slug === f);
+      document.getElementById("rsvpsList").innerHTML = l.length ? l.map(r => `<article class="card"><div class="card-head"><div><h3>${esc(r.guest_name)} <span class="badge">${esc(r.invitation_slug)}</span></h3><div class="meta"><span>${esc(r.attendance)}</span><span>المرافقون: ${esc(r.guests_count||"0")}</span></div></div><button class="btn btn-danger" onclick="delR('${esc(r.id)}')">حذف</button></div>${r.wish?`<p style="font-size:13px;">"${esc(r.wish)}"</p>`:""}</article>`).join("") : `<p style="color:var(--muted);text-align:center;">لا توجد ردود.</p>`;
+    }
+    document.getElementById("rFilter").onchange = renR;
+    window.delR = async id => { if (!confirm("حذف؟")) return; await db.from("rsvps").delete().eq("id", id); loadAll(); };
+    document.getElementById("copyRep").onclick = async () => {
+      const f = document.getElementById("rFilter").value, l = f === "all" ? rsvps : rsvps.filter(r => r.invitation_slug === f);
+      await cp([`✦ تقرير حضور وِصال (${l.length} رد) ✦`, ...l.map((r,i) => `${i+1}. ${r.guest_name} — ${r.attendance} (${r.guests_count||"0"})${r.wish?` | "${r.wish}"`:""}`)].join("\n"));
+      document.getElementById("rsvpMsg").textContent = "تم نسخ التقرير ✓";
+    };
+
+    (async () => {
+      if (!db) { document.getElementById("loginMsg").textContent = "تعذر تحميل Supabase."; return; }
+      const { data: { session } } = await db.auth.getSession();
+      if (session && session.user) { document.getElementById("admEmail").textContent = session.user.email; setAuth(true); loadAll(); }
+      else setAuth(false);
+    })();
+  </script>
+</body>
+</html>
