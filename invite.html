@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#21143d">
+  <title>دعوة خاصة | وِصال WESAL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf6f0;
+      --card-bg: #fffdf9;
+      --ink: #1f1633;
+      --ink-soft: #564b6b;
+      --muted: #847896;
+      --accent: #6e3fe8;
+      --accent-soft: #f2ebff;
+      --gold: #c69a55;
+      --border: rgba(198, 154, 85, 0.34);
+      --seal-1: #c95f6e;
+      --seal-2: #9e3d4c;
+      --seal-3: #6e222e;
+      --display-font: "Amiri", serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Cairo", sans-serif;
+      min-height: 100vh;
+      min-height: 100dvh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(158, 103, 245, 0.14), transparent 34%),
+        radial-gradient(circle at 88% 18%, rgba(226, 187, 146, 0.25), transparent 36%),
+        radial-gradient(circle at 50% 95%, rgba(198, 154, 85, 0.16), transparent 40%),
+        var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px 36px;
+      overflow-x: hidden;
+    }
+
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; border: 0; background: none; -webkit-tap-highlight-color: transparent; }
+
+    body.theme-ivory {
+      --bg: #faf5ec; --card-bg: linear-gradient(155deg, #fffdf9, #f7ecdc);
+      --ink: #4a3525; --ink-soft: #755943; --muted: #9a806b;
+      --accent: #b8843f; --accent-soft: #f6ead8; --gold: #c69a55;
+      --border: rgba(198, 154, 85, 0.42);
+    }
+    body.theme-rose {
+      --bg: #fdf4f6; --card-bg: linear-gradient(155deg, #fffbfb, #f9e4ec);
+      --ink: #633146; --ink-soft: #854d65; --muted: #a37488;
+      --accent: #b85c79; --accent-soft: #fbe8ef; --gold: #cc8b9e;
+      --border: rgba(184, 92, 121, 0.34);
+    }
+    body.theme-purple {
+      --bg: #1e1238; --card-bg: linear-gradient(155deg, #351c66, #5c31a6);
+      --ink: #ffffff; --ink-soft: #e6dbff; --muted: #c8b6eb;
+      --accent: #d4b0ff; --accent-soft: rgba(255, 255, 255, 0.14); --gold: #e8c77b;
+      --border: rgba(232, 199, 123, 0.36);
+    }
+    body.theme-navy {
+      --bg: #071629; --card-bg: linear-gradient(155deg, #0d213d, #183451);
+      --ink: #f5f1e8; --ink-soft: #ddd5c5; --muted: #aeb8c7;
+      --accent: #d4af62; --accent-soft: rgba(212, 175, 98, 0.16); --gold: #d4af62;
+      --border: rgba(212, 175, 98, 0.42);
+    }
+    body.theme-royal {
+      --bg: #0c0b0e; --card-bg: linear-gradient(155deg, #16141a, #242029);
+      --ink: #f7eedc; --ink-soft: #dfd1b6; --muted: #a99d88;
+      --accent: #d4af62; --accent-soft: rgba(212, 175, 98, 0.16); --gold: #d4af62;
+      --border: rgba(212, 175, 98, 0.45);
+    }
+    body.theme-sage {
+      --bg: #f1f6f1; --card-bg: linear-gradient(155deg, #fbfdfb, #e1ede3);
+      --ink: #2c4738; --ink-soft: #4e6b5b; --muted: #789182;
+      --accent: #4c7c61; --accent-soft: #e3f0e7; --gold: #b8985c;
+      --border: rgba(76, 124, 97, 0.3);
+    }
+    body.theme-sky {
+      --bg: #f0f6ff; --card-bg: linear-gradient(155deg, #fcfdff, #e1ecfc);
+      --ink: #233c63; --ink-soft: #46628d; --muted: #778fb3;
+      --accent: #4f6fd4; --accent-soft: #e7eeff; --gold: #b59763;
+      --border: rgba(79, 111, 212, 0.28);
+    }
+
+    body.seal-gold { --seal-1: #e4c27a; --seal-2: #b9893d; --seal-3: #7d591f; }
+    body.seal-purple { --seal-1: #9f6df7; --seal-2: #6b3cd6; --seal-3: #431e96; }
+    body.seal-navy { --seal-1: #3b5885; --seal-2: #1c3457; --seal-3: #0d1c33; }
+    body.seal-emerald { --seal-1: #4e9471; --seal-2: #2d6a4c; --seal-3: #18422d; }
+
+    body.font-ruqaa { --display-font: "Aref Ruqaa", serif; }
+    body.font-cairo { --display-font: "Cairo", sans-serif; }
+
+    .sound-btn {
+      position: fixed; top: 16px; left: 16px; z-index: 50;
+      width: 42px; height: 42px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(10px);
+      border: 1px solid var(--border); color: #21143d; font-size: 17px;
+      display: grid; place-items: center; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .sparkle-layer { position: fixed; inset: 0; pointer-events: none; z-index: 60; overflow: hidden; }
+    .sparkle { position: absolute; font-size: 18px; animation: fallSparkle 1.8s ease-out forwards; }
+    @keyframes fallSparkle {
+      0% { opacity: 1; transform: translateY(0) scale(0.7) rotate(0deg); }
+      100% { opacity: 0; transform: translateY(260px) scale(1.3) rotate(220deg); }
+    }
+
+    .envelope-screen {
+      width: min(420px, 100%); text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 14px;
+      transition: opacity 0.5s ease, transform 0.55s ease;
+    }
+    .envelope-screen.hidden-stage { opacity: 0; transform: scale(0.92) translateY(24px); pointer-events: none; position: fixed; }
+
+    .env-eyebrow {
+      font-size: 12px; font-weight: 800; letter-spacing: 1px; color: var(--gold);
+      padding: 5px 14px; border-radius: 999px; border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .env-title { font-family: var(--display-font); font-size: clamp(32px, 8vw, 44px); font-weight: 700; line-height: 1.3; color: var(--ink); }
+    .env-subtitle { font-size: 13px; color: var(--ink-soft); margin-bottom: 10px; }
+
+    .envelope-box {
+      position: relative; width: min(320px, 88vw); height: 220px; border-radius: 18px;
+      background: linear-gradient(145deg, #fbf1e4, #ebd7c0);
+      border: 1px solid rgba(198, 154, 85, 0.5); box-shadow: 0 28px 65px rgba(0, 0, 0, 0.22);
+      perspective: 1100px; cursor: pointer; transition: transform 0.3s ease;
+    }
+    .envelope-box:hover { transform: translateY(-5px); }
+    .env-liner { position: absolute; inset: 10px; border-radius: 12px; border: 1px dashed rgba(180, 134, 72, 0.5); pointer-events: none; }
+    .env-flap {
+      position: absolute; top: 0; left: 0; right: 0; height: 125px;
+      background: linear-gradient(180deg, #fff9f0, #e8d0b5);
+      clip-path: polygon(0 0, 100% 0, 50% 96%);
+      transform-origin: top center; transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 3; border-top-left-radius: 18px; border-top-right-radius: 18px;
+    }
+    .envelope-box.opening .env-flap { transform: rotateX(172deg); }
+
+    .wax-seal {
+      position: absolute; top: 84px; left: 50%; transform: translateX(-50%); z-index: 5;
+      width: 68px; height: 68px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 28%, var(--seal-1), var(--seal-2) 58%, var(--seal-3));
+      border: 2px solid rgba(255, 240, 212, 0.45);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32), inset 0 2px 6px rgba(255, 255, 255, 0.35);
+      display: grid; place-items: center; color: #fff3da;
+      font-family: "Amiri", serif; font-size: 28px; font-weight: 700;
+      animation: sealPulse 2.3s infinite; transition: transform 0.4s ease, opacity 0.35s ease;
+    }
+    .envelope-box.opening .wax-seal { transform: translateX(-50%) scale(1.3); opacity: 0; }
+    @keyframes sealPulse {
+      0%, 100% { box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3), 0 0 0 0 rgba(198, 154, 85, 0.45); }
+      50% { box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35), 0 0 0 14px rgba(198, 154, 85, 0); }
+    }
+    .tap-pill {
+      margin-top: 8px; padding: 8px 18px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent);
+      font-size: 13px; font-weight: 800; border: 1px solid var(--border);
+    }
+
+    .invite-shell {
+      width: min(490px, 100%); display: none; flex-direction: column; gap: 16px;
+      opacity: 0; transform: translateY(28px) scale(0.96);
+      transition: opacity 0.55s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .invite-shell.visible { display: flex; }
+    .invite-shell.animate-in { opacity: 1; transform: translateY(0) scale(1); }
+
+    .invite-card {
+      position: relative; background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 28px; padding: 36px 24px 28px; text-align: center;
+      box-shadow: 0 28px 75px rgba(0, 0, 0, 0.16); overflow: hidden;
+    }
+    .invite-card::before {
+      content: ""; position: absolute; inset: 12px; border-radius: 20px;
+      border: 1px solid var(--border); pointer-events: none;
+    }
+    .corner-star { color: var(--gold); font-size: 18px; margin-bottom: 6px; display: block; }
+    .greeting-text { font-size: 13px; font-weight: 700; color: var(--ink-soft); margin-bottom: 8px; }
+    .type-pill {
+      display: inline-block; padding: 4px 16px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent);
+      font-size: 12px; font-weight: 800; margin-bottom: 12px;
+    }
+    .main-names {
+      font-family: var(--display-font); font-size: clamp(36px, 9vw, 48px);
+      font-weight: 700; line-height: 1.3; color: var(--ink); margin-bottom: 10px;
+    }
+    .ornament { color: var(--gold); letter-spacing: 6px; font-size: 13px; margin: 6px 0 14px; }
+    .event-photo {
+      width: 148px; height: 148px; object-fit: cover; border-radius: 50%;
+      border: 4px solid rgba(255, 255, 255, 0.88); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+      margin: 4px auto 16px; display: block;
+    }
+    .event-photo[hidden] { display: none; }
+    .invite-msg { font-size: 14.5px; color: var(--ink-soft); line-height: 1.85; max-width: 380px; margin: 0 auto 20px; }
+
+    .countdown-wrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 20px; }
+    .cd-cell { background: var(--accent-soft); border: 1px solid var(--border); border-radius: 14px; padding: 10px 6px; }
+    .cd-cell strong { display: block; font-size: 20px; font-weight: 900; color: var(--accent); line-height: 1.2; }
+    .cd-cell span { font-size: 10px; font-weight: 700; color: var(--muted); }
+    .cd-done { padding: 10px; border-radius: 14px; background: var(--accent-soft); color: var(--accent); font-size: 13px; font-weight: 800; margin-bottom: 20px; }
+
+    .details-box {
+      background: rgba(255, 255, 255, 0.08); border: 1px solid var(--border);
+      border-radius: 18px; padding: 16px; display: grid; gap: 10px; margin-bottom: 18px; text-align: right;
+    }
+    .detail-item { display: flex; align-items: center; gap: 10px; font-size: 13.5px; font-weight: 700; color: var(--ink); }
+    .detail-icon { width: 34px; height: 34px; border-radius: 10px; background: var(--accent-soft); display: grid; place-items: center; flex-shrink: 0; font-size: 15px; }
+
+    .quick-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .action-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 11px 12px; border-radius: 14px; font-size: 12.5px; font-weight: 800;
+      text-decoration: none; transition: transform 0.2s ease;
+    }
+    .action-btn:hover { transform: translateY(-2px); }
+    .btn-accent { background: var(--accent); color: #ffffff; }
+    body.theme-purple .btn-accent, body.theme-navy .btn-accent, body.theme-royal .btn-accent { color: #161024; }
+    .btn-soft { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border); }
+
+    .rsvp-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 24px; padding: 24px 20px; box-shadow: 0 16px 42px rgba(0, 0, 0, 0.12); }
+    .rsvp-card h3 { text-align: center; font-size: 17px; font-weight: 900; color: var(--ink); margin-bottom: 4px; }
+    .rsvp-card > p { text-align: center; font-size: 12px; color: var(--muted); margin-bottom: 16px; }
+    .rsvp-form { display: grid; gap: 11px; }
+    .rsvp-form input, .rsvp-form select, .rsvp-form textarea {
+      width: 100%; padding: 11px 14px; border-radius: 12px;
+      border: 1px solid var(--border); background: rgba(255, 255, 255, 0.92); color: #1f1633; font-size: 13px; outline: none;
+    }
+    .choice-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .choice-btn {
+      padding: 10px; border-radius: 12px; border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.15); color: var(--ink); font-size: 12.5px; font-weight: 800; transition: 0.2s;
+    }
+    .choice-btn.active { background: var(--accent); color: #fff; border-color: transparent; }
+    body.theme-purple .choice-btn.active, body.theme-navy .choice-btn.active, body.theme-royal .choice-btn.active { color: #161024; }
+    .rsvp-feedback { text-align: center; font-size: 13px; font-weight: 800; color: var(--accent); min-height: 20px; margin-top: 6px; }
+
+    .invite-footer { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; padding-top: 4px; }
+    .reclose-btn { font-size: 12px; font-weight: 700; color: var(--muted); text-decoration: underline; }
+    .brand-credit {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700;
+      color: var(--ink-soft); background: var(--accent-soft); border: 1px solid var(--border);
+      padding: 7px 16px; border-radius: 999px; text-decoration: none;
+    }
+
+    @media (max-width: 420px) {
+      .invite-card { padding: 30px 16px 22px; }
+      .quick-actions { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="theme-ivory">
+
+  <button type="button" class="sound-btn" id="soundToggle" aria-label="تشغيل أو كتم الصوت" title="الصوت">🔊</button>
+  <div class="sparkle-layer" id="sparkleLayer"></div>
+
+  <section class="envelope-screen" id="envelopeScreen">
+    <span class="env-eyebrow">✦ دعوة رقمية خاصة ✦</span>
+    <h1 class="env-title" id="envNames">أحمد ونور</h1>
+    <p class="env-subtitle" id="envGreeting">بكل الحب والتقدير ندعوكم لحضور مناسبتنا</p>
+
+    <div class="envelope-box" id="envelopeBox" role="button" tabindex="0" aria-label="اضغط لفتح الدعوة">
+      <div class="env-liner"></div>
+      <div class="env-flap"></div>
+      <div class="wax-seal" id="waxSeal">و</div>
+    </div>
+
+    <span class="tap-pill">اضغط على الختم الشمعي لفتح الدعوة ✦</span>
+  </section>
+
+  <main class="invite-shell" id="inviteShell">
+    <article class="invite-card">
+      <span class="corner-star">✦</span>
+      <p class="greeting-text" id="cardGreeting">بكل الحب والتقدير ندعوكم</p>
+      <span class="type-pill" id="cardType">دعوة زفاف</span>
+      <h1 class="main-names" id="cardNames">أحمد ونور</h1>
+      <div class="ornament">✦ ✦ ✦</div>
+
+      <img id="cardPhoto" class="event-photo" alt="صورة المناسبة" hidden>
+
+      <p class="invite-msg" id="cardMsg">
+        نتشرف بدعوتكم لمشاركتنا أجمل لحظات حياتنا، فبوجودكم تكتمل الفرحة وتزدان الأمسية.
+      </p>
+
+      <div class="countdown-wrap" id="countdownWrap">
+        <div class="cd-cell"><strong id="cdDays">00</strong><span>يوم</span></div>
+        <div class="cd-cell"><strong id="cdHours">00</strong><span>ساعة</span></div>
+        <div class="cd-cell"><strong id="cdMins">00</strong><span>دقيقة</span></div>
+        <div class="cd-cell"><strong id="cdSecs">00</strong><span>ثانية</span></div>
+      </div>
+      <div class="cd-done" id="cdDone" hidden>✨ حان موعد المناسبة! نتمنى لكم أمسية سعيدة ✨</div>
+
+      <div class="details-box">
+        <div class="detail-item"><span class="detail-icon">📅</span><span id="cardDate">الجمعة، 15 يناير 2027</span></div>
+        <div class="detail-item"><span class="detail-icon">🕗</span><span id="cardTime">8:00 مساءً</span></div>
+        <div class="detail-item"><span class="detail-icon">📍</span><span id="cardPlace">قاعة الأمير الملكية</span></div>
+      </div>
+
+      <div class="quick-actions">
+        <a href="#" target="_blank" rel="noopener noreferrer" class="action-btn btn-accent" id="mapBtn">📍 موقع القاعة</a>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="action-btn btn-soft" id="calBtn">📅 إضافة للتقويم</a>
+      </div>
+    </article>
+
+    <section class="rsvp-card">
+      <h3>تأكيد الحضور والتهنئة</h3>
+      <p>يسعدنا معرفة تأكيد حضورك وترك كلمة جميلة لأصحاب المناسبة</p>
+
+      <form class="rsvp-form" id="rsvpForm">
+        <input type="text" id="guestName" placeholder="اسمك الكريم" required>
+        <div class="choice-row">
+          <button type="button" class="choice-btn active" data-att="سأحضر بكل سرور ✨">سأحضر بكل سرور ✨</button>
+          <button type="button" class="choice-btn" data-att="أعتذر عن الحضور">أعتذر عن الحضور</button>
+        </div>
+        <select id="guestCount">
+          <option value="شخص واحد (1)">عدد الحضور: شخص واحد</option>
+          <option value="شخصان (2)">عدد الحضور: شخصان</option>
+          <option value="3 أشخاص">عدد الحضور: 3 أشخاص</option>
+          <option value="4 أشخاص">عدد الحضور: 4 أشخاص</option>
+          <option value="عائلة (5+)">عدد الحضور: عائلة (5+)</option>
+        </select>
+        <textarea id="guestWish" rows="2" placeholder="اكتب تهنئة أو دعوة جميلة (اختياري)"></textarea>
+        <button type="submit" class="action-btn btn-accent" style="width:100%;padding:13px;">إرسال تأكيد الحضور ✦</button>
+        <div class="rsvp-feedback" id="rsvpFeedback" role="status"></div>
+      </form>
+    </section>
+
+    <div class="invite-footer">
+      <button type="button" class="reclose-btn" id="recloseBtn">إعادة إغلاق الظرف</button>
+      <a href="./index.html" class="brand-credit">✦ صُمّمت بكل حب عبر منصة وِصال | WESAL — اطلب دعوتك</a>
+    </div>
+  </main>
+
+  <script>
+    function decodeDataParam(str) {
+      try {
+        const binary = atob(str.replace(/-/g, "+").replace(/_/g, "/"));
+        const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
+        return JSON.parse(new TextDecoder().decode(bytes));
+      } catch {
+        return null;
+      }
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const encodedObj = params.get("d") ? decodeDataParam(params.get("d")) : null;
+
+    const invite = Object.assign({
+      greeting: "بكل الحب والتقدير ندعوكم",
+      type: "دعوة زفاف",
+      names: "أحمد ونور",
+      date: "2027-01-15",
+      time: "20:00",
+      place: "قاعة الأمير الملكية",
+      msg: "نتشرف بدعوتكم لمشاركتنا أجمل لحظات حياتنا، فبوجودكم تكتمل الفرحة وتزدان الأمسية.",
+      theme: "theme-ivory",
+      seal: "و",
+      sealColor: "burgundy",
+      font: "amiri",
+      photo: "",
+      map: "",
+      wa: "970595933780"
+    }, encodedObj || {});
+
+    ["greeting", "type", "names", "date", "time", "place", "msg", "theme", "seal", "sealColor", "font", "photo", "map", "wa"].forEach(k => {
+      if (params.get(k)) invite[k] = params.get(k);
+    });
+
+    const validThemes = ["theme-ivory", "theme-rose", "theme-purple", "theme-navy", "theme-royal", "theme-sage", "theme-sky"];
+    document.body.className = validThemes.includes(invite.theme) ? invite.theme : "theme-ivory";
+    if (["gold", "purple", "navy", "emerald"].includes(invite.sealColor)) document.body.classList.add("seal-" + invite.sealColor);
+    if (["ruqaa", "cairo"].includes(invite.font)) document.body.classList.add("font-" + invite.font);
+
+    function formatArabicDate(dateStr) {
+      if (!dateStr) return "سيتم تحديد الموعد لاحقاً";
+      const d = new Date(dateStr + "T00:00:00");
+      if (isNaN(d.getTime())) return dateStr;
+      return d.toLocaleDateString("ar-EG", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+    }
+
+    function formatArabicTime(timeStr) {
+      if (!timeStr) return "سيتم تحديد الساعة";
+      const parts = timeStr.split(":");
+      if (parts.length < 2) return timeStr;
+      let h = parseInt(parts[0], 10);
+      const period = h >= 12 ? "مساءً" : "صباحاً";
+      h = h % 12 || 12;
+      return `${h}:${parts[1]} ${period}`;
+    }
+
+    document.title = `${invite.type} - ${invite.names} | وِصال`;
+    document.getElementById("envNames").textContent = invite.names;
+    document.getElementById("envGreeting").textContent = invite.greeting;
+    document.getElementById("waxSeal").textContent = invite.seal.slice(0, 2);
+
+    document.getElementById("cardGreeting").textContent = invite.greeting;
+    document.getElementById("cardType").textContent = invite.type;
+    document.getElementById("cardNames").textContent = invite.names;
+    document.getElementById("cardMsg").textContent = invite.msg;
+    document.getElementById("cardDate").textContent = formatArabicDate(invite.date);
+    document.getElementById("cardTime").textContent = formatArabicTime(invite.time);
+    document.getElementById("cardPlace").textContent = invite.place;
+
+    if (invite.photo && /^https?:\/\//i.test(invite.photo)) {
+      const photoEl = document.getElementById("cardPhoto");
+      photoEl.src = invite.photo;
+      photoEl.hidden = false;
+    }
+
+    const mapBtn = document.getElementById("mapBtn");
+    mapBtn.href = (invite.map && /^https?:\/\//i.test(invite.map))
+      ? invite.map
+      : "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(invite.place);
+
+    const calBtn = document.getElementById("calBtn");
+    (function setupCalendar() {
+      const cleanDate = (invite.date || "2027-01-15").replace(/-/g, "");
+      const [hh = "20", mm = "00"] = (invite.time || "20:00").split(":");
+      const startStr = `${cleanDate}T${hh.padStart(2, "0")}${mm.padStart(2, "0")}00`;
+      const endHour = String((parseInt(hh, 10) + 3) % 24).padStart(2, "0");
+      const endStr = `${cleanDate}T${endHour}${mm.padStart(2, "0")}00`;
+      const calUrl = new URL("https://calendar.google.com/calendar/render");
+      calUrl.searchParams.set("action", "TEMPLATE");
+      calUrl.searchParams.set("text", `${invite.type} - ${invite.names}`);
+      calUrl.searchParams.set("dates", `${startStr}/${endStr}`);
+      calUrl.searchParams.set("details", invite.msg);
+      calUrl.searchParams.set("location", invite.place);
+      calBtn.href = calUrl.toString();
+    })();
+
+    const cdWrap = document.getElementById("countdownWrap");
+    const cdDone = document.getElementById("cdDone");
+    function updateCountdown() {
+      const target = new Date(`${invite.date}T${invite.time || "20:00"}:00`);
+      if (isNaN(target.getTime())) return;
+      const diff = target.getTime() - Date.now();
+      if (diff <= 0) {
+        cdWrap.style.display = "none";
+        cdDone.hidden = false;
+        return;
+      }
+      const totalSecs = Math.floor(diff / 1000);
+      document.getElementById("cdDays").textContent = String(Math.floor(totalSecs / 86400)).padStart(2, "0");
+      document.getElementById("cdHours").textContent = String(Math.floor((totalSecs % 86400) / 3600)).padStart(2, "0");
+      document.getElementById("cdMins").textContent = String(Math.floor((totalSecs % 3600) / 60)).padStart(2, "0");
+      document.getElementById("cdSecs").textContent = String(totalSecs % 60).padStart(2, "0");
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    let soundEnabled = true;
+    const soundToggle = document.getElementById("soundToggle");
+    soundToggle.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      soundToggle.textContent = soundEnabled ? "🔊" : "🔇";
+    });
+
+    function playOpenChime() {
+      if (!soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = freq;
+          const t = ctx.currentTime + idx * 0.09;
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.exponentialRampToValueAtTime(0.11, t + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t + 1.1);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + 1.15);
+        });
+      } catch {}
+    }
+
+    const sparkleLayer = document.getElementById("sparkleLayer");
+    function burstSparkles() {
+      const icons = ["✦", "✧", "✨", "💛"];
+      for (let i = 0; i < 20; i++) {
+        const el = document.createElement("span");
+        el.className = "sparkle";
+        el.textContent = icons[Math.floor(Math.random() * icons.length)];
+        el.style.left = Math.random() * 92 + 4 + "%";
+        el.style.top = Math.random() * 35 + 5 + "%";
+        el.style.animationDelay = Math.random() * 0.3 + "s";
+        sparkleLayer.appendChild(el);
+        setTimeout(() => el.remove(), 2200);
+      }
+    }
+
+    const envelopeScreen = document.getElementById("envelopeScreen");
+    const envelopeBox = document.getElementById("envelopeBox");
+    const inviteShell = document.getElementById("inviteShell");
+    const recloseBtn = document.getElementById("recloseBtn");
+
+    function openInvite() {
+      playOpenChime();
+      envelopeBox.classList.add("opening");
+      setTimeout(() => {
+        envelopeScreen.classList.add("hidden-stage");
+        inviteShell.classList.add("visible");
+        requestAnimationFrame(() => inviteShell.classList.add("animate-in"));
+        burstSparkles();
+      }, 460);
+    }
+
+    function recloseInvite() {
+      inviteShell.classList.remove("animate-in");
+      setTimeout(() => {
+        inviteShell.classList.remove("visible");
+        envelopeBox.classList.remove("opening");
+        envelopeScreen.classList.remove("hidden-stage");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }, 250);
+    }
+
+    envelopeBox.addEventListener("click", openInvite);
+    envelopeBox.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openInvite();
+      }
+    });
+    recloseBtn.addEventListener("click", recloseInvite);
+
+    let selectedAttendance = "سأحضر بكل سرور ✨";
+    const choiceBtns = document.querySelectorAll(".choice-btn");
+    const guestCount = document.getElementById("guestCount");
+
+    choiceBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        choiceBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedAttendance = btn.dataset.att;
+        guestCount.style.display = selectedAttendance.includes("أعتذر") ? "none" : "";
+      });
+    });
+
+    document.getElementById("rsvpForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const name = document.getElementById("guestName").value.trim();
+      const count = guestCount.value;
+      const wish = document.getElementById("guestWish").value.trim();
+      const feedback = document.getElementById("rsvpFeedback");
+
+      burstSparkles();
+      feedback.textContent = `شكراً لك يا ${name}! تم تسجيل ردك (${selectedAttendance}) ✦`;
+
+      if (invite.wa) {
+        const cleanWa = invite.wa.replace(/[^\d]/g, "");
+        const text = [
+          `✦ رد على دعوة: ${invite.names} ✦`,
+          `• الاسم: ${name}`,
+          `• الحالة: ${selectedAttendance}`,
+          selectedAttendance.includes("أعتذر") ? "" : `• عدد المرافقين: ${count}`,
+          wish ? `• كلمة تهنئة: ${wish}` : ""
+        ].filter(Boolean).join("\n");
+        window.open(`https://wa.me/${cleanWa}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+      }
+    });
+  </script>
+</body>
+</html>
