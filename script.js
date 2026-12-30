@@ -1,4 +1,14 @@
-const OWNER_WHATSAPP = (typeof WESAL_CONFIG !== "undefined" && WESAL_CONFIG.OWNER_WHATSAPP) || "970595933780";
+const FALLBACK_CFG = {
+  SUPABASE_URL: "https://blsgalyxhucdzarombdj.supabase.co",
+  SUPABASE_KEY: "sb_publishable_j3cpqFjcuWCFbpFd0oeKOQ_EWeAAd8Q",
+  OWNER_WHATSAPP: "970595933780"
+};
+
+const ACTIVE_CFG = (typeof WESAL_CONFIG !== "undefined" && WESAL_CONFIG) ? WESAL_CONFIG : FALLBACK_CFG;
+const OWNER_WHATSAPP = ACTIVE_CFG.OWNER_WHATSAPP;
+const sbClient = (typeof sb !== "undefined" && sb)
+  ? sb
+  : (window.supabase ? window.supabase.createClient(ACTIVE_CFG.SUPABASE_URL, ACTIVE_CFG.SUPABASE_KEY) : null);
 
 // ===== Mobile Menu =====
 const menuToggle = document.getElementById("menuToggle");
@@ -195,7 +205,7 @@ document.getElementById("modalClose").addEventListener("click", closeModal);
 previewModal.addEventListener("click", e => { if (e.target === previewModal) closeModal(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
 
-// ===== Live Design Studio + Invite URL Generator + PNG Export =====
+// ===== Live Design Studio (Protected Demo Preview) =====
 const eventType = document.getElementById("eventType");
 const fontChoice = document.getElementById("fontChoice");
 const personName = document.getElementById("personName");
@@ -205,6 +215,7 @@ const eventPlace = document.getElementById("eventPlace");
 const eventMap = document.getElementById("eventMap");
 const eventMessage = document.getElementById("eventMessage");
 const sealLetter = document.getElementById("sealLetter");
+const musicPreference = document.getElementById("musicPreference");
 const eventPhoto = document.getElementById("eventPhoto");
 const removePhotoBtn = document.getElementById("removePhotoBtn");
 const liveCard = document.getElementById("liveCard");
@@ -344,14 +355,6 @@ studioEnvelope.addEventListener("click", () => {
   setTimeout(showCardTab, 480);
 });
 
-// Build Shareable invite.html Preview URL
-function encodeDataParam(obj) {
-  const bytes = new TextEncoder().encode(JSON.stringify(obj));
-  let binary = "";
-  bytes.forEach(b => binary += String.fromCharCode(b));
-  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_");
-}
-
 function getDesignPayload() {
   return {
     type: eventType.value,
@@ -364,58 +367,24 @@ function getDesignPayload() {
     seal: (sealLetter.value.trim() || "و").slice(0, 2),
     sealColor: currentSealColor,
     font: fontChoice.value,
-    map: eventMap.value.trim(),
-    wa: OWNER_WHATSAPP
+    music: musicPreference ? musicPreference.value : "soft-piano",
+    map: eventMap.value.trim()
   };
 }
 
-function buildLiveInviteUrl() {
-  const url = new URL("invite.html", window.location.href);
-  url.searchParams.set("d", encodeDataParam(getDesignPayload()));
-  return url.toString();
-}
-
+// Local-only watermarked preview (opens via localStorage / preview flag — NOT a shareable unpaid link!)
 document.getElementById("openFullInviteBtn").addEventListener("click", () => {
-  window.open(buildLiveInviteUrl(), "_blank", "noopener");
-  studioFeedback.textContent = "تم فتح الدعوة التفاعلية في نافذة جديدة ✦";
-});
-
-document.getElementById("copyInviteLinkBtn").addEventListener("click", async () => {
-  const link = buildLiveInviteUrl();
+  const payload = getDesignPayload();
   try {
-    await navigator.clipboard.writeText(link);
-    studioFeedback.textContent = "تم نسخ رابط المعاينة التفاعلية ✓";
-  } catch {
-    const tmp = document.createElement("textarea");
-    tmp.value = link;
-    document.body.appendChild(tmp);
-    tmp.select();
-    document.execCommand("copy");
-    tmp.remove();
-    studioFeedback.textContent = "تم نسخ رابط المعاينة بنجاح ✓";
-  }
+    localStorage.setItem("wesal_demo_preview", JSON.stringify(payload));
+  } catch {}
+  const url = new URL("invite.html", window.location.href);
+  url.searchParams.set("preview", "1");
+  window.open(url.toString(), "_blank", "noopener");
+  studioFeedback.textContent = "تم فتح المعاينة التجريبية (بعلامة مائية). بعد الطلب والدفع يُسلّم الرابط الرسمي القصير ✦";
 });
 
-document.getElementById("downloadPngBtn").addEventListener("click", async () => {
-  if (typeof html2canvas === "undefined") {
-    studioFeedback.textContent = "جاري تحميل أداة الحفظ، حاول مرة أخرى بعد لحظة.";
-    return;
-  }
-  showCardTab();
-  studioFeedback.textContent = "جاري تجهيز البطاقة بدقة عالية...";
-  try {
-    const canvas = await html2canvas(liveCard, { scale: 2, useCORS: true, backgroundColor: null });
-    const link = document.createElement("a");
-    link.download = `wesal-${(personName.value.trim() || "invitation").replace(/\s+/g, "-")}.png`;
-    link.href = canvas.toDataURL("image/png");
-    link.click();
-    studioFeedback.textContent = "تم تحميل صورة البطاقة بنجاح ✦";
-  } catch {
-    studioFeedback.textContent = "تعذر حفظ الصورة حالياً، جرّب من متصفح آخر.";
-  }
-});
-
-// ===== Packages & Order Submission (Supabase + WhatsApp) =====
+// ===== Packages & Clean WhatsApp Order (NO long URL & RLS-safe insert!) =====
 const pkgCards = document.querySelectorAll("#packagesGrid .pkg-card");
 const packageSelect = document.getElementById("packageSelect");
 const orderForm = document.getElementById("orderForm");
@@ -445,24 +414,24 @@ function buildOrderSummary() {
   const cPhone = document.getElementById("customerPhone").value.trim() || "غير محدد";
   const payMethod = document.getElementById("paymentMethod").value;
   const notes = document.getElementById("orderNotes").value.trim();
-  const previewLink = buildLiveInviteUrl();
+  const musicLabel = musicPreference ? musicPreference.options[musicPreference.selectedIndex].text : "موسيقى هادئة";
 
   return [
     "✦ طلب دعوة رقمية جديدة - منصة وِصال | WESAL ✦",
     `• اسم العميل: ${cName}`,
     `• رقم التواصل: ${cPhone}`,
     `• الباقة: ${packageSelect.value}`,
-    `• وسيلة الدفع المفضلة: ${payMethod}`,
+    `• وسيلة الدفع: ${payMethod}`,
     "———— تفاصيل الدعوة ————",
     `• المناسبة: ${eventType.value}`,
     `• الأسماء: ${personName.value.trim() || "غير محدد"}`,
     `• الموعد: ${eventDate.value || "غير محدد"} (${formatArabicTime(eventTime.value) || "غير محدد"})`,
     `• المكان: ${eventPlace.value.trim() || "غير محدد"}`,
     eventMap.value.trim() ? `• رابط الخريطة: ${eventMap.value.trim()}` : "",
-    `• الثيم: ${currentTheme} | الخط: ${fontChoice.value} | الختم: ${sealLetter.value || "و"} (${currentSealColor})`,
+    `• التصميم: ${currentTheme} | الخط: ${fontChoice.value} | الختم: ${sealLetter.value || "و"} (${currentSealColor})`,
+    `• الموسيقى: ${musicLabel}`,
     `• الرسالة: ${eventMessage.value.trim() || "—"}`,
-    notes ? `• ملاحظات إضافية: ${notes}` : "",
-    `• رابط المعاينة المبدئي: ${previewLink}`
+    notes ? `• ملاحظات إضافية: ${notes}` : ""
   ].filter(Boolean).join("\n");
 }
 
@@ -478,9 +447,9 @@ orderForm.addEventListener("submit", async e => {
   orderStatus.textContent = "جاري حفظ طلبك في النظام...";
 
   let savedToDb = false;
-  if (typeof sb !== "undefined" && sb) {
+  if (sbClient) {
     try {
-      const { error } = await sb.from("orders").insert([{
+      const { error } = await sbClient.from("orders").insert([{
         customer_name: cName,
         customer_phone: cPhone,
         package_name: packageSelect.value,
@@ -501,8 +470,8 @@ orderForm.addEventListener("submit", async e => {
   const text = buildOrderSummary();
   const waUrl = `https://wa.me/${OWNER_WHATSAPP}?text=${encodeURIComponent(text)}`;
   orderStatus.textContent = savedToDb
-    ? "تم تسجيل طلبك في النظام بنجاح ✓ جاري تحويلك إلى واتساب..."
-    : "تم تجهيز طلبك ✓ جاري تحويلك إلى واتساب...";
+    ? "تم تسجيل طلبك في النظام بنجاح ✓ جاري تحويلك إلى واتساب لتأكيد الدفع..."
+    : "تم تجهيز ملخص طلبك ✓ جاري تحويلك إلى واتساب...";
 
   window.open(waUrl, "_blank", "noopener");
 });
@@ -511,7 +480,7 @@ copyOrderBtn.addEventListener("click", async () => {
   const text = buildOrderSummary();
   try {
     await navigator.clipboard.writeText(text);
-    orderStatus.textContent = "تم نسخ تفاصيل الطلب بالكامل ✓ يمكنك لصقها وإرسالها الآن عبر واتساب.";
+    orderStatus.textContent = "تم نسخ تفاصيل الطلب المختصرة ✓ يمكنك إرسالها الآن عبر واتساب.";
   } catch {
     const area = document.createElement("textarea");
     area.value = text;
@@ -519,7 +488,7 @@ copyOrderBtn.addEventListener("click", async () => {
     area.select();
     document.execCommand("copy");
     area.remove();
-    orderStatus.textContent = "تم نسخ تفاصيل الطلب بالكامل ✓";
+    orderStatus.textContent = "تم نسخ تفاصيل الطلب بنجاح ✓";
   }
 });
 
