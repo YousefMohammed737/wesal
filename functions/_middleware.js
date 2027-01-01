@@ -9,6 +9,8 @@ const OCC_ICONS = {
   "مولود جديد": "👶",
   "منزل جديد": "🏡",
   "مناسبة عائلية": "✨",
+  "إهداء صداقة": "🤝",
+  "رسالة شكر": "💌",
   "دعوة خاصة": "✦"
 };
 
@@ -44,59 +46,36 @@ function fmtTimeAr(t) {
 }
 
 function escAttr(s) {
-  return String(s || "")
-    .replace(/&/g, "&amp;")
-    .replace(/"/g, "&quot;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
+  return String(s || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
 export async function onRequest(context) {
   const url = new URL(context.request.url);
-  if (url.pathname !== "/invite.html" && url.pathname !== "/invite") {
-    return context.next();
-  }
-
+  if (url.pathname !== "/invite.html" && url.pathname !== "/invite") return context.next();
   const response = await context.next();
   const ctype = response.headers.get("content-type") || "";
-  if (!response.ok || !ctype.includes("text/html")) {
-    return response;
-  }
+  if (!response.ok || !ctype.includes("text/html")) return response;
 
   const slug = (url.searchParams.get("id") || "ahmed-noor").trim().toLowerCase();
-  if (!slug || !/^[a-z0-9_-]{1,80}$/.test(slug)) {
-    return response;
-  }
+  if (!slug || !/^[a-z0-9_-]{1,80}$/.test(slug)) return response;
 
   let inv = null;
   try {
-    const apiUrl = `${SUPABASE_URL}/rest/v1/invitations?slug=eq.${encodeURIComponent(slug)}&select=event_type,names,event_date,event_time,place,address_line,photo_url,venue_image_url&limit=1`;
-    const res = await fetch(apiUrl, {
-      headers: {
-        apikey: SUPABASE_KEY,
-        Authorization: `Bearer ${SUPABASE_KEY}`,
-        Accept: "application/json"
-      }
-    });
-    if (res.ok) {
-      const rows = await res.json();
-      if (Array.isArray(rows) && rows.length) inv = rows[0];
-    }
+    const apiUrl = `${SUPABASE_URL}/rest/v1/invitations?slug=eq.${encodeURIComponent(slug)}&select=event_type,names,event_date,event_time,place,address_line,host_right,host_left,photo_url,venue_image_url&limit=1`;
+    const res = await fetch(apiUrl, { headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}`, Accept: "application/json" } });
+    if (res.ok) { const rows = await res.json(); if (Array.isArray(rows) && rows.length) inv = rows[0]; }
   } catch {}
-
   if (!inv) return response;
 
   const evType = inv.event_type || "دعوة خاصة";
   const icon = OCC_ICONS[evType] || "✦";
   const title = `${icon} ${evType} · ${inv.names || "وِصال"}`;
-  const parts = [
-    fmtDateAr(inv.event_date),
-    fmtHijriAr(inv.event_date),
-    fmtTimeAr(inv.event_time),
-    inv.place,
-    inv.address_line
-  ].filter(Boolean);
-  const desc = (parts.length ? parts.join(" · ") + " — " : "") + "اضغط لفتح دعوتك وتأكيد الحضور";
+  const isGift = evType === "إهداء صداقة" || evType === "رسالة شكر";
+  const parts = isGift
+    ? [inv.host_right ? `من ${inv.host_right}` : "", inv.host_left, inv.place].filter(Boolean)
+    : [fmtDateAr(inv.event_date), fmtHijriAr(inv.event_date), fmtTimeAr(inv.event_time), inv.place, inv.address_line].filter(Boolean);
+  const tail = isGift ? "اضغط لفتح رسالتك الخاصة والرد عليها" : "اضغط لفتح دعوتك وتأكيد الحضور";
+  const desc = (parts.length ? parts.join(" · ") + " — " : "") + tail;
   const imgUrl = [inv.photo_url, inv.venue_image_url].find(u => typeof u === "string" && /^https?:\/\//i.test(u)) || "";
 
   const metaTags = [
@@ -114,14 +93,8 @@ export async function onRequest(context) {
   ].filter(Boolean).join("\n  ");
 
   return new HTMLRewriter()
-    .on("title", {
-      element(el) { el.setInnerContent(title); }
-    })
-    .on('meta[property^="og:"], meta[name^="twitter:"], meta[name="description"]', {
-      element(el) { el.remove(); }
-    })
-    .on("head", {
-      element(el) { el.append("\n  " + metaTags + "\n", { html: true }); }
-    })
+    .on("title", { element(el) { el.setInnerContent(title); } })
+    .on('meta[property^="og:"], meta[name^="twitter:"], meta[name="description"]', { element(el) { el.remove(); } })
+    .on("head", { element(el) { el.append("\n  " + metaTags + "\n", { html: true }); } })
     .transform(response);
 }
