@@ -93,14 +93,14 @@
       <div class="kpi"><span>الطلبات</span><strong id="cntOrders">0</strong></div>
       <div class="kpi"><span>التصاميم</span><strong id="cntTpls">0</strong></div>
       <div class="kpi"><span>الدعوات</span><strong id="cntInvs">0</strong></div>
-      <div class="kpi"><span>الحاضرون</span><strong id="cntYes" style="color:var(--ok);">0</strong></div>
+      <div class="kpi"><span>الردود</span><strong id="cntYes" style="color:var(--ok);">0</strong></div>
     </section>
     <nav class="nav">
       <button type="button" class="on" data-pane="tabOrders">📋 الطلبات</button>
       <button type="button" data-pane="tabChats">💬 المحادثات</button>
       <button type="button" data-pane="tabTpls">🎨 التصاميم</button>
       <button type="button" data-pane="tabInvs">💌 الدعوات</button>
-      <button type="button" data-pane="tabRsvps">🎉 الحضور</button>
+      <button type="button" data-pane="tabRsvps">🎉 الحضور والردود</button>
     </nav>
 
     <section class="pane" id="tabOrders">
@@ -129,7 +129,7 @@
         <input type="hidden" id="hidTplId">
         <div class="g3">
           <div class="fld"><label>اسم التصميم</label><input type="text" id="inTplTitle" required placeholder="الكلاسيكي العاجي"></div>
-          <div class="fld"><label>المناسبة</label><select id="inTplCat"><option value="wedding">زفاف</option><option value="engagement">خطوبة</option><option value="graduation">تخرج</option><option value="birthday">عيد ميلاد</option><option value="family">مناسبات</option></select></div>
+          <div class="fld"><label>المناسبة</label><select id="inTplCat"><option value="wedding">زفاف</option><option value="engagement">خطوبة</option><option value="graduation">تخرج</option><option value="birthday">عيد ميلاد</option><option value="friendship">صداقة وشكر</option><option value="family">مناسبات</option></select></div>
           <div class="fld"><label>الفئة</label><select id="inTplTier"><option value="basic">عادي ($15) — ظاهر للعامة</option><option value="premium">مميز ($25) — مخفي</option><option value="royal">ملكي ($40) — مخفي</option></select></div>
         </div>
         <div class="g3">
@@ -145,15 +145,15 @@
     </section>
 
     <section class="pane" id="tabInvs" hidden>
-      <div class="pane-hd"><span id="invTitleHead">إنشاء دعوة جديدة</span><button type="button" class="bt bt-s" id="btnClearInv">تفريغ</button></div>
+      <div class="pane-hd"><span id="invTitleHead">إنشاء دعوة أو إهداء جديد</span><button type="button" class="bt bt-s" id="btnClearInv">تفريغ</button></div>
       <form class="fgrid" id="invForm" style="margin-bottom:18px;">
         <input type="hidden" id="hidInvId">
         <div class="occ-bar"><span id="occNote">💍 نموذج: دعوة زفاف</span><button type="button" class="bt bt-s" id="btnResetOccText" style="font-size:11px;">تعبئة النصوص المقترحة ✦</button></div>
         <div class="sec-tag">1. نوع المناسبة والستايل والرابط</div>
         <div class="g3">
-          <div class="fld"><label for="evType">نوع المناسبة</label><select id="evType"><option value="دعوة زفاف">💍 دعوة زفاف</option><option value="دعوة خطوبة">💐 دعوة خطوبة</option><option value="حفل تخرج">🎓 حفل تخرج</option><option value="عيد ميلاد">🎂 عيد ميلاد</option><option value="مولود جديد">👶 مولود جديد / عقيقة</option><option value="منزل جديد">🏡 منزل جديد</option><option value="مناسبة عائلية">✨ مناسبة عائلية</option><option value="دعوة خاصة">✦ دعوة خاصة</option></select></div>
-          <div class="fld"><label for="evStyle">ستايل الدعوة</label><select id="evStyle"><option value="ivory-collage">الكولاج العاجي والبرونزي (ظرف + أسطوانة + تقويم)</option><option value="black-gold">الأسود والذهبي (ظرف أسود وختم شمعي)</option></select></div>
-          <div class="fld"><label for="evSlug">الرابط القصير (إنجليزي بدون مسافات)</label><input type="text" id="evSlug" required placeholder="ahmad-noor"></div>
+          <div class="fld"><label for="evType">نوع المناسبة</label><select id="evType"><option value="دعوة زفاف">💍 دعوة زفاف</option><option value="دعوة خطوبة">💐 دعوة خطوبة</option><option value="حفل تخرج">🎓 حفل تخرج</option><option value="عيد ميلاد">🎂 عيد ميلاد</option><option value="إهداء صداقة">🤝 إهداء صداقة</option><option value="رسالة شكر">💌 رسالة شكر وامتنان</option><option value="مولود جديد">👶 مولود جديد / عقيقة</option><option value="منزل جديد">🏡 منزل جديد</option><option value="مناسبة عائلية">✨ مناسبة عائلية</option><option value="دعوة خاصة">✦ دعوة خاصة</option></select></div>
+          <div class="fld"><label for="evStyle">ستايل البطاقة</label><select id="evStyle"><option value="ivory-collage">الكولاج العاجي والبرونزي (ظرف + أسطوانة + تقويم)</option><option value="black-gold">الأسود والذهبي (ظرف أسود وختم شمعي)</option></select></div>
+          <div class="fld"><label for="evSlug">الرابط القصير (إنجليزي بدون مسافات)</label><input type="text" id="evSlug" required placeholder="ahmad-friend"></div>
         </div>
         <div class="g2">
           <div class="fld"><label for="evFont">خط الأسماء</label><select id="evFont"><option value="amiri" selected>أميري كلاسيكي (الأوضح)</option><option value="ruqaa">خط الرقعة</option><option value="cairo">كايرو عصري</option></select></div>
@@ -168,7 +168,7 @@
         <div class="sec-tag">3. الآية القرآنية أو الدعاء والترحيب</div>
         <div class="g2">
           <div class="fld"><label for="evVersePick">اختر آية / عبارة مناسبة</label><select id="evVersePick"></select></div>
-          <div class="fld"><label for="evGreet">جملة الترحيب والدعوة</label><input type="text" id="evGreet"></div>
+          <div class="fld"><label for="evGreet">جملة الترحيب / الإهداء</label><input type="text" id="evGreet"></div>
         </div>
         <div class="fld"><label for="evVerse">نص الآية القرآنية (اتركه فارغاً لإخفائها)</label><textarea id="evVerse" rows="2"></textarea></div>
         <div class="sec-tag" id="secDetails">4. تفاصيل خاصة بالمناسبة</div>
@@ -187,38 +187,38 @@
           <div class="fld"><label for="evBdayTheme">ثيم الحفل / اللبس</label><input type="text" id="evBdayTheme" placeholder="ذهبي وأبيض"></div>
         </div>
         <div class="g2" id="boxOther" hidden>
-          <div class="fld"><label id="lbOther1" for="evOther1">المستضيف / الداعي</label><input type="text" id="evOther1" placeholder="عائلة ..."></div>
-          <div class="fld"><label id="lbOther2" for="evOther2">تفاصيل إضافية</label><input type="text" id="evOther2" placeholder="عشاء عائلي / استقبال"></div>
+          <div class="fld"><label id="lbOther1" for="evOther1">المستضيف / المُرسِل</label><input type="text" id="evOther1" placeholder="اسمك"></div>
+          <div class="fld"><label id="lbOther2" for="evOther2">تفاصيل / عِشرة العُمر</label><input type="text" id="evOther2" placeholder="10 سنوات · منذ 2017"></div>
         </div>
-        <div class="sec-tag">5. الموعد والمكان والخريطة</div>
+        <div class="sec-tag" id="secWhen">5. الموعد والمكان والرسالة</div>
         <div class="g3">
-          <div class="fld"><label for="evDate">التاريخ</label><input type="date" id="evDate"></div>
-          <div class="fld"><label for="evTime">الوقت</label><input type="time" id="evTime" value="19:30"></div>
+          <div class="fld"><label id="lbDate" for="evDate">التاريخ</label><input type="date" id="evDate"></div>
+          <div class="fld"><label id="lbTime" for="evTime">الوقت</label><input type="time" id="evTime" value="19:30"></div>
           <div class="fld"><label id="lbPlace" for="evPlace">اسم القاعة</label><input type="text" id="evPlace" required placeholder="قاعة الأمير الملكية"></div>
         </div>
         <div class="g2">
-          <div class="fld"><label for="evAddr">العنوان التفصيلي</label><input type="text" id="evAddr" placeholder="خانيونس / غزة"></div>
+          <div class="fld"><label for="evAddr">العنوان التفصيلي (اختياري)</label><input type="text" id="evAddr" placeholder="خانيونس / غزة"></div>
           <div class="fld"><label for="evMap">رابط خرائط جوجل (اختياري)</label><input type="url" id="evMap" placeholder="https://maps.google.com/..."></div>
         </div>
-        <div class="g3">
-          <div class="fld"><label for="evClosing">عبارة الختام</label><input type="text" id="evClosing" value="بحضوركم تكتمل فرحتنا"></div>
+        <div class="fld"><label id="lbClosing" for="evClosing">عبارة الختام / نص الرسالة الكامل</label><textarea id="evClosing" rows="3">بحضوركم تكتمل فرحتنا</textarea></div>
+        <div class="g2">
           <div class="fld"><label for="evQuote">اقتباس قصير</label><input type="text" id="evQuote"></div>
-          <div class="fld"><label id="lbNote" for="evNote">ملاحظة للضيوف</label><input type="text" id="evNote" placeholder="لعدم الإحراج يمنع التصوير منعاً باتاً"></div>
+          <div class="fld"><label id="lbNote" for="evNote">ملاحظة إضافية (اختياري)</label><input type="text" id="evNote" placeholder="لعدم الإحراج يمنع التصوير منعاً باتاً"></div>
         </div>
         <div class="sec-tag">6. الصور والموسيقى (رفع مباشر من الجوال)</div>
         <div class="g3">
-          <div class="fld"><label id="lbPhoto">صورة المناسبة</label><div class="up-wrap"><label class="up-bt">📷 رفع<input type="file" id="upInvPhoto" accept="image/*" hidden></label><span id="hintPhoto" style="font-size:11px;color:var(--gold2);"></span></div><input type="text" id="evPhoto" placeholder="أو رابط مباشر" style="margin-top:4px;"></div>
-          <div class="fld"><label id="lbVenueImg">صورة القاعة</label><div class="up-wrap"><label class="up-bt">📷 رفع<input type="file" id="upVenuePhoto" accept="image/*" hidden></label><span id="hintVenue" style="font-size:11px;color:var(--gold2);"></span></div><input type="text" id="evVenueImg" placeholder="أو رابط مباشر" style="margin-top:4px;"></div>
+          <div class="fld"><label id="lbPhoto">صورة المناسبة / الذكرى</label><div class="up-wrap"><label class="up-bt">📷 رفع<input type="file" id="upInvPhoto" accept="image/*" hidden></label><span id="hintPhoto" style="font-size:11px;color:var(--gold2);"></span></div><input type="text" id="evPhoto" placeholder="أو رابط مباشر" style="margin-top:4px;"></div>
+          <div class="fld"><label id="lbVenueImg">صورة القاعة / إضافية</label><div class="up-wrap"><label class="up-bt">📷 رفع<input type="file" id="upVenuePhoto" accept="image/*" hidden></label><span id="hintVenue" style="font-size:11px;color:var(--gold2);"></span></div><input type="text" id="evVenueImg" placeholder="أو رابط مباشر" style="margin-top:4px;"></div>
           <div class="fld"><label>الموسيقى MP3</label><div class="up-wrap"><label class="up-bt">🎵 MP3<input type="file" id="upInvAudio" accept="audio/*,.mp3,.m4a,.wav" hidden></label><button type="button" class="bt-s" id="btnPiano" style="padding:4px 8px;border-radius:7px;font-size:10.5px;">هادئة</button><button type="button" class="bt-s" id="btnMute" style="padding:4px 8px;border-radius:7px;font-size:10.5px;">بدون</button><span id="hintAudio" style="font-size:11px;color:var(--gold2);"></span></div><input type="text" id="evMusic" value="soft-piano" style="margin-top:4px;"></div>
         </div>
-        <button type="submit" class="bt bt-g" style="padding:12px;">حفظ ونشر الدعوة ونسخ رابطها ✦</button>
+        <button type="submit" class="bt bt-g" style="padding:12px;">حفظ ونشر ونسخ الرابط (wesal1.pages.dev) ✦</button>
         <div class="msg" id="invStatus"></div>
       </form>
       <div class="list" id="listInvs"></div>
     </section>
 
     <section class="pane" id="tabRsvps" hidden>
-      <div class="pane-hd"><span>تأكيد الحضور والمباركات</span><div class="row-act"><select id="fltRsvpInv" class="bt bt-s"><option value="all">كل الدعوات</option></select><button type="button" class="bt bt-g" id="btnCopyRep">نسخ التقرير 📋</button></div></div>
+      <div class="pane-hd"><span>تأكيد الحضور والردود</span><div class="row-act"><select id="fltRsvpInv" class="bt bt-s"><option value="all">كل الدعوات</option></select><button type="button" class="bt bt-g" id="btnCopyRep">نسخ التقرير 📋</button></div></div>
       <div class="msg" id="rsvpStatus"></div>
       <div class="list" id="listRsvps"></div>
     </section>
@@ -228,24 +228,27 @@
     const FALLBACK={SUPABASE_URL:"https://blsgalyxhucdzarombdj.supabase.co",SUPABASE_KEY:"sb_publishable_j3cpqFjcuWCFbpFd0oeKOQ_EWeAAd8Q",STORAGE_BUCKET:"wesal-media"};
     const CONF=(typeof WESAL_CONFIG!=="undefined"&&WESAL_CONFIG)?WESAL_CONFIG:FALLBACK;
     const BUCKET=CONF.STORAGE_BUCKET||"wesal-media";
+    const PUBLIC_BASE="https://wesal1.pages.dev/";
     const api=(typeof sb!=="undefined"&&sb)?sb:(window.supabase?window.supabase.createClient(CONF.SUPABASE_URL,CONF.SUPABASE_KEY):null);
     const $=id=>document.getElementById(id);
     const esc=s=>String(s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
     const mkSlug=s=>String(s||"").trim().toLowerCase().replace(/\s+/g,"-").replace(/[^a-z0-9-_]/g,"");
-    const pubInvUrl=sl=>{const u=new URL("invite.html",location.href);u.searchParams.set("id",sl);return u.toString();};
-    const pubChatUrl=tk=>{const u=new URL("chat.html",location.href);u.searchParams.set("token",tk);return u.toString();};
+    const pubInvUrl=sl=>{const b=location.hostname.includes("github.io")?PUBLIC_BASE:location.href;const u=new URL("invite.html",b);u.searchParams.set("id",sl);return u.toString();};
+    const pubChatUrl=tk=>{const b=location.hostname.includes("github.io")?PUBLIC_BASE:location.href;const u=new URL("chat.html",b);u.searchParams.set("token",tk);return u.toString();};
     const copyTxt=async t=>{try{await navigator.clipboard.writeText(t);}catch{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();}};
     const showErr=m=>{$("errBanner").textContent=m||"";$("errBanner").hidden=!m;};
 
     const PRESETS={
-      "دعوة زفاف":{grp:"wed",ic:"💍",note:"نموذج: دعوة زفاف",secN:"2. أسماء العروسين والختم",lbN:"أسماء العروسين",phN:"أحمد & نور",lbEn:"الأسماء بالإنجليزي",phEn:"Ahmad & Noor",lbS:"حروف الختم",phS:"أ & ن",secD:"4. أهل العروسين",lbH1:"أهل العريس",lbH2:"أهل العروس",lbP:"اسم القاعة",phP:"قاعة الأمير الملكية",lbNt:"ملاحظة (منع التصوير)",phNt:"لعدم الإحراج يمنع التصوير منعاً باتاً",lbPh:"صورة العروسين",lbVn:"صورة القاعة",greet:"يتشرفان بدعوتكم لحضور حفل زفاف نجليهما",close:"بحضوركم تكتمل فرحتنا",quote:"تجمع القلوب المودة في أجمل الليالي وتزهر الفرحة بلقاء الأحبة.",verses:[{l:"سورة الروم (21) — آية المودة والرحمة",v:"﴿وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُمْ مِنْ أَنفُسِكُمْ أَزْوَاجًا لِتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَوَدَّةً وَرَحْمَةً﴾"},{l:"سورة الفرقان (74) — قرة أعين",v:"﴿رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ﴾"},{l:"دعاء الزواج النبوي",v:"بارك الله لهما وبارك عليهما وجمع بينهما في خير"},{l:"سورة الأنفال (63)",v:"﴿وَأَلَّفَ بَيْنَ قُلُوبِهِمْ﴾"},{l:"بدون آية",v:""}]},
-      "دعوة خطوبة":{grp:"wed",ic:"💐",note:"نموذج: دعوة خطوبة",secN:"2. أسماء الخطيبين والختم",lbN:"أسماء الخطيبين",phN:"يوسف & سارة",lbEn:"الأسماء بالإنجليزي",phEn:"Yousef & Sara",lbS:"حروف الختم",phS:"Y & S",secD:"4. أهل الخطيبين",lbH1:"أهل الخطيب",lbH2:"أهل الخطيبة",lbP:"اسم الصالة",phP:"صالة الروز",lbNt:"ملاحظة للضيوف",phNt:"حضوركم يسعدنا ويبارك خطوتنا الأولى",lbPh:"صورة الخطيبين",lbVn:"صورة الصالة",greet:"يتشرفان بدعوتكم لمشاركتهما فرحة خطوبة نجليهما",close:"تكتمل فرحتنا بحضوركم",quote:"بداية حكاية جميلة نكتب سطرها الأول بوجود أغلى الأحباب.",verses:[{l:"دعاء البركة والجمع بالخير",v:"بارك الله لهما وبارك عليهما وجمع بينهما في خير"},{l:"سورة الروم (21)",v:"﴿وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُمْ مِنْ أَنفُسِكُمْ أَزْوَاجًا لِتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَوَدَّةً وَرَحْمَةً﴾"},{l:"سورة الأنفال (63)",v:"﴿وَأَلَّفَ بَيْنَ قُلُوبِهِمْ﴾"},{l:"بدون آية",v:""}]},
-      "حفل تخرج":{grp:"grad",ic:"🎓",note:"نموذج: حفل تخرج (ظهرت حقول التخصص والجامعة)",secN:"2. اسم الخريج / الخريجة",lbN:"اسم الخريج / الخريجة",phN:"يوسف القهوجي",lbEn:"الاسم بالإنجليزي",phEn:"Yousef AlQahwaji",lbS:"الحرف أو سنة التخرج",phS:"2027",secD:"4. بيانات التخرج",lbP:"مكان حفل التخرج",phP:"القاعة الكبرى",lbNt:"ملاحظة للضيوف",phNt:"يسعدني حضوركم ومشاركتي فرحة التخرج",lbPh:"صورة الخريج",lbVn:"صورة القاعة / الجامعة",greet:"بعد سنوات من الجد والاجتهاد يسعدني دعوتكم لمشاركتي فرحة التخرج",close:"وجودكم يضاعف فرحة الإنجاز",quote:"تطوى صفحات التعب وتفتح أبواب الحلم ببداية رحلة جديدة.",verses:[{l:"سورة المجادلة (11) — رفعة أهل العلم",v:"﴿يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ﴾"},{l:"سورة طه (114) — وقل رب زدني علماً",v:"﴿وَقُلْ رَبِّ زِدْنِي عِلْمًا﴾"},{l:"سورة هود (88) — وما توفيقي إلا بالله",v:"﴿وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ عَلَيْهِ تَوَكَّلْتُ وَإِلَيْهِ أُنِيبُ﴾"},{l:"سورة يونس (10)",v:"﴿وَآخِرُ دَعْوَاهُمْ أَنِ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ﴾"},{l:"بدون آية",v:""}]},
-      "عيد ميلاد":{grp:"bday",ic:"🎂",note:"نموذج: عيد ميلاد (ظهرت حقول العمر والثيم)",secN:"2. اسم صاحب عيد الميلاد",lbN:"اسم صاحب / صاحبة العيد",phN:"آدم",lbEn:"الاسم بالإنجليزي",phEn:"Adam",lbS:"العمر أو الحرف",phS:"5",secD:"4. تفاصيل عيد الميلاد",lbP:"مكان الحفلة",phP:"حديقة الياسمين",lbNt:"ملاحظة ممتعة",phNt:"شاركونا الفرح وتقطيع الكيكة!",lbPh:"صورة صاحب العيد",lbVn:"صورة المكان / الكيكة",greet:"انضموا إلينا لنحتفل معاً بعيد ميلاد",close:"كل عام وأنت بألف خير — ننتظركم!",quote:"سنة جديدة تشرق بالضحك والأمنيات الجميلة مع من نحب.",verses:[{l:"سورة الكهف (39) — ما شاء الله لا قوة إلا بالله",v:"﴿مَا شَاءَ اللَّهُ لَا قُوَّةَ إِلَّا بِاللَّهِ﴾"},{l:"سورة النمل (19) — شكر النعمة",v:"﴿رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ الَّتِي أَنْعَمْتَ عَلَيَّ وَعَلَى وَالِدَيَّ﴾"},{l:"دعاء بالبركة في العمر (مذكر)",v:"اللهم بارك في عمره وارزقه السعادة والتوفيق"},{l:"دعاء بالبركة في العمر (مؤنث)",v:"اللهم بارك في عمرها وارزقها السعادة والتوفيق"},{l:"بدون آية",v:""}]},
-      "مولود جديد":{grp:"other",ic:"👶",note:"نموذج: مولود جديد / عقيقة",secN:"2. اسم المولود",lbN:"اسم المولود / العنوان",phN:"الأمير الصغير آدم",lbEn:"الاسم بالإنجليزي",phEn:"Baby Adam",lbS:"حرف الختم",phS:"آ",secD:"4. بيانات المولود",lbO1:"اسم الوالدين / العائلة",lbO2:"المناسبة (استقبال / عقيقة)",lbP:"مكان الاستقبال",phP:"منزل العائلة",lbNt:"ملاحظة",phNt:"أهلاً بكم لمشاركتنا فرحة قدوم المولود",lbPh:"صورة المولود",lbVn:"صورة المكان",greet:"بكل فرح وسرور نشارككم قدوم مولودنا الجديد",close:"أنبته الله نباتاً حسناً — حياكم الله",quote:"أشرقت دنيانا بنعمة صغيرة تملأ القلب بهجة وأملاً.",verses:[{l:"سورة الكهف (46) — المال والبنون",v:"﴿الْمَالُ وَالْبَنُونَ زِينَةُ الْحَيَاةِ الدُّنْيَا﴾"},{l:"سورة آل عمران (38) — ذرية طيبة",v:"﴿رَبِّ هَبْ لِي مِنْ لَدُنْكَ ذُرِّيَّةً طَيِّبَةً إِنَّكَ سَمِيعُ الدُّعَاءِ﴾"},{l:"سورة الكهف (39)",v:"﴿مَا شَاءَ اللَّهُ لَا قُوَّةَ إِلَّا بِاللَّهِ﴾"},{l:"بدون آية",v:""}]},
-      "منزل جديد":{grp:"other",ic:"🏡",note:"نموذج: منزل جديد",secN:"2. أصحاب المنزل",lbN:"اسم أصحاب المنزل",phN:"منزل عائلة ...",lbEn:"العنوان بالإنجليزي",phEn:"New Home",lbS:"حرف الختم",phS:"م",secD:"4. تفاصيل المنزل",lbO1:"أصحاب المنزل",lbO2:"الضيافة (عشاء / قهوة)",lbP:"العنوان / البناية",phP:"الحي والشارع",lbNt:"ملاحظة",phNt:"يشرفنا حضوركم في بيتنا الجديد",lbPh:"صورة المنزل",lbVn:"صورة المدخل",greet:"يسعدنا تشريفكم لمشاركتنا فرحة الانتقال إلى منزلنا الجديد",close:"أهلاً وسهلاً بكم في بيتنا الجديد",quote:"تزداد البيوت دفئاً وجمالاً بزيارة الأحبة.",verses:[{l:"سورة المؤمنون (29) — منزلاً مباركاً",v:"﴿رَبِّ أَنزِلْنِي مُنزَلًا مُبَارَكًا وَأَنتَ خَيْرُ الْمُنزِلِينَ﴾"},{l:"سورة الحجر (46) — ادخلوها بسلام",v:"﴿ادْخُلُوهَا بِسَلَامٍ آمِنِينَ﴾"},{l:"بدون آية",v:""}]},
-      "مناسبة عائلية":{grp:"other",ic:"✨",note:"نموذج: مناسبة عائلية",secN:"2. عنوان المناسبة",lbN:"اسم العائلة / المناسبة",phN:"لمة العائلة",lbEn:"العنوان بالإنجليزي",phEn:"Family Gathering",lbS:"حرف الختم",phS:"و",secD:"4. تفاصيل التجمع",lbO1:"الداعي / المستضيف",lbO2:"نوع التجمع",lbP:"مكان التجمع",phP:"ديوان العائلة",lbNt:"ملاحظة",phNt:"تقدم الضيافة الساعة 8 مساءً",lbPh:"صورة",lbVn:"صورة المكان",greet:"تتشرف العائلة بدعوتكم لحضور هذه الأمسية المباركة",close:"أهلاً وسهلاً بالأحباب",quote:"تجمعنا المحبة والود في لحظات دافئة تبقى في الذاكرة.",verses:[{l:"سورة يونس (58) — فبذلك فليفرحوا",v:"﴿قُلْ بِفَضْلِ اللَّهِ وَبِرَحْمَتِهِ فَبِذَلِكَ فَلْيَفْرَحُوا﴾"},{l:"سورة الحجر (46)",v:"﴿ادْخُلُوهَا بِسَلَامٍ آمِنِينَ﴾"},{l:"بدون آية",v:""}]},
-      "دعوة خاصة":{grp:"other",ic:"✦",note:"نموذج: دعوة خاصة",secN:"2. عنوان الدعوة",lbN:"العنوان / الأسماء",phN:"أمسية خاصة",lbEn:"العنوان بالإنجليزي",phEn:"Special Event",lbS:"حرف الختم",phS:"و",secD:"4. تفاصيل إضافية",lbO1:"الجهة الداعية",lbO2:"تفاصيل الفعالية",lbP:"المكان",phP:"قاعة المناسبات",lbNt:"ملاحظة",phNt:"نرجو تأكيد الحضور مسبقاً",lbPh:"صورة",lbVn:"صورة المكان",greet:"بكل الحب والتقدير ندعوكم لحضور",close:"ننتظر تشريفكم بكل شوق",quote:"يسعدنا أن تشاركونا هذه اللحظة المميزة.",verses:[{l:"سورة هود (88) — وما توفيقي إلا بالله",v:"﴿وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ عَلَيْهِ تَوَكَّلْتُ وَإِلَيْهِ أُنِيبُ﴾"},{l:"سورة الحجر (46)",v:"﴿ادْخُلُوهَا بِسَلَامٍ آمِنِينَ﴾"},{l:"البسملة فقط",v:"بسم الله الرحمن الرحيم"},{l:"بدون آية",v:""}]}
+      "دعوة زفاف":{grp:"wed",ic:"💍",note:"نموذج: دعوة زفاف",secN:"2. أسماء العروسين والختم",lbN:"أسماء العروسين",phN:"أحمد & نور",lbEn:"الأسماء بالإنجليزي",phEn:"Ahmad & Noor",lbS:"حروف الختم",phS:"أ & ن",secD:"4. أهل العروسين",lbH1:"أهل العريس",lbH2:"أهل العروس",lbD:"التاريخ",lbT:"الوقت",lbP:"اسم القاعة",phP:"قاعة الأمير الملكية",lbC:"عبارة الختام",lbNt:"ملاحظة (منع التصوير)",phNt:"لعدم الإحراج يمنع التصوير منعاً باتاً",lbPh:"صورة العروسين",lbVn:"صورة القاعة",greet:"يتشرفان بدعوتكم لحضور حفل زفاف نجليهما",close:"بحضوركم تكتمل فرحتنا",quote:"تجمع القلوب المودة في أجمل الليالي وتزهر الفرحة بلقاء الأحبة.",verses:[{l:"سورة الروم (21) — المودة والرحمة",v:"﴿وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُمْ مِنْ أَنفُسِكُمْ أَزْوَاجًا لِتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَوَدَّةً وَرَحْمَةً﴾"},{l:"سورة الفرقان (74) — قرة أعين",v:"﴿رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ﴾"},{l:"دعاء الزواج النبوي",v:"بارك الله لهما وبارك عليهما وجمع بينهما في خير"},{l:"سورة الأنفال (63)",v:"﴿وَأَلَّفَ بَيْنَ قُلُوبِهِمْ﴾"},{l:"بدون آية",v:""}]},
+      "دعوة خطوبة":{grp:"wed",ic:"💐",note:"نموذج: دعوة خطوبة",secN:"2. أسماء الخطيبين والختم",lbN:"أسماء الخطيبين",phN:"يوسف & سارة",lbEn:"الأسماء بالإنجليزي",phEn:"Yousef & Sara",lbS:"حروف الختم",phS:"Y & S",secD:"4. أهل الخطيبين",lbH1:"أهل الخطيب",lbH2:"أهل الخطيبة",lbD:"التاريخ",lbT:"الوقت",lbP:"اسم الصالة",phP:"صالة الروز",lbC:"عبارة الختام",lbNt:"ملاحظة للضيوف",phNt:"حضوركم يسعدنا ويبارك خطوتنا الأولى",lbPh:"صورة الخطيبين",lbVn:"صورة الصالة",greet:"يتشرفان بدعوتكم لمشاركتهما فرحة خطوبة نجليهما",close:"تكتمل فرحتنا بحضوركم",quote:"بداية حكاية جميلة نكتب سطرها الأول بوجود أغلى الأحباب.",verses:[{l:"دعاء البركة والجمع بالخير",v:"بارك الله لهما وبارك عليهما وجمع بينهما في خير"},{l:"سورة الروم (21)",v:"﴿وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُمْ مِنْ أَنفُسِكُمْ أَزْوَاجًا لِتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَوَدَّةً وَرَحْمَةً﴾"},{l:"سورة الأنفال (63)",v:"﴿وَأَلَّفَ بَيْنَ قُلُوبِهِمْ﴾"},{l:"بدون آية",v:""}]},
+      "حفل تخرج":{grp:"grad",ic:"🎓",note:"نموذج: حفل تخرج (حقول التخصص والجامعة)",secN:"2. اسم الخريج / الخريجة",lbN:"اسم الخريج / الخريجة",phN:"يوسف القهوجي",lbEn:"الاسم بالإنجليزي",phEn:"Yousef AlQahwaji",lbS:"الحرف أو السنة",phS:"2027",secD:"4. بيانات التخرج",lbD:"التاريخ",lbT:"الوقت",lbP:"مكان حفل التخرج",phP:"القاعة الكبرى",lbC:"عبارة الختام",lbNt:"ملاحظة للضيوف",phNt:"يسعدني حضوركم ومشاركتي فرحة التخرج",lbPh:"صورة الخريج",lbVn:"صورة القاعة / الجامعة",greet:"بعد سنوات من الجد والاجتهاد يسعدني دعوتكم لمشاركتي فرحة التخرج",close:"وجودكم يضاعف فرحة الإنجاز",quote:"تطوى صفحات التعب وتفتح أبواب الحلم ببداية رحلة جديدة.",verses:[{l:"سورة المجادلة (11) — رفعة أهل العلم",v:"﴿يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ﴾"},{l:"سورة طه (114) — وقل رب زدني علماً",v:"﴿وَقُلْ رَبِّ زِدْنِي عِلْمًا﴾"},{l:"سورة هود (88) — وما توفيقي إلا بالله",v:"﴿وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ عَلَيْهِ تَوَكَّلْتُ وَإِلَيْهِ أُنِيبُ﴾"},{l:"سورة يونس (10)",v:"﴿وَآخِرُ دَعْوَاهُمْ أَنِ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ﴾"},{l:"بدون آية",v:""}]},
+      "عيد ميلاد":{grp:"bday",ic:"🎂",note:"نموذج: عيد ميلاد (حقول العمر والثيم)",secN:"2. اسم صاحب عيد الميلاد",lbN:"اسم صاحب / صاحبة العيد",phN:"آدم",lbEn:"الاسم بالإنجليزي",phEn:"Adam",lbS:"العمر أو الحرف",phS:"5",secD:"4. تفاصيل عيد الميلاد",lbD:"التاريخ",lbT:"الوقت",lbP:"مكان الحفلة",phP:"حديقة الياسمين",lbC:"عبارة الختام",lbNt:"ملاحظة ممتعة",phNt:"شاركونا الفرح وتقطيع الكيكة!",lbPh:"صورة صاحب العيد",lbVn:"صورة المكان / الكيكة",greet:"انضموا إلينا لنحتفل معاً بعيد ميلاد",close:"كل عام وأنت بألف خير — ننتظركم!",quote:"سنة جديدة تشرق بالضحك والأمنيات الجميلة مع من نحب.",verses:[{l:"سورة الكهف (39) — ما شاء الله لا قوة إلا بالله",v:"﴿مَا شَاءَ اللَّهُ لَا قُوَّةَ إِلَّا بِاللَّهِ﴾"},{l:"سورة النمل (19) — شكر النعمة",v:"﴿رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ الَّتِي أَنْعَمْتَ عَلَيَّ وَعَلَى وَالِدَيَّ﴾"},{l:"دعاء بالبركة في العمر (مذكر)",v:"اللهم بارك في عمره وارزقه السعادة والتوفيق"},{l:"دعاء بالبركة في العمر (مؤنث)",v:"اللهم بارك في عمرها وارزقها السعادة والتوفيق"},{l:"بدون آية",v:""}]},
+      "إهداء صداقة":{grp:"other",gift:true,ic:"🤝",note:"نموذج: إهداء صداقة — عدّاد سنوات العِشرة + إخفاء القاعة تلقائياً + صندوق رد لصديقك",secN:"2. اسم صديقك والختم",lbN:"اسم صديقك / رفيق دربك",phN:"أحمد الغالي",lbEn:"الاسم بالإنجليزي (اختياري)",phEn:"My Best Friend",lbS:"حرف الختم أو 10Y",phS:"10Y",secD:"4. بيانات الإهداء وعِشرة العُمر",lbO1:"من صديقك (اسمك)",lbO2:"عِشرة العُمر (المدة)",lbD:"تاريخ بداية الصداقة (اختياري لعدّاد السنوات)",lbT:"الوقت (اختياري)",lbP:"مكان لقائنا (اتركه فارغاً لو رسالة فقط)",phP:"اتركه فارغاً أو اكتب اسم الكافيه",lbC:"نص رسالتك لصديقك (تظهر كاملة داخل البطاقة)",lbNt:"ذكرى أو توقيع قصير (اختياري)",phNt:"دمت أخاً وسنداً طوال العمر",lbPh:"صورتكم معاً (اختياري)",lbVn:"صورة ذكرى إضافية (اختياري)",greet:"إلى الأخ الذي لم تلده أمي، ورفيق الأيام الحلوة والصعبة",close:"عشر سنوات مرّت، تغيّر فيها كل شيء حولنا إلا مكانك في القلب ومواقفك التي لا تُنسى. شكراً لأنك كنت السند وقت الضيق، والضحكة وقت التعب. الله يديمك أخاً وصديقاً طوال العمر.",quote:"بعض الأصدقاء ليسوا مجرّد رفقة، بل عُمرٌ كاملٌ من الطمأنينة.",verses:[{l:"سورة الأنفال (63) — وألف بين قلوبهم",v:"﴿وَأَلَّفَ بَيْنَ قُلُوبِهِمْ﴾"},{l:"سورة الحجرات (10) — إنما المؤمنون إخوة",v:"﴿إِنَّمَا الْمُؤْمِنُونَ إِخْوَةٌ﴾"},{l:"دعاء للأخوّة والصداقة",v:"اللهم أدم بيننا الأخوّة والمودّة واجعلنا من المتحابين فيك"},{l:"بدون آية",v:""}]},
+      "رسالة شكر":{grp:"other",gift:true,ic:"💌",note:"نموذج: رسالة شكر وامتنان — إخفاء القاعة تلقائياً + صندوق رد",secN:"2. اسم المُهدى إليه",lbN:"إلى الغالي / الغالية",phN:"أمي الحبيبة / أستاذي",lbEn:"الاسم بالإنجليزي (اختياري)",phEn:"Thank You",lbS:"حرف الختم",phS:"✦",secD:"4. تفاصيل الإهداء",lbO1:"مُرسَل من",lbO2:"بمناسبة / السبب",lbD:"التاريخ (اختياري)",lbT:"الوقت (اختياري)",lbP:"المكان (اتركه فارغاً لو رسالة فقط)",phP:"اتركه فارغاً",lbC:"نص رسالة الشكر والامتنان",lbNt:"توقيع قصير (اختياري)",phNt:"مع خالص التقدير والامتنان",lbPh:"صورة معبّرة (اختياري)",lbVn:"صورة إضافية (اختياري)",greet:"رسالة امتنان صادقة من القلب إلى من كان له أثرٌ لا يُنسى",close:"شكراً من أعماق القلب على كل موقف طيب وكل دعمٍ قدّمته بلا مقابل. جزاك الله عني كل خير.",quote:"لا يشكر الله من لا يشكر الناس — ووجودك نعمة تستحق الشكر.",verses:[{l:"سورة الرحمن (60) — هل جزاء الإحسان إلا الإحسان",v:"﴿هَلْ جَزَاءُ الْإِحْسَانِ إِلَّا الْإِحْسَانُ﴾"},{l:"سورة الأنفال (63)",v:"﴿وَأَلَّفَ بَيْنَ قُلُوبِهِمْ﴾"},{l:"دعاء شكر",v:"جزاك الله خيراً وبارك فيك وفي أيامك"},{l:"بدون آية",v:""}]},
+      "مولود جديد":{grp:"other",ic:"👶",note:"نموذج: مولود جديد / عقيقة",secN:"2. اسم المولود",lbN:"اسم المولود / العنوان",phN:"الأمير الصغير آدم",lbEn:"الاسم بالإنجليزي",phEn:"Baby Adam",lbS:"حرف الختم",phS:"آ",secD:"4. بيانات المولود",lbO1:"اسم الوالدين / العائلة",lbO2:"المناسبة (استقبال / عقيقة)",lbD:"التاريخ",lbT:"الوقت",lbP:"مكان الاستقبال",phP:"منزل العائلة",lbC:"عبارة الختام",lbNt:"ملاحظة",phNt:"أهلاً بكم لمشاركتنا فرحة قدوم المولود",lbPh:"صورة المولود",lbVn:"صورة المكان",greet:"بكل فرح وسرور نشارككم قدوم مولودنا الجديد",close:"أنبته الله نباتاً حسناً — حياكم الله",quote:"أشرقت دنيانا بنعمة صغيرة تملأ القلب بهجة وأملاً.",verses:[{l:"سورة الكهف (46) — المال والبنون",v:"﴿الْمَالُ وَالْبَنُونَ زِينَةُ الْحَيَاةِ الدُّنْيَا﴾"},{l:"سورة آل عمران (38) — ذرية طيبة",v:"﴿رَبِّ هَبْ لِي مِنْ لَدُنْكَ ذُرِّيَّةً طَيِّبَةً إِنَّكَ سَمِيعُ الدُّعَاءِ﴾"},{l:"سورة الكهف (39)",v:"﴿مَا شَاءَ اللَّهُ لَا قُوَّةَ إِلَّا بِاللَّهِ﴾"},{l:"بدون آية",v:""}]},
+      "منزل جديد":{grp:"other",ic:"🏡",note:"نموذج: منزل جديد",secN:"2. أصحاب المنزل",lbN:"اسم أصحاب المنزل",phN:"منزل عائلة ...",lbEn:"العنوان بالإنجليزي",phEn:"New Home",lbS:"حرف الختم",phS:"م",secD:"4. تفاصيل المنزل",lbO1:"أصحاب المنزل",lbO2:"الضيافة (عشاء / قهوة)",lbD:"التاريخ",lbT:"الوقت",lbP:"العنوان / البناية",phP:"الحي والشارع",lbC:"عبارة الختام",lbNt:"ملاحظة",phNt:"يشرفنا حضوركم في بيتنا الجديد",lbPh:"صورة المنزل",lbVn:"صورة المدخل",greet:"يسعدنا تشريفكم لمشاركتنا فرحة الانتقال إلى منزلنا الجديد",close:"أهلاً وسهلاً بكم في بيتنا الجديد",quote:"تزداد البيوت دفئاً وجمالاً بزيارة الأحبة.",verses:[{l:"سورة المؤمنون (29) — منزلاً مباركاً",v:"﴿رَبِّ أَنزِلْنِي مُنزَلًا مُبَارَكًا وَأَنتَ خَيْرُ الْمُنزِلِينَ﴾"},{l:"سورة الحجر (46) — ادخلوها بسلام",v:"﴿ادْخُلُوهَا بِسَلَامٍ آمِنِينَ﴾"},{l:"بدون آية",v:""}]},
+      "مناسبة عائلية":{grp:"other",ic:"✨",note:"نموذج: مناسبة عائلية",secN:"2. عنوان المناسبة",lbN:"اسم العائلة / المناسبة",phN:"لمة العائلة",lbEn:"العنوان بالإنجليزي",phEn:"Family Gathering",lbS:"حرف الختم",phS:"و",secD:"4. تفاصيل التجمع",lbO1:"الداعي / المستضيف",lbO2:"نوع التجمع",lbD:"التاريخ",lbT:"الوقت",lbP:"مكان التجمع",phP:"ديوان العائلة",lbC:"عبارة الختام",lbNt:"ملاحظة",phNt:"تقدم الضيافة الساعة 8 مساءً",lbPh:"صورة",lbVn:"صورة المكان",greet:"تتشرف العائلة بدعوتكم لحضور هذه الأمسية المباركة",close:"أهلاً وسهلاً بالأحباب",quote:"تجمعنا المحبة والود في لحظات دافئة تبقى في الذاكرة.",verses:[{l:"سورة يونس (58) — فبذلك فليفرحوا",v:"﴿قُلْ بِفَضْلِ اللَّهِ وَبِرَحْمَتِهِ فَبِذَلِكَ فَلْيَفْرَحُوا﴾"},{l:"سورة الحجر (46)",v:"﴿ادْخُلُوهَا بِسَلَامٍ آمِنِينَ﴾"},{l:"بدون آية",v:""}]},
+      "دعوة خاصة":{grp:"other",ic:"✦",note:"نموذج: دعوة خاصة",secN:"2. عنوان الدعوة",lbN:"العنوان / الأسماء",phN:"أمسية خاصة",lbEn:"العنوان بالإنجليزي",phEn:"Special Event",lbS:"حرف الختم",phS:"و",secD:"4. تفاصيل إضافية",lbO1:"الجهة الداعية",lbO2:"تفاصيل الفعالية",lbD:"التاريخ",lbT:"الوقت",lbP:"المكان",phP:"قاعة المناسبات",lbC:"عبارة الختام",lbNt:"ملاحظة",phNt:"نرجو تأكيد الحضور مسبقاً",lbPh:"صورة",lbVn:"صورة المكان",greet:"بكل الحب والتقدير ندعوكم لحضور",close:"ننتظر تشريفكم بكل شوق",quote:"يسعدنا أن تشاركونا هذه اللحظة المميزة.",verses:[{l:"سورة هود (88) — وما توفيقي إلا بالله",v:"﴿وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ عَلَيْهِ تَوَكَّلْتُ وَإِلَيْهِ أُنِيبُ﴾"},{l:"سورة الحجر (46)",v:"﴿ادْخُلُوهَا بِسَلَامٍ آمِنِينَ﴾"},{l:"البسملة فقط",v:"بسم الله الرحمن الرحيم"},{l:"بدون آية",v:""}]}
     };
 
     let orders=[],tpls=[],invs=[],rsvps=[],curOrder=null,chatTimer=null;
@@ -256,7 +259,11 @@
       $("lbNames").textContent=c.lbN;$("evNames").placeholder=c.phN;
       $("lbNamesEn").textContent=c.lbEn;$("evNamesEn").placeholder=c.phEn;
       $("lbSeal").textContent=c.lbS;$("evSeal").placeholder=c.phS;
-      $("secDetails").textContent=c.secD;$("lbPlace").textContent=c.lbP;$("evPlace").placeholder=c.phP;
+      $("secDetails").textContent=c.secD;
+      $("lbDate").textContent=c.lbD||"التاريخ";$("lbTime").textContent=c.lbT||"الوقت";
+      $("lbPlace").textContent=c.lbP;$("evPlace").placeholder=c.phP;
+      $("evPlace").required=!c.gift;
+      $("lbClosing").textContent=c.lbC||"عبارة الختام / نص الرسالة";
       $("lbNote").textContent=c.lbNt;$("evNote").placeholder=c.phNt;
       $("lbPhoto").textContent=c.lbPh;$("lbVenueImg").textContent=c.lbVn;
       $("boxWed").hidden=c.grp!=="wed";$("boxGrad").hidden=c.grp!=="grad";
@@ -264,7 +271,11 @@
       if(c.grp==="wed"){$("lbHost1").textContent=c.lbH1;$("lbHost2").textContent=c.lbH2;}
       if(c.grp==="other"){$("lbOther1").textContent=c.lbO1;$("lbOther2").textContent=c.lbO2;}
       $("evVersePick").innerHTML=c.verses.map((x,i)=>`<option value="${i}">${esc(x.l)}</option>`).join("")+`<option value="custom">نص مخصص يدوياً</option>`;
-      if(fillText){$("evVerse").value=c.verses[0].v;$("evGreet").value=c.greet;$("evClosing").value=c.close;$("evQuote").value=c.quote;if(!$("hidInvId").value)$("evSeal").value=c.phS;}
+      if(fillText){
+        $("evVerse").value=c.verses[0].v;$("evGreet").value=c.greet;$("evClosing").value=c.close;$("evQuote").value=c.quote;
+        if(c.gift)$("evTime").value="";
+        if(!$("hidInvId").value)$("evSeal").value=c.phS;
+      }
     }
     function readOccHosts(type){
       const g=(PRESETS[type]||PRESETS["دعوة خاصة"]).grp;
@@ -367,35 +378,35 @@
     $("upVenuePhoto").onchange=async e=>{const u=await uploadFile(e.target.files[0],"venues",$("hintVenue"));if(u)$("evVenueImg").value=u;e.target.value="";};
     $("upInvAudio").onchange=async e=>{const u=await uploadFile(e.target.files[0],"music",$("hintAudio"));if(u)$("evMusic").value=u;e.target.value="";};
     $("btnPiano").onclick=()=>$("evMusic").value="soft-piano";$("btnMute").onclick=()=>$("evMusic").value="none";
-    $("btnClearInv").onclick=()=>{$("invForm").reset();$("hidInvId").value="";$("invTitleHead").textContent="إنشاء دعوة جديدة";$("evMusic").value="soft-piano";$("evFont").value="amiri";$("evTheme").value="black-gold";syncOccasion("دعوة زفاف",true);};
+    $("btnClearInv").onclick=()=>{$("invForm").reset();$("hidInvId").value="";$("invTitleHead").textContent="إنشاء دعوة أو إهداء جديد";$("evMusic").value="soft-piano";$("evFont").value="amiri";$("evTheme").value="black-gold";syncOccasion("دعوة زفاف",true);};
 
     $("invForm").onsubmit=async e=>{
       e.preventDefault();const sl=mkSlug($("evSlug").value);
       if(!sl){$("invStatus").classList.add("bad");$("invStatus").textContent="اكتب رابطاً إنجليزياً بدون مسافات.";return;}
-      const tp=$("evType").value,hs=readOccHosts(tp),rv=$("evVerse").value.trim();
-      const row={slug:sl,design_style:$("evStyle").value,event_type:tp,font:$("evFont").value,theme:$("evTheme").value,names:$("evNames").value.trim(),names_en:$("evNamesEn").value.trim()||null,seal_initials:$("evSeal").value.trim()||null,greeting:$("evGreet").value.trim()||null,verse_text:rv?rv:"بدون",quote_text:$("evQuote").value.trim()||null,event_date:$("evDate").value||null,event_time:$("evTime").value||"19:30",place:$("evPlace").value.trim(),address_line:$("evAddr").value.trim()||null,map_url:$("evMap").value.trim()||null,host_right:hs.r,host_left:hs.l,message:$("evClosing").value.trim()||null,event_note:$("evNote").value.trim()||null,photo_url:$("evPhoto").value.trim()||null,venue_image_url:$("evVenueImg").value.trim()||null,music_url:$("evMusic").value.trim()||"soft-piano"};
+      const tp=$("evType").value,c=PRESETS[tp]||PRESETS["دعوة خاصة"],hs=readOccHosts(tp),rv=$("evVerse").value.trim();
+      const row={slug:sl,design_style:$("evStyle").value,event_type:tp,font:$("evFont").value,theme:$("evTheme").value,names:$("evNames").value.trim(),names_en:$("evNamesEn").value.trim()||null,seal_initials:$("evSeal").value.trim()||null,greeting:$("evGreet").value.trim()||null,verse_text:rv?rv:"بدون",quote_text:$("evQuote").value.trim()||null,event_date:$("evDate").value||null,event_time:$("evTime").value||(c.gift?null:"19:30"),place:$("evPlace").value.trim()||"",address_line:$("evAddr").value.trim()||null,map_url:$("evMap").value.trim()||null,host_right:hs.r,host_left:hs.l,message:$("evClosing").value.trim()||null,event_note:$("evNote").value.trim()||null,photo_url:$("evPhoto").value.trim()||null,venue_image_url:$("evVenueImg").value.trim()||null,music_url:$("evMusic").value.trim()||"soft-piano"};
       const id=$("hidInvId").value;const{error}=id?await api.from("invitations").update(row).eq("id",id):await api.from("invitations").insert([row]);
       if(error){$("invStatus").classList.add("bad");$("invStatus").textContent=error.message;return;}
       const u=pubInvUrl(sl);await copyTxt(u);$("invStatus").classList.remove("bad");$("invStatus").textContent=`تم النشر ونسخ الرابط ✓ ${u}`;$("btnClearInv").click();loadAll();
     };
-    function drawInvs(){$("listInvs").innerHTML=invs.length?invs.map(i=>{const u=pubInvUrl(i.slug),ic=(PRESETS[i.event_type]||PRESETS["دعوة خاصة"]).ic;return`<article class="item"><div class="item-top"><div><h3>${ic} ${esc(i.names)} <span class="tag">${esc(i.event_type||"دعوة")}</span> <span class="tag">${i.design_style==="ivory-collage"?"كولاج عاجي":"أسود وذهبي"}</span></h3><div class="meta"><span>?id=${esc(i.slug)}</span><span>${esc(i.event_date||"—")}</span><span>${esc(i.place)}</span></div></div></div><div class="row-act"><a href="${esc(u)}" target="_blank" class="bt bt-g">فتح ↗</a><button class="bt bt-s" onclick="copyTxt('${esc(u)}')">نسخ</button><button class="bt bt-ok" onclick="sendInvChat('${esc(u)}','${esc(i.names)}')">إرسال بالمحادثة</button><button class="bt bt-s" onclick="editInv('${esc(i.id)}')">تعديل</button><button class="bt bt-del" onclick="rmInv('${esc(i.id)}')">حذف</button></div></article>`;}).join(""):`<p style="color:var(--sub);text-align:center;">لا توجد دعوات بعد.</p>`;}
-    window.sendInvChat=async(u,n)=>{if(!curOrder){if(!orders.length)return alert("لا يوجد عملاء.");curOrder=orders[0].id;}await postAdminMsg(`🎉 تم تجهيز دعوتكم (${n})!\n${u}`);openChat(curOrder);};
+    function drawInvs(){$("listInvs").innerHTML=invs.length?invs.map(i=>{const u=pubInvUrl(i.slug),ic=(PRESETS[i.event_type]||PRESETS["دعوة خاصة"]).ic;return`<article class="item"><div class="item-top"><div><h3>${ic} ${esc(i.names)} <span class="tag">${esc(i.event_type||"دعوة")}</span> <span class="tag">${i.design_style==="ivory-collage"?"كولاج عاجي":"أسود وذهبي"}</span></h3><div class="meta"><span>?id=${esc(i.slug)}</span><span>${esc(i.event_date||"—")}</span><span>${esc(i.place||"إهداء خاص")}</span></div></div></div><div class="row-act"><a href="${esc(u)}" target="_blank" class="bt bt-g">فتح ↗</a><button class="bt bt-s" onclick="copyTxt('${esc(u)}')">نسخ</button><button class="bt bt-ok" onclick="sendInvChat('${esc(u)}','${esc(i.names)}')">إرسال بالمحادثة</button><button class="bt bt-s" onclick="editInv('${esc(i.id)}')">تعديل</button><button class="bt bt-del" onclick="rmInv('${esc(i.id)}')">حذف</button></div></article>`;}).join(""):`<p style="color:var(--sub);text-align:center;">لا توجد دعوات بعد.</p>`;}
+    window.sendInvChat=async(u,n)=>{if(!curOrder){if(!orders.length)return alert("لا يوجد عملاء.");curOrder=orders[0].id;}await postAdminMsg(`🎉 تم تجهيز بطاقتكم (${n})!\n${u}`);openChat(curOrder);};
     window.editInv=id=>{
       const i=invs.find(x=>x.id===id);if(!i)return;$("hidInvId").value=i.id;$("invTitleHead").textContent=`تعديل: ${i.names}`;
       const tp=PRESETS[i.event_type]?i.event_type:"دعوة خاصة";$("evType").value=tp;syncOccasion(tp,false);
       $("evSlug").value=i.slug;$("evStyle").value=i.design_style||"black-gold";$("evFont").value=["amiri","ruqaa","cairo"].includes(i.font)?i.font:"amiri";$("evTheme").value=["black-gold","navy","emerald","rose"].includes(i.theme)?i.theme:"black-gold";
       $("evNames").value=i.names||"";$("evNamesEn").value=i.names_en||"";$("evSeal").value=i.seal_initials||"";$("evGreet").value=i.greeting||PRESETS[tp].greet;
-      $("evVerse").value=(i.verse_text==="بدون"||i.verse_text==="none")?"":(i.verse_text||"");$("evQuote").value=i.quote_text||"";$("evDate").value=i.event_date||"";$("evTime").value=i.event_time||"19:30";
+      $("evVerse").value=(i.verse_text==="بدون"||i.verse_text==="none")?"":(i.verse_text||"");$("evQuote").value=i.quote_text||"";$("evDate").value=i.event_date||"";$("evTime").value=i.event_time||"";
       $("evPlace").value=i.place||"";$("evAddr").value=i.address_line||"";$("evMap").value=i.map_url||"";writeOccHosts(tp,i.host_right,i.host_left);
       $("evClosing").value=i.message||"";$("evNote").value=i.event_note||"";$("evPhoto").value=i.photo_url||"";$("evVenueImg").value=i.venue_image_url||"";$("evMusic").value=i.music_url||"soft-piano";scrollTo({top:0,behavior:"smooth"});
     };
-    window.rmInv=async id=>{if(!confirm("حذف الدعوة؟"))return;await api.from("invitations").delete().eq("id",id);loadAll();};
+    window.rmInv=async id=>{if(!confirm("حذف البطاقة؟"))return;await api.from("invitations").delete().eq("id",id);loadAll();};
 
     function fillRsvpFilter(){const s=$("fltRsvpInv"),cur=s.value;s.innerHTML=`<option value="all">الكل</option>`+invs.map(i=>`<option value="${esc(i.slug)}">${esc(i.names)}</option>`).join("");if([...s.options].some(o=>o.value===cur))s.value=cur;}
     function drawRsvps(){const f=$("fltRsvpInv").value,arr=f==="all"?rsvps:rsvps.filter(r=>r.invitation_slug===f);$("listRsvps").innerHTML=arr.length?arr.map(r=>`<article class="item"><div class="item-top"><div><h3>${esc(r.guest_name)} <span class="tag">${esc(r.invitation_slug)}</span></h3><div class="meta"><span>${esc(r.attendance)}</span><span>المرافقون: ${esc(r.guests_count||"0")}</span></div></div><button class="bt bt-del" onclick="rmRsvp('${esc(r.id)}')">حذف</button></div>${r.wish?`<p style="font-size:13px;">"${esc(r.wish)}"</p>`:""}</article>`).join(""):`<p style="color:var(--sub);text-align:center;">لا توجد ردود.</p>`;}
     $("fltRsvpInv").onchange=drawRsvps;
     window.rmRsvp=async id=>{if(!confirm("حذف الرد؟"))return;await api.from("rsvps").delete().eq("id",id);loadAll();};
-    $("btnCopyRep").onclick=async()=>{const f=$("fltRsvpInv").value,arr=f==="all"?rsvps:rsvps.filter(r=>r.invitation_slug===f);await copyTxt([`✦ تقرير حضور وِصال (${arr.length} رد) ✦`,...arr.map((r,i)=>`${i+1}. ${r.guest_name} — ${r.attendance} (${r.guests_count||"0"})${r.wish?` | "${r.wish}"`:""}`)].join("\n"));$("rsvpStatus").textContent="تم نسخ التقرير ✓";};
+    $("btnCopyRep").onclick=async()=>{const f=$("fltRsvpInv").value,arr=f==="all"?rsvps:rsvps.filter(r=>r.invitation_slug===f);await copyTxt([`✦ تقرير حضور وردود وِصال (${arr.length} رد) ✦`,...arr.map((r,i)=>`${i+1}. ${r.guest_name} — ${r.attendance} (${r.guests_count||"0"})${r.wish?` | "${r.wish}"`:""}`)].join("\n"));$("rsvpStatus").textContent="تم نسخ التقرير ✓";};
 
     syncOccasion("دعوة زفاف",true);
     (async()=>{if(!api){$("authStatus").textContent="تعذر تحميل Supabase.";return;}const{data:{session}}=await api.auth.getSession();if(session&&session.user){$("userBadge").textContent=session.user.email;toggleScreen(true);loadAll();}else toggleScreen(false);})();
