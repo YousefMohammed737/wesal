@@ -5,610 +5,422 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#110f0d">
   <title>دعوة خاصة | وِصال WESAL</title>
+  <meta name="description" content="اضغط لفتح دعوتك الخاصة وتأكيد الحضور عبر منصة وِصال">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="وِصال | WESAL">
+  <meta property="og:title" content="✦ دعوة خاصة | وِصال WESAL">
+  <meta property="og:description" content="اضغط لفتح دعوتك الخاصة وتأكيد الحضور">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <style>
     :root {
-      --display-font: "Amiri", serif;
-      --paper-1: #fbf6eb;
-      --paper-2: #efe3cb;
-      --paper-ink: #241c13;
-      --paper-soft: #685741;
-      --accent: #c9a14d;
-      --accent-b: #ead08d;
-      --accent-deep: #8c6623;
-      --accent-line: rgba(196, 158, 86, 0.55);
-      --accent-tint: rgba(196, 158, 86, 0.11);
-      --page-bg: #110f0d;
+      --df:"Amiri",serif; --p1:#fbf6eb; --p2:#efe3cb; --ink:#241c13; --soft:#685741;
+      --ac:#c9a14d; --ac2:#ead08d; --acd:#8c6623; --acl:rgba(196,158,86,.55);
+      --act:rgba(196,158,86,.11); --bg:#110f0d;
     }
-
+    * { box-sizing:border-box; }
+    [hidden] { display:none !important; }
     body {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 22px 12px 72px;
-      min-height: 100dvh;
-      background-color: var(--page-bg);
-      background-image:
-        radial-gradient(circle at 18% 8%, rgba(212, 175, 98, 0.14), transparent 36%),
-        radial-gradient(circle at 86% 28%, rgba(168, 128, 52, 0.10), transparent 40%),
-        url("data:image/svg+xml,%3Csvg viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.045'/%3E%3C/svg%3E");
+      margin:0; display:flex; flex-direction:column; align-items:center;
+      padding:20px 12px 76px; min-height:100dvh; font-family:"Cairo",sans-serif;
+      color:#f6f0e4; background-color:var(--bg); overflow-x:hidden;
+      background-image:radial-gradient(circle at 18% 8%,rgba(212,175,98,.14),transparent 36%),radial-gradient(circle at 86% 28%,rgba(168,128,52,.10),transparent 40%);
     }
-
-    /* Typography Modes */
-    body.font-amiri { --display-font: "Amiri", serif; }
-    body.font-ruqaa { --display-font: "Aref Ruqaa", "Amiri", serif; }
-    body.font-cairo { --display-font: "Cairo", sans-serif; }
-
-    /* Optional Theme Variations */
-    body.theme-navy {
-      --page-bg: #081221;
-      --paper-1: #faf7f0;
-      --paper-2: #eae2d0;
-      --accent: #cfb066;
-      --accent-b: #f0d797;
-    }
-    body.theme-emerald {
-      --page-bg: #0c1b15;
-      --paper-1: #f9f6ee;
-      --paper-2: #e7e1d1;
-      --accent: #c9a75a;
-      --accent-b: #ecd392;
-    }
-    body.theme-rose {
-      --page-bg: #24161a;
-      --paper-1: #fdf7f5;
-      --paper-2: #f2e4df;
-      --accent: #c38c7b;
-      --accent-b: #e6baaa;
-      --accent-deep: #8f5646;
-      --accent-line: rgba(195, 140, 123, 0.52);
-      --accent-tint: rgba(195, 140, 123, 0.12);
-    }
-
-    /* Collage Background */
+    body.font-amiri { --df:"Amiri",serif; }
+    body.font-ruqaa { --df:"Aref Ruqaa","Amiri",serif; }
+    body.font-cairo { --df:"Cairo",sans-serif; }
+    body.theme-navy { --bg:#081221; --ac:#cfb066; --ac2:#f0d797; }
+    body.theme-emerald { --bg:#0c1b15; --ac:#c9a75a; --ac2:#ecd392; }
+    body.theme-rose { --bg:#24161a; --p1:#fdf7f5; --p2:#f2e4df; --ac:#c38c7b; --ac2:#e6baaa; --acd:#8f5646; --acl:rgba(195,140,123,.52); --act:rgba(195,140,123,.12); }
     body.style-ivory-collage {
-      background-color: #6b4e33;
-      background-image:
-        linear-gradient(130deg, rgba(255, 244, 224, 0.17) 0%, rgba(120, 88, 54, 0.08) 40%, rgba(44, 29, 15, 0.50) 100%),
-        linear-gradient(180deg, #7c5c3e 0%, #9b7a56 38%, #5e4229 72%, #49321e 100%);
-      color: #fff8eb;
+      background-color:#7c5c3e; color:#fff8eb;
+      background-image:linear-gradient(122deg,rgba(255,246,224,.24) 0%,rgba(255,246,224,.04) 22%,rgba(48,30,14,.22) 45%,rgba(255,240,206,.18) 63%,rgba(36,22,10,.35) 100%),linear-gradient(180deg,#8b6a48 0%,#6e5033 52%,#553b23 100%);
+    }
+    .inv-box { max-width:400px; width:100%; margin:90px auto; text-align:center; padding:32px 24px; border-radius:22px; background:#1a1613; border:1px solid rgba(212,175,98,.35); }
+    .reveal { opacity:0; transform:translateY(24px) scale(.985); transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1); }
+    .reveal.in { opacity:1; transform:translateY(0) scale(1); }
+
+    /* الورود المتساقطة */
+    .petals-layer { position:fixed; inset:0; pointer-events:none; z-index:45; overflow:hidden; }
+    .petal {
+      position:absolute; top:-28px; width:14px; height:18px;
+      border-radius:70% 30% 65% 35% / 60% 40% 60% 40%;
+      background:radial-gradient(circle at 30% 30%,#fff2f4,#e8b4be 68%,#c98594);
+      opacity:.78; animation:petalFall linear infinite;
+    }
+    .petal.gold { background:radial-gradient(circle at 30% 30%,#fff5cf,#e2be68 70%,#b3872e); width:10px; height:12px; }
+    @keyframes petalFall {
+      0% { transform:translate3d(0,0,0) rotate(0deg); opacity:0; }
+      12% { opacity:.82; }
+      88% { opacity:.75; }
+      100% { transform:translate3d(var(--dx,36px),105vh,0) rotate(320deg); opacity:0; }
     }
 
-    .inv-box {
-      max-width: 400px; width: 100%; margin: 90px auto; text-align: center;
-      padding: 32px 24px; border-radius: 22px; background: #1a1613;
-      border: 1px solid rgba(212, 175, 98, 0.35); box-shadow: 0 24px 60px rgba(0,0,0,0.45);
-    }
-
-    /* Reveal Animation (safe instant fallback) */
-    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s cubic-bezier(.22,1,.36,1); }
-    .reveal.in { opacity: 1; transform: translateY(0); }
-
-    /* Shared Luxury Frame */
+    /* الإطار والخطوط */
     .lux-frame {
-      position: relative;
-      background: linear-gradient(162deg, var(--paper-1) 0%, var(--paper-2) 100%);
-      color: var(--paper-ink);
-      border-radius: 22px;
-      border: 1.5px solid var(--accent-line);
-      box-shadow:
-        0 26px 68px rgba(0, 0, 0, 0.52),
-        inset 0 0 0 6px var(--paper-1),
-        inset 0 0 0 7px rgba(196, 158, 86, 0.38);
-      padding: 36px 22px 30px;
-      overflow: hidden;
-      text-align: center;
+      position:relative; background:linear-gradient(162deg,var(--p1),var(--p2)); color:var(--ink);
+      border-radius:22px; border:1.5px solid var(--acl); padding:34px 20px 28px; overflow:hidden; text-align:center;
+      box-shadow:0 26px 68px rgba(0,0,0,.48),inset 0 0 0 6px var(--p1),inset 0 0 0 7px rgba(196,158,86,.38);
     }
-    .lux-frame .c {
-      position: absolute; width: 24px; height: 24px;
-      border: solid rgba(182, 141, 66, 0.72); pointer-events: none;
-    }
-    .lux-frame .c.tl { top: 11px; left: 11px; border-width: 1.5px 0 0 1.5px; border-top-left-radius: 9px; }
-    .lux-frame .c.tr { top: 11px; right: 11px; border-width: 1.5px 1.5px 0 0; border-top-right-radius: 9px; }
-    .lux-frame .c.bl { bottom: 11px; left: 11px; border-width: 0 0 1.5px 1.5px; border-bottom-left-radius: 9px; }
-    .lux-frame .c.br { bottom: 11px; right: 11px; border-width: 0 1.5px 1.5px 0; border-bottom-right-radius: 9px; }
+    .lux-frame .c { position:absolute; width:22px; height:22px; border:solid rgba(182,141,66,.74); pointer-events:none; }
+    .c.tl { top:11px; left:11px; border-width:1.5px 0 0 1.5px; border-top-left-radius:9px; }
+    .c.tr { top:11px; right:11px; border-width:1.5px 1.5px 0 0; border-top-right-radius:9px; }
+    .c.bl { bottom:11px; left:11px; border-width:0 0 1.5px 1.5px; border-bottom-left-radius:9px; }
+    .c.br { bottom:11px; right:11px; border-width:0 1.5px 1.5px 0; border-bottom-right-radius:9px; }
+    .orn { display:flex; align-items:center; justify-content:center; gap:10px; max-width:210px; margin:11px auto; color:var(--acd); }
+    .orn::before,.orn::after { content:""; height:1px; flex:1; background:linear-gradient(90deg,transparent,var(--ac),transparent); opacity:.78; }
 
-    /* Subtle Top Geometric Arch Glow */
-    .lux-frame::before {
-      content: "";
-      position: absolute; top: 0; left: 50%; transform: translateX(-50%);
-      width: 240px; height: 110px;
-      background: radial-gradient(ellipse at top, rgba(212, 175, 98, 0.18), transparent 70%);
-      pointer-events: none;
-    }
+    .verse-block { margin:4px auto 14px; padding:12px 15px; border-radius:14px; background:linear-gradient(180deg,rgba(212,175,98,.11),rgba(212,175,98,.04)); border:1px solid rgba(196,158,86,.38); max-width:390px; }
+    .verse-bis { font-family:"Amiri",serif; font-size:13.5px; color:var(--acd); font-weight:700; margin-bottom:4px; }
+    .verse-txt { font-family:"Amiri",serif; font-size:15.5px; line-height:1.95; color:#2b1f13; font-weight:700; }
+    .verse-ref { display:block; font-size:10px; color:#8c7148; margin-top:4px; font-weight:700; }
 
-    /* Decorative Divider */
-    .orn {
-      display: flex; align-items: center; justify-content: center; gap: 10px;
-      max-width: 220px; margin: 12px auto; color: var(--accent-deep);
-    }
-    .orn::before, .orn::after {
-      content: ""; height: 1px; flex: 1;
-      background: linear-gradient(90deg, transparent, var(--accent), transparent);
-      opacity: 0.78;
-    }
-    .orn span { font-size: 12px; line-height: 1; }
+    .occ-pill { display:inline-flex; align-items:center; gap:6px; padding:4px 15px; border-radius:999px; background:var(--act); border:1px solid var(--acl); color:var(--acd); font-size:12px; font-weight:800; margin:4px auto 8px; }
+    .intro-line { font-family:"Amiri",serif; font-size:15px; color:var(--soft); line-height:1.8; margin:2px auto 8px; max-width:355px; }
+    .card-wax { width:62px; height:62px; border-radius:47% 53% 49% 51%/52% 46% 54% 48%; background:radial-gradient(circle at 30% 24%,#fff3c4,#dfb85e 28%,#b88a34 64%,#7d5918); display:grid; place-items:center; margin:0 auto 14px; position:relative; box-shadow:0 10px 22px rgba(0,0,0,.26); }
+    .card-wax::before { content:""; width:46px; height:46px; border-radius:50%; border:1.2px solid rgba(112,78,16,.52); position:absolute; }
+    .card-wax span { position:relative; z-index:2; font-family:"Cormorant Garamond","Amiri",serif; font-size:14px; color:#4d350b; font-weight:700; direction:ltr; }
 
-    /* Quranic Verse / Opening Blessing Block */
-    .verse-block {
-      position: relative;
-      margin: 4px auto 14px;
-      padding: 13px 16px;
-      border-radius: 14px;
-      background: linear-gradient(180deg, rgba(212, 175, 98, 0.10), rgba(212, 175, 98, 0.04));
-      border: 1px solid rgba(196, 158, 86, 0.36);
-      max-width: 390px;
-    }
-    .verse-bismillah {
-      font-family: "Amiri", serif;
-      font-size: 14px;
-      color: var(--accent-deep);
-      font-weight: 700;
-      margin-bottom: 5px;
-      letter-spacing: 0.2px;
-    }
-    .verse-text {
-      font-family: "Amiri", serif;
-      font-size: 15.5px;
-      line-height: 1.95;
-      color: #2f2316;
-      font-weight: 700;
-    }
+    .main-name { font-family:var(--df); font-size:clamp(32px,9vw,46px); font-weight:700; line-height:1.4; color:#1f1710; }
+    body.font-ruqaa .main-name { line-height:1.54; padding:0 6px; }
+    .name-amp { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:28px; color:#b58d3e; line-height:1; }
+    .names-en { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:18px; color:#746248; margin:5px 0; direction:ltr; }
+    .names-en .en-amp { margin:0 6px; color:#b58d3e; }
 
-    /* Occasion Badge Pill */
-    .occ-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 4px 16px; border-radius: 999px;
-      background: var(--accent-tint);
-      border: 1px solid var(--accent-line);
-      color: var(--accent-deep);
-      font-size: 12px; font-weight: 800;
-      margin: 4px auto 10px;
-    }
+    .duo { display:grid; grid-template-columns:1fr 1fr; gap:9px; margin:12px auto; max-width:390px; }
+    .duo.single { grid-template-columns:1fr; max-width:300px; }
+    .dbox { background:rgba(255,253,248,.76); border:1px solid rgba(196,158,86,.36); border-radius:13px; padding:9px 10px; }
+    .dbox small { display:block; font-size:10.5px; font-weight:800; color:var(--acd); margin-bottom:2px; }
+    .dbox div { font-family:"Amiri",serif; font-size:14.5px; font-weight:700; color:#2b2014; line-height:1.55; }
 
-    .intro-line {
-      font-family: "Amiri", serif;
-      font-size: 15px;
-      color: var(--paper-soft);
-      line-height: 1.8;
-      margin: 2px auto 8px;
-      max-width: 360px;
-    }
+    .photo-ring { width:144px; height:144px; margin:10px auto 12px; padding:4px; border-radius:50%; background:linear-gradient(135deg,#f2d992,#b88a34,#f5e2a8); box-shadow:0 12px 24px rgba(0,0,0,.22); }
+    .photo-ring img { width:100%; height:100%; object-fit:cover; object-position:center 22%; border-radius:50%; display:block; border:2.5px solid #faf5e8; }
 
-    /* Names Display (Crystal Clear Arabic + Proper English Spacing) */
-    .card-wax-emblem {
-      width: 64px; height: 64px;
-      border-radius: 47% 53% 49% 51% / 52% 46% 54% 48%;
-      background: radial-gradient(circle at 30% 24%, #fff3c4, #dfb85e 28%, #b88a34 64%, #7d5918);
-      display: grid; place-items: center;
-      margin: 0 auto 14px;
-      position: relative;
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.26), inset 0 2px 4px rgba(255, 249, 224, 0.72);
-    }
-    .card-wax-emblem::before {
-      content: ""; width: 48px; height: 48px; border-radius: 50%;
-      border: 1.2px solid rgba(112, 78, 16, 0.52); position: absolute;
-    }
-    .card-wax-emblem span {
-      position: relative; z-index: 2;
-      font-family: "Cormorant Garamond", "Amiri", serif;
-      font-size: 14.5px; color: #4d350b; font-weight: 700;
-      letter-spacing: 0.4px; direction: ltr;
-    }
+    .date-box { margin:10px auto 6px; display:inline-flex; flex-direction:column; gap:2px; padding:10px 18px; border-radius:14px; background:var(--act); border:1px solid rgba(196,158,86,.34); }
+    .date-g { font-size:14.5px; font-weight:800; color:#221910; }
+    .date-h { font-family:"Amiri",serif; font-size:13.5px; font-weight:700; color:var(--acd); }
+    .time-m { font-size:12.5px; font-weight:700; color:#6c5940; }
+    .closing { font-family:var(--df); font-size:20px; font-weight:700; color:#362819; margin:10px auto 4px; line-height:1.65; }
+    .quote-note { font-family:"Amiri",serif; font-style:italic; font-size:14px; color:#6a573e; margin:6px auto; max-width:340px; }
+    .note-pill { display:inline-block; margin-top:10px; padding:5px 14px; border-radius:999px; background:rgba(132,92,34,.11); border:1px dashed rgba(182,141,66,.55); font-size:11.5px; font-weight:800; color:#6e4e21; }
 
-    .main-name {
-      font-family: var(--display-font);
-      font-size: clamp(34px, 9.5vw, 48px);
-      font-weight: 700;
-      line-height: 1.38;
-      color: #1f1710;
-    }
-    body.font-ruqaa .main-name {
-      line-height: 1.5;
-      padding: 0 6px;
-    }
-    .name-amp {
-      font-family: "Cormorant Garamond", serif;
-      font-style: italic;
-      font-size: 30px;
-      color: #b58d3e;
-      line-height: 1;
-      margin: 2px 0;
-    }
-    .names-en {
-      font-family: "Cormorant Garamond", serif;
-      font-style: italic;
-      font-size: 18px;
-      color: #746248;
-      letter-spacing: 0.6px;
-      margin: 6px 0 6px;
-      direction: ltr;
-    }
-    .names-en .en-amp { margin: 0 6px; color: #b58d3e; }
+    .cd-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:16px; }
+    .cd-cell { background:rgba(181,141,62,.16); border:1px solid rgba(181,141,62,.42); border-radius:12px; padding:8px 4px; }
+    .cd-cell strong { display:block; font-size:21px; font-weight:900; line-height:1.15; }
+    .cd-cell span { font-size:10px; font-weight:800; opacity:.85; }
 
-    /* Occasion-Specific Details Grid (Parents / Graduation Major & Uni / Birthday Age & Theme) */
-    .details-duo {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 9px;
-      margin: 14px auto 12px;
-      max-width: 390px;
+    .card-tools { display:flex; justify-content:center; flex-wrap:wrap; gap:8px; margin-top:-10px; }
+    .tool-chip {
+      display:inline-flex; align-items:center; gap:6px; padding:8px 16px; border-radius:999px;
+      background:rgba(20,16,12,.72); border:1px solid rgba(212,175,98,.48);
+      color:#f4e3b8; font-size:12px; font-weight:800; cursor:pointer; backdrop-filter:blur(6px);
     }
-    .details-duo.single { grid-template-columns: 1fr; max-width: 300px; }
-    .detail-box {
-      background: rgba(255, 253, 248, 0.72);
-      border: 1px solid rgba(196, 158, 86, 0.35);
-      border-radius: 13px;
-      padding: 10px 10px;
-      text-align: center;
-    }
-    .detail-box small {
-      display: block; font-size: 10.5px; font-weight: 800;
-      color: var(--accent-deep); margin-bottom: 3px;
-    }
-    .detail-box div {
-      font-family: "Amiri", serif;
-      font-size: 14.5px; font-weight: 700; color: #2b2014;
-      line-height: 1.55;
-    }
+    .tool-chip:disabled { opacity:.6; cursor:wait; }
 
-    /* Main Photo Frame */
-    .photo-ring {
-      width: 146px; height: 146px;
-      margin: 12px auto 14px;
-      padding: 4px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #f2d992, #b88a34, #f5e2a8);
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.24);
-    }
-    .photo-ring img {
-      width: 100%; height: 100%;
-      object-fit: cover; object-position: center 22%;
-      border-radius: 50%; display: block;
-      border: 2.5px solid #faf5e8;
-    }
+    /* شاشات الظرف */
+    .env-screen { width:min(430px,100%); min-height:86dvh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:10px; position:relative; transition:opacity .55s,transform .55s; }
+    .env-screen.fade-out { opacity:0; transform:scale(.93) translateY(16px); pointer-events:none; position:fixed; }
+    .wm-init { position:absolute; top:8%; left:10%; font-family:"Great Vibes","Cormorant Garamond",cursive; font-size:110px; color:rgba(255,248,228,.17); pointer-events:none; user-select:none; }
+    .sc-couple { font-family:"Great Vibes","Cormorant Garamond",cursive; font-size:clamp(40px,11vw,56px); color:#fff8ea; line-height:1.15; text-shadow:0 4px 18px rgba(36,20,8,.45); direction:ltr; margin-bottom:6px; }
+    .sc-couple.ar { font-family:var(--df); font-size:clamp(32px,9vw,44px); direction:rtl; }
 
-    /* Date / Time / Closing Wish / Quote / Note */
-    .date-pill-row {
-      margin: 10px auto 6px;
-      display: inline-flex; flex-direction: column; align-items: center; gap: 2px;
-      padding: 9px 18px; border-radius: 14px;
-      background: var(--accent-tint);
-      border: 1px solid rgba(196, 158, 86, 0.34);
-    }
-    .date-main { font-size: 15px; font-weight: 800; color: #221910; }
-    .time-main { font-size: 13px; font-weight: 700; color: #6c5940; }
+    .ivory-env { position:relative; width:min(326px,90vw); height:222px; border-radius:6px; background:linear-gradient(160deg,#f8f3ea,#ebe1d0); box-shadow:0 28px 60px rgba(24,14,6,.55),inset 0 0 0 1px rgba(255,255,255,.7); perspective:1100px; cursor:pointer; }
+    .ivory-env .fl-l { position:absolute; inset:0; background:linear-gradient(125deg,#f4eee2,#e5d9c4); clip-path:polygon(0 0,51% 52%,0 100%); z-index:2; }
+    .ivory-env .fl-r { position:absolute; inset:0; background:linear-gradient(235deg,#f6f0e5,#e7dbca); clip-path:polygon(100% 0,49% 52%,100% 100%); z-index:2; }
+    .ivory-env .fl-b { position:absolute; inset:0; background:linear-gradient(0deg,#f3ece0,#ebe0cd); clip-path:polygon(0 100%,50% 45%,100% 100%); z-index:3; }
+    .ivory-env .fl-t { position:absolute; top:0; left:0; right:0; height:128px; background:radial-gradient(circle at 30% 40%,rgba(196,174,142,.18) 2px,transparent 3px) 0 0/14px 14px,linear-gradient(180deg,#faf6ee,#e9decb); clip-path:polygon(0 0,100% 0,50% 98%); transform-origin:top center; transition:transform .72s cubic-bezier(.22,1,.36,1); z-index:4; filter:drop-shadow(0 6px 10px rgba(60,40,20,.22)); }
+    .ivory-env.opening .fl-t { transform:rotateX(174deg); z-index:1; }
+    .wax-gold { position:absolute; top:84px; left:50%; transform:translateX(-50%); z-index:6; width:72px; height:72px; border-radius:47% 53% 49% 51%/52% 46% 54% 48%; background:radial-gradient(circle at 30% 24%,#fff2c2,#dfb85e 28%,#b88a34 62%,#7d5918); box-shadow:0 12px 24px rgba(0,0,0,.45),inset 0 2px 4px rgba(255,248,220,.75); display:grid; place-items:center; animation:sealGlow 2.4s infinite; transition:transform .35s,opacity .35s; }
+    .wax-gold::before { content:""; width:54px; height:54px; border-radius:50%; position:absolute; border:1.5px solid rgba(112,78,16,.55); }
+    .wax-gold span { position:relative; z-index:2; font-family:"Amiri",serif; font-size:16px; font-weight:700; color:#543b0e; direction:ltr; }
+    .opening .wax-gold { transform:translateX(-50%) scale(1.25); opacity:0; }
+    @keyframes sealGlow { 0%,100%{filter:drop-shadow(0 0 0 rgba(212,175,98,0));} 50%{filter:drop-shadow(0 0 14px rgba(212,175,98,.6));} }
+    .open-cap { position:relative; z-index:7; margin-top:166px; font-family:"Amiri",serif; font-size:13px; font-weight:700; color:#4d3922; pointer-events:none; }
+    .lily { position:absolute; right:-22px; top:44px; width:92px; height:150px; z-index:7; pointer-events:none; filter:drop-shadow(0 8px 14px rgba(0,0,0,.28)); }
 
-    .closing-msg {
-      font-family: var(--display-font);
-      font-size: 20px;
-      font-weight: 700;
-      color: #362819;
-      margin: 10px auto 4px;
-      line-height: 1.65;
-      max-width: 360px;
-    }
-    .quote-note {
-      font-family: "Amiri", serif;
-      font-style: italic;
-      font-size: 14px;
-      color: #6a573e;
-      margin: 8px auto 4px;
-      max-width: 340px;
-      line-height: 1.75;
-    }
-    .event-note-pill {
-      display: inline-block;
-      margin-top: 12px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(132, 92, 34, 0.10);
-      border: 1px dashed rgba(182, 141, 66, 0.55);
-      font-size: 11.5px;
-      font-weight: 800;
-      color: #6e4e21;
-    }
+    .blk-env { position:relative; width:min(326px,90vw); height:236px; border-radius:8px; background:linear-gradient(155deg,#221f1c,#13110f); box-shadow:0 24px 52px rgba(0,0,0,.7),inset 0 0 0 1px rgba(212,175,98,.22); perspective:1100px; cursor:pointer; }
+    .blk-env .fl-l { position:absolute; inset:0; background:linear-gradient(125deg,#1b1815,#12100e); clip-path:polygon(0 0,52% 52%,0 100%); z-index:2; }
+    .blk-env .fl-r { position:absolute; inset:0; background:linear-gradient(235deg,#1d1a17,#13110f); clip-path:polygon(100% 0,48% 52%,100% 100%); z-index:2; }
+    .blk-env .fl-b { position:absolute; inset:0; background:linear-gradient(0deg,#211e1a,#161311); clip-path:polygon(0 100%,50% 45%,100% 100%); z-index:3; }
+    .blk-env .fl-t { position:absolute; top:0; left:0; right:0; height:136px; background:linear-gradient(180deg,#27231e,#181512); clip-path:polygon(0 0,100% 0,50% 98%); transform-origin:top center; transition:transform .7s cubic-bezier(.22,1,.36,1); z-index:4; border-top:1px solid rgba(212,175,98,.25); }
+    .blk-env.opening .fl-t { transform:rotateX(174deg); z-index:1; }
+    .blk-env .wax-gold { top:86px; width:78px; height:78px; }
+    .blk-env .wax-gold::before { width:58px; height:58px; }
+    .tap-dark { margin-top:10px; display:inline-flex; padding:7px 16px; border-radius:999px; border:1px solid rgba(212,175,98,.4); background:rgba(255,255,255,.06); color:#efe5cf; font-size:12px; font-weight:700; }
 
-    /* Countdown */
-    .countdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 18px; }
-    .cd-cell {
-      background: rgba(181, 141, 62, 0.14);
-      border: 1px solid rgba(181, 141, 62, 0.38);
-      border-radius: 13px; padding: 9px 4px;
-    }
-    .cd-cell strong { display: block; font-size: 21px; font-weight: 900; line-height: 1.15; }
-    .cd-cell span { font-size: 10px; font-weight: 800; opacity: 0.8; }
+    /* الكولاج */
+    .flow { width:min(460px,100%); display:flex; flex-direction:column; gap:26px; }
+    .shared { margin-top:26px; }
+    .vinyl-w { position:relative; width:270px; height:170px; margin:4px auto 0; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+    .vinyl-env { position:absolute; bottom:0; width:190px; height:122px; border-radius:6px; background:linear-gradient(155deg,#fcfaf4,#e9e0cf); box-shadow:0 18px 34px rgba(0,0,0,.38); border:1px solid rgba(212,175,98,.45); z-index:3; display:grid; place-items:center; }
+    .vinyl-env::before { content:""; position:absolute; top:0; left:0; right:0; height:68px; background:linear-gradient(180deg,#fffdf8,#ebe2d0); clip-path:polygon(0 0,100% 0,50% 95%); }
+    .vinyl-env span { position:relative; z-index:2; font-family:"Amiri",serif; font-size:12.5px; font-weight:700; color:#5c4529; margin-top:46px; }
+    .vinyl-disc { position:absolute; top:0; width:138px; height:138px; border-radius:50%; z-index:2; background:repeating-radial-gradient(circle,#171412 0,#171412 2.5px,#2b251f 3.5px,#171412 4.5px); box-shadow:0 12px 26px rgba(0,0,0,.48); display:grid; place-items:center; transform:translateY(10px); transition:transform .5s; }
+    .vinyl-disc::before { content:""; width:44px; height:44px; border-radius:50%; background:radial-gradient(circle,#e5c67a,#9e772c); border:2px solid #f7f1e3; }
+    .vinyl-disc.spin { transform:translateY(-6px); animation:spinDisc 4.2s linear infinite; }
+    @keyframes spinDisc { from{transform:translateY(-6px) rotate(0);} to{transform:translateY(-6px) rotate(360deg);} }
+    .vinyl-flw { position:absolute; right:4px; bottom:0; width:78px; height:90px; z-index:5; pointer-events:none; filter:drop-shadow(0 6px 10px rgba(0,0,0,.28)); }
 
-    /* ===== STYLE 1: ENVELOPE SCREEN ===== */
-    .bg-env-screen {
-      width: min(400px, 100%); min-height: 84dvh;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; gap: 12px; transition: opacity .5s, transform .5s;
-    }
-    .bg-env-screen.fade-out { opacity: 0; transform: scale(.92); pointer-events: none; position: fixed; }
-    .env-verse-preview {
-      font-family: "Amiri", serif; font-size: 14px; color: var(--accent-b);
-      opacity: .9; max-width: 310px; line-height: 1.8; margin-bottom: 4px;
-    }
-    .luxury-env-lg { width: min(326px, 90vw); height: 236px; }
-    .luxury-env-lg .env-top { height: 136px; }
-    .luxury-env-lg .wax-seal-gold { top: 86px; width: 78px; height: 78px; }
-    .luxury-env-lg .wax-seal-gold::before { width: 58px; height: 58px; }
+    .cgrid { display:grid; grid-template-columns:1fr 1.05fr; gap:12px; align-items:start; }
+    .cstack { display:flex; flex-direction:column; gap:14px; align-items:center; }
+    .qcard { width:100%; background:linear-gradient(155deg,#f8f2e6,#e7dac2); color:#3a2b1c; border-radius:14px; padding:18px 13px; font-family:"Amiri",serif; font-size:15px; line-height:1.85; text-align:center; box-shadow:0 14px 32px rgba(0,0,0,.28); border:1px solid rgba(196,158,86,.5); }
+    .pstrip { position:relative; background:#faf5ea; padding:8px 8px 14px; border-radius:6px; box-shadow:0 14px 28px rgba(0,0,0,.38); transform:rotate(-2deg); max-width:148px; }
+    .pstrip img { width:132px; height:156px; object-fit:cover; object-position:center 20%; filter:grayscale(.9) contrast(1.08); display:block; border-radius:3px; }
+    .rtag { position:absolute; bottom:-10px; right:-10px; background:linear-gradient(135deg,#f5ecd9,#dcc6a0); color:#543b1e; font-family:"Cormorant Garamond",serif; font-size:12px; font-weight:700; padding:3px 9px; border-radius:6px; border:1px solid rgba(176,138,72,.5); direction:ltr; }
+    .arch-i { width:100%; min-height:220px; border-radius:999px 999px 14px 14px; background:linear-gradient(160deg,#ede2cd,#d5c1a0); border:1.5px solid rgba(182,141,66,.55); box-shadow:0 18px 36px rgba(0,0,0,.34); display:grid; place-items:center; color:#8c6a3f; font-family:"Amiri",serif; font-size:84px; font-weight:700; text-shadow:0 2px 0 rgba(255,250,235,.75); }
 
-    .bg-flow, .col-flow, .shared-wrap { width: min(460px, 100%); display: flex; flex-direction: column; gap: 28px; }
-    .shared-wrap { margin-top: 28px; }
+    .cal-arch { background:linear-gradient(160deg,#f9f3e6,#e8d9be); color:#3a2b1c; border-radius:170px 170px 16px 16px; border:1.5px solid rgba(196,158,86,.72); box-shadow:0 20px 44px rgba(0,0,0,.36); padding:28px 14px 22px; text-align:center; }
+    .cal-m { font-family:"Great Vibes","Cormorant Garamond",cursive; font-size:48px; color:#7a582b; line-height:1; }
+    .cal-y { font-family:"Cormorant Garamond",serif; font-size:18px; color:#7a582b; font-weight:700; margin-bottom:12px; }
+    .cal-g { display:grid; grid-template-columns:repeat(7,1fr); gap:3px; font-size:12px; }
+    .cal-h { font-size:10px; font-weight:800; color:#7c6240; padding-bottom:6px; }
+    .cal-d { position:relative; height:34px; display:grid; place-items:center; font-weight:700; color:#3d2e1e; font-size:13px; }
+    .cal-d.w { color:#1c1106; font-weight:900; }
+    .rsvg { position:absolute; width:48px; height:34px; top:0; left:50%; transform:translateX(-50%); pointer-events:none; }
 
-    /* ===== STYLE 2: IVORY & BRONZE COLLAGE ===== */
-    .vinyl-widget { position: relative; width: 250px; height: 155px; margin: 6px auto 0; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-    .vinyl-env { position: absolute; bottom: 0; width: 178px; height: 112px; border-radius: 8px; background: linear-gradient(155deg, #fcfaf4, #e9e0cf); box-shadow: 0 16px 32px rgba(0,0,0,.35); border: 1px solid rgba(212,175,98,.45); z-index: 3; display: grid; place-items: center; }
-    .vinyl-env::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 64px; background: linear-gradient(180deg, #fffdf8, #ece3d2); clip-path: polygon(0 0, 100% 0, 50% 95%); opacity: .9; }
-    .vinyl-env span { position: relative; z-index: 2; font-family: "Amiri", serif; font-size: 12px; font-weight: 700; color: #695033; margin-top: 40px; }
-    .vinyl-disc { position: absolute; top: 6px; width: 128px; height: 128px; border-radius: 50%; z-index: 2; background: repeating-radial-gradient(circle, #181512 0px, #181512 2px, #2a241e 3px, #181512 4px); box-shadow: 0 12px 24px rgba(0,0,0,.45); display: grid; place-items: center; transition: transform .5s; }
-    .vinyl-disc::before { content: ""; width: 42px; height: 42px; border-radius: 50%; background: radial-gradient(circle, #e5c67a, #9e772c); border: 2px solid #f7f1e3; }
-    .vinyl-disc.spin { animation: spinDisc 4.5s linear infinite; }
-    @keyframes spinDisc { from { transform: translateY(-10px) rotate(0deg); } to { transform: translateY(-10px) rotate(360deg); } }
+    .cd-band { background:rgba(54,34,18,.90); border:1px solid rgba(212,175,98,.44); border-radius:18px; padding:22px 14px; text-align:center; box-shadow:0 18px 40px rgba(0,0,0,.38); }
+    .cd-band h3 { font-family:"Amiri",serif; font-size:29px; color:#f7ebcf; margin:0 0 10px; }
 
-    .col-collage-row { display: grid; grid-template-columns: 1fr 1.05fr; gap: 12px; align-items: stretch; }
-    .col-quote {
-      background: linear-gradient(155deg, #f8f2e6, #e7dac2); color: #3a2b1c; border-radius: 16px;
-      padding: 18px 14px; font-family: "Amiri", serif; font-size: 15.5px; line-height: 1.85;
-      text-align: center; box-shadow: 0 14px 32px rgba(0,0,0,.28);
-      border: 1px solid rgba(196,158,86,.5); display: grid; place-items: center;
+    .lace-card { position:relative; background:#fcf8ef; color:#2b2014; border-radius:12px; padding:32px 18px 26px; text-align:center; margin:8px 6px; box-shadow:0 24px 52px rgba(0,0,0,.40); outline:2px solid #e5d5b6; outline-offset:-8px; }
+    .lace-card::before {
+      content:""; position:absolute; inset:-9px; z-index:-1; border-radius:18px; filter:drop-shadow(0 6px 14px rgba(0,0,0,.3));
+      background:radial-gradient(circle at 12px 0,#fcf8ef 9px,transparent 10px) 0 0/24px 12px repeat-x,radial-gradient(circle at 12px 12px,#fcf8ef 9px,transparent 10px) 0 100%/24px 12px repeat-x,radial-gradient(circle at 0 12px,#fcf8ef 9px,transparent 10px) 0 0/12px 24px repeat-y,radial-gradient(circle at 12px 12px,#fcf8ef 9px,transparent 10px) 100% 0/12px 24px repeat-y;
     }
-    .col-arch-initial {
-      background: linear-gradient(160deg, #ede2cd, #d5c1a0); color: #8c6a3f;
-      border-radius: 999px 999px 14px 14px; min-height: 180px; display: grid; place-items: center;
-      border: 1.5px solid rgba(182,141,66,.55); box-shadow: 0 16px 34px rgba(0,0,0,.3);
-      font-family: "Amiri", serif; font-size: 72px; font-weight: 700; line-height: 1;
-      text-shadow: 0 2px 0 rgba(255,250,235,.7);
-    }
-    .col-photo-strip { display: flex; justify-content: center; }
-    .col-photo-strip img {
-      width: 170px; height: 210px; object-fit: cover; object-position: center 22%;
-      border: 7px solid #f7f1e3; border-radius: 6px;
-      box-shadow: 0 16px 32px rgba(0,0,0,.35); transform: rotate(-2deg);
-    }
+    .lmeta { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; border-top:1px solid rgba(182,141,66,.35); padding-top:12px; margin-top:12px; font-size:11.5px; font-weight:700; color:#4a3a26; }
+    .vimg { width:100%; max-height:220px; object-fit:cover; border-radius:14px; border:1px solid rgba(212,175,98,.4); margin-bottom:12px; }
 
-    .cal-arch {
-      background: linear-gradient(160deg, #f9f3e6, #e8d9be); color: #3a2b1c;
-      border-radius: 170px 170px 16px 16px; border: 1.5px solid rgba(196,158,86,.72);
-      box-shadow: 0 20px 44px rgba(0,0,0,.34); padding: 28px 14px 22px; text-align: center;
-    }
-    .cal-month { font-family: "Great Vibes", "Cormorant Garamond", cursive; font-size: 46px; color: #7a582b; line-height: 1; }
-    .cal-year { font-family: "Cormorant Garamond", serif; font-size: 18px; color: #7a582b; font-weight: 700; margin-bottom: 12px; }
-    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; font-size: 12px; }
-    .cal-head { font-size: 10px; font-weight: 800; color: #7c6240; padding-bottom: 6px; }
-    .cal-day { position: relative; height: 34px; display: grid; place-items: center; font-weight: 700; color: #3d2e1e; font-size: 13px; }
-    .cal-day.wedding { color: #201307; font-weight: 900; }
-    .rings-svg { position: absolute; width: 48px; height: 34px; top: 0; left: 50%; transform: translateX(-50%); pointer-events: none; filter: drop-shadow(0 2px 3px rgba(0,0,0,.28)); }
+    /* المكان والحضور والمباركات */
+    .sec-hd { text-align:center; margin-bottom:14px; }
+    .sec-hd .t { font-family:"Amiri",serif; font-size:30px; font-weight:700; color:var(--ac2); }
+    .map-btn { display:inline-flex; align-items:center; gap:7px; padding:11px 24px; border-radius:999px; background:linear-gradient(145deg,#27221c,#12100d); color:#f7f1e3; font-size:13px; font-weight:800; border:1px solid rgba(212,175,98,.48); cursor:pointer; }
+    .rform { display:grid; gap:12px; text-align:right; }
+    .rform label { display:block; font-size:12px; font-weight:800; color:#3a2f20; margin-bottom:4px; }
+    .rform input,.rform textarea { width:100%; padding:10px 13px; border-radius:11px; background:#fffdf8; border:1px solid rgba(181,141,62,.45); color:#211b14; font-size:13px; outline:none; font:inherit; }
+    .rrow { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+    .apill { padding:10px; border-radius:999px; font-size:13px; font-weight:800; background:#fffdf8; color:#4a3d2b; border:1px solid rgba(181,141,62,.45); cursor:pointer; }
+    .apill.yes { background:#1e1914; color:#f7f1e3; border-color:var(--ac); }
+    .apill.no { background:#e8decb; color:#2c2216; }
+    .stp { display:inline-flex; align-items:center; gap:16px; padding:5px 12px; border-radius:999px; background:#fffdf8; border:1px solid rgba(181,141,62,.45); }
+    .stp button { width:30px; height:30px; border-radius:50%; background:#f2e8d4; color:#211b14; font-size:18px; font-weight:900; display:grid; place-items:center; border:0; cursor:pointer; }
+    .btn-g { background:linear-gradient(125deg,#c69a43,#ecd08d,#b88a34); color:#191208; border:0; border-radius:999px; font-weight:800; cursor:pointer; }
+    .wlist { display:grid; gap:9px; max-height:290px; overflow-y:auto; }
+    .witem { background:rgba(20,16,12,.78); border:1px solid rgba(212,175,98,.25); border-radius:14px; padding:12px 14px; text-align:right; color:#f7f1e3; }
+    .whd { display:flex; justify-content:space-between; font-size:12.5px; margin-bottom:3px; }
+    .wbd { font-size:10px; padding:2px 8px; border-radius:999px; border:1px solid rgba(212,175,98,.4); color:var(--ac2); }
 
-    .col-cd-band { background: rgba(52,35,20,.90); border: 1px solid rgba(212,175,98,.42); border-radius: 18px; padding: 22px 14px; text-align: center; box-shadow: 0 18px 40px rgba(0,0,0,.35); }
-    .col-cd-band h3 { font-family: "Amiri", serif; font-size: 28px; color: #f7ebcf; margin-bottom: 12px; }
-
-    .lace-card {
-      position: relative; background: #fbf6ec; color: #2c2115; border-radius: 18px;
-      padding: 32px 18px 26px; text-align: center;
-      box-shadow: 0 0 0 2px #d8c29a, 0 0 0 7px rgba(251,246,236,.92), 0 0 0 9px rgba(196,158,86,.55), 0 24px 52px rgba(0,0,0,.38);
-    }
-    .lace-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; border-top: 1px solid rgba(182,141,66,.35); padding-top: 12px; margin-top: 12px; font-size: 11.5px; font-weight: 700; color: #4a3a26; }
-    .palace-img { width: 100%; max-height: 220px; object-fit: cover; border-radius: 14px; border: 1px solid rgba(212,175,98,.4); margin-bottom: 12px; }
-
-    /* Shared Lower Sections */
-    .dark-sec-head { text-align: center; margin-bottom: 14px; }
-    .dark-sec-head .title { font-family: "Amiri", serif; font-size: 30px; font-weight: 700; color: var(--accent-b); }
-    .map-pill-btn {
-      display: inline-flex; align-items: center; gap: 7px; padding: 11px 24px; border-radius: 999px;
-      background: linear-gradient(145deg, #27221c, #12100d); color: #f7f1e3;
-      font-size: 13px; font-weight: 800; border: 1px solid rgba(212,175,98,.48);
-      box-shadow: 0 10px 22px rgba(0,0,0,.28);
-    }
-    .rsvp-form { display: grid; gap: 12px; text-align: right; }
-    .rsvp-form label { display: block; font-size: 12px; font-weight: 800; color: #3a2f20; margin-bottom: 4px; }
-    .rsvp-form input, .rsvp-form textarea { width: 100%; padding: 10px 13px; border-radius: 11px; background: #fffdf8; border: 1px solid rgba(181,141,62,.45); color: #211b14; font-size: 13px; outline: none; }
-    .rsvp-choice-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
-    .att-pill { padding: 10px; border-radius: 999px; font-size: 13px; font-weight: 800; background: #fffdf8; color: #4a3d2b; border: 1px solid rgba(181,141,62,.45); }
-    .att-pill.active-yes { background: #1e1914; color: #f7f1e3; border-color: var(--accent); }
-    .att-pill.active-no { background: #e8decb; color: #2c2216; }
-    .stepper { display: inline-flex; align-items: center; gap: 16px; padding: 5px 12px; border-radius: 999px; background: #fffdf8; border: 1px solid rgba(181,141,62,.45); }
-    .stepper button { width: 30px; height: 30px; border-radius: 50%; background: #f2e8d4; color: #211b14; font-size: 18px; font-weight: 900; display: grid; place-items: center; }
-    .stepper strong { font-size: 16px; color: #211b14; min-width: 22px; text-align: center; }
-    .wishes-list { display: grid; gap: 9px; max-height: 290px; overflow-y: auto; }
-    .wish-item { background: rgba(20,16,12,.78); border: 1px solid rgba(212,175,98,.25); border-radius: 14px; padding: 12px 14px; text-align: right; color: #f7f1e3; }
-    .wish-head { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 3px; }
-    .wish-badge { font-size: 10px; padding: 2px 8px; border-radius: 999px; border: 1px solid rgba(212,175,98,.4); color: var(--accent-b); }
-
-    .map-modal { position: fixed; inset: 0; z-index: 200; background: rgba(8,6,5,.82); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 16px; }
-    .map-sheet { width: min(440px,100%); background: #f7f1e3; color: #241c13; border-radius: 22px; overflow: hidden; border: 1.5px solid var(--accent); }
-    .map-sheet-head { padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(181,141,62,.3); }
-    .map-frame-wrap { width: 100%; height: 300px; }
-    .map-frame-wrap iframe { width: 100%; height: 100%; border: 0; }
-    .music-pill { position: fixed; bottom: 16px; left: 16px; z-index: 80; height: 40px; padding: 0 15px; border-radius: 999px; background: rgba(20,17,14,.92); border: 1px solid rgba(212,175,98,.45); color: var(--accent-b); font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 10px 24px rgba(0,0,0,.45); }
-    .music-pill.playing { background: linear-gradient(125deg, #c69a43, #ecd08d); color: #191208; }
-    .reclose-link { font-size: 12px; color: #d8ccb4; text-decoration: underline; margin-top: 2px; }
+    .mmodal { position:fixed; inset:0; z-index:200; background:rgba(8,6,5,.82); backdrop-filter:blur(8px); display:flex; align-items:center; justify-content:center; padding:16px; }
+    .msheet { width:min(440px,100%); background:#f7f1e3; color:#241c13; border-radius:22px; overflow:hidden; border:1.5px solid var(--ac); }
+    .mhd { padding:12px 16px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(181,141,62,.3); }
+    .mwrap { width:100%; height:300px; } .mwrap iframe { width:100%; height:100%; border:0; }
+    .mpill { position:fixed; bottom:16px; left:16px; z-index:80; height:40px; padding:0 15px; border-radius:999px; background:rgba(20,17,14,.92); border:1px solid rgba(212,175,98,.45); color:var(--ac2); font-size:12px; font-weight:800; display:inline-flex; align-items:center; gap:6px; box-shadow:0 10px 24px rgba(0,0,0,.45); cursor:pointer; }
+    .mpill.playing { background:linear-gradient(125deg,#c69a43,#ecd08d); color:#191208; }
+    .reclose { font-size:12px; color:#efe5d0; text-decoration:underline; background:none; border:0; cursor:pointer; }
   </style>
 </head>
 <body class="font-amiri">
   <audio id="bgAudio" loop playsinline preload="auto"></audio>
-  <button type="button" class="music-pill" id="musicBtn" hidden>🎵 <span>تشغيل</span></button>
-  <div class="sparkle-layer" id="sparkleLayer"></div>
+  <button type="button" class="mpill" id="musicBtn" hidden>🎵 <span>تشغيل</span></button>
+  <div class="petals-layer" id="petalsLayer"></div>
 
-  <div class="inv-box" id="loadingBox"><p style="color:var(--accent-b);font-weight:800;">✦ جاري تجهيز الدعوة... ✦</p></div>
+  <div class="inv-box" id="loadingBox"><p style="color:var(--ac2);font-weight:800;">✦ جاري تجهيز الدعوة... ✦</p></div>
   <div class="inv-box" id="missingBox" hidden>
     <h2 style="font-family:'Amiri',serif;font-size:26px;margin-bottom:8px;">عذراً، لم نجد هذه الدعوة</h2>
-    <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">تأكد من صحة الرابط المرسل إليك.</p>
-    <a href="./index.html" class="btn btn-gold">العودة إلى وِصال</a>
+    <p style="font-size:13px;color:#b6aa94;margin-bottom:16px;">تأكد من صحة الرابط المرسل إليك.</p>
+    <a href="./index.html" class="btn-g" style="display:inline-block;padding:10px 22px;text-decoration:none;">العودة إلى وِصال</a>
   </div>
 
-  <!-- ===== STYLE 1: BLACK & GOLD ENVELOPE ===== -->
-  <section class="bg-env-screen" id="bgEnvScreen" hidden>
-    <span class="env-verse-preview" id="bgEnvVerse" hidden></span>
-    <span style="color:var(--accent-b);font-size:13px;font-weight:800;letter-spacing:.4px;" id="bgEnvType">دعوة زفاف</span>
-    <h1 style="font-family:var(--display-font);font-size:clamp(34px,9vw,44px);color:#f7f1e3;line-height:1.35;" id="bgEnvNames"></h1>
-    <div class="luxury-env luxury-env-lg" id="bgEnvBox" role="button" tabindex="0" aria-label="اضغط على الختم لفتح الدعوة">
-      <div class="env-side-left"></div><div class="env-side-right"></div><div class="env-bottom"></div><div class="env-top"></div>
-      <div class="wax-seal-gold"><span id="bgWaxInit">و</span></div>
+  <!-- شاشة الفتح: كولاج عاجي -->
+  <section class="env-screen" id="colEnvScreen" hidden>
+    <div class="wm-init" id="colWmInit">A</div>
+    <div class="sc-couple" id="colEnvNames">Ahmad and Noor</div>
+    <div class="ivory-env" id="colEnvBox" role="button" tabindex="0">
+      <div class="fl-l"></div><div class="fl-r"></div><div class="fl-b"></div><div class="fl-t"></div>
+      <div class="wax-gold"><span id="colWaxInit">أ</span></div>
+      <svg class="lily" viewBox="0 0 110 180" aria-hidden="true">
+        <path d="M52 175 C50 120 58 80 65 40" stroke="#5d7247" stroke-width="3" fill="none"/>
+        <path d="M40 175 C42 135 32 95 26 70" stroke="#6f8458" stroke-width="2.5" fill="none"/>
+        <ellipse cx="64" cy="42" rx="18" ry="26" transform="rotate(-18 64 42)" fill="#fcfaf4" stroke="#e4dcc8"/>
+        <ellipse cx="42" cy="70" rx="16" ry="22" transform="rotate(24 42 70)" fill="#f9f5eb" stroke="#e4dcc8"/>
+        <ellipse cx="68" cy="88" rx="14" ry="20" transform="rotate(-30 68 88)" fill="#fffdf8" stroke="#e4dcc8"/>
+        <circle cx="58" cy="44" r="4" fill="#d9b452"/><circle cx="44" cy="68" r="3.5" fill="#d9b452"/>
+      </svg>
+      <div class="open-cap">انقر هنا للفتح</div>
     </div>
-    <div class="tap-hint-dark">☝️ اضغطوا على الختم لفتح الدعوة</div>
   </section>
 
-  <!-- ===== STYLE 1: OPENED LUXURY CARD ===== -->
-  <main class="bg-flow" id="bgFlow" hidden>
-    <article class="lux-frame reveal">
+  <!-- شاشة الفتح: أسود وذهبي -->
+  <section class="env-screen" id="bgEnvScreen" hidden>
+    <span style="font-family:'Amiri',serif;font-size:14px;color:var(--ac2);max-width:310px;" id="bgEnvVerse" hidden></span>
+    <span style="color:var(--ac2);font-size:13px;font-weight:800;" id="bgEnvType">دعوة زفاف</span>
+    <h1 style="font-family:var(--df);font-size:clamp(34px,9vw,44px);color:#f7f1e3;margin:0 0 8px;" id="bgEnvNames"></h1>
+    <div class="blk-env" id="bgEnvBox" role="button" tabindex="0">
+      <div class="fl-l"></div><div class="fl-r"></div><div class="fl-b"></div><div class="fl-t"></div>
+      <div class="wax-gold"><span id="bgWaxInit">و</span></div>
+    </div>
+    <div class="tap-dark">☝️ اضغطوا على الختم لفتح الدعوة</div>
+  </section>
+
+  <!-- محتوى: أسود وذهبي -->
+  <main class="flow" id="bgFlow" hidden>
+    <article class="lux-frame reveal" id="bgCaptureCard">
       <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
-
-      <div class="card-wax-emblem"><span id="bgCardInit">و</span></div>
-
+      <div class="card-wax"><span id="bgCardInit">و</span></div>
       <div class="verse-block" id="bgVerseBox" hidden>
-        <div class="verse-bismillah" id="bgBismillah" hidden>بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
-        <div class="verse-text" id="bgVerseText"></div>
+        <div class="verse-bis" id="bgBis" hidden>بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+        <div class="verse-txt" id="bgVerseTxt"></div>
+        <small class="verse-ref" id="bgVerseRef" hidden></small>
       </div>
-
       <div class="occ-pill" id="bgOccPill">💍 دعوة زفاف</div>
       <p class="intro-line" id="bgIntro"></p>
-
       <div class="main-name" id="bgN1"></div>
       <div class="name-amp" id="bgAmp" hidden>&amp;</div>
       <div class="main-name" id="bgN2" hidden></div>
       <div class="names-en" id="bgEn" hidden></div>
-
       <div class="orn"><span>✦</span></div>
-
-      <div class="photo-ring" id="bgPhotoWrap" hidden>
-        <img id="bgPhoto" alt="صورة المناسبة">
+      <div class="photo-ring" id="bgPhotoWrap" hidden><img id="bgPhoto" crossorigin="anonymous" alt="صورة"></div>
+      <div class="duo" id="bgDuo" hidden>
+        <div class="dbox" id="bgD1" hidden><small id="bgL1"></small><div id="bgV1"></div></div>
+        <div class="dbox" id="bgD2" hidden><small id="bgL2"></small><div id="bgV2"></div></div>
       </div>
-
-      <div class="details-duo" id="bgDetailsDuo" hidden>
-        <div class="detail-box" id="bgDetailBox1" hidden><small id="bgDetailLbl1"></small><div id="bgDetailVal1"></div></div>
-        <div class="detail-box" id="bgDetailBox2" hidden><small id="bgDetailLbl2"></small><div id="bgDetailVal2"></div></div>
+      <div class="date-box">
+        <div class="date-g" id="bgDate"></div>
+        <div class="date-h" id="bgHijri" hidden></div>
+        <div class="time-m" id="bgTime"></div>
       </div>
-
-      <div class="date-pill-row">
-        <div class="date-main" id="bgDate"></div>
-        <div class="time-main" id="bgTime"></div>
-      </div>
-
-      <p class="closing-msg" id="bgMsg"></p>
+      <p class="closing" id="bgMsg"></p>
       <p class="quote-note" id="bgQuote" hidden></p>
-      <div class="event-note-pill" id="bgNote" hidden></div>
-
-      <div class="countdown-grid" id="bgCdGrid" style="color:#261c11;" hidden></div>
+      <div class="note-pill" id="bgNote" hidden></div>
+      <div class="cd-grid" id="bgCdGrid" style="color:#261c11;" hidden></div>
     </article>
   </main>
 
-  <!-- ===== STYLE 2: IVORY & BRONZE COLLAGE ===== -->
-  <main class="col-flow" id="colFlow" hidden>
+  <!-- محتوى: كولاج عاجي وبرونزي -->
+  <main class="flow" id="colFlow" hidden>
     <section class="reveal" style="text-align:center;">
-      <div class="vinyl-widget" id="vinylBtn" role="button" tabindex="0">
+      <div class="vinyl-w" id="vinylBtn" role="button" tabindex="0">
         <div class="vinyl-disc" id="vinylDisc"></div>
         <div class="vinyl-env"><span>انقر هنا لتشغيل الموسيقى</span></div>
+        <svg class="vinyl-flw" viewBox="0 0 90 100" aria-hidden="true">
+          <path d="M40 96 C44 70 50 50 58 26" stroke="#61754b" stroke-width="2.5" fill="none"/>
+          <ellipse cx="56" cy="28" rx="16" ry="22" transform="rotate(-16 56 28)" fill="#fcfaf4" stroke="#e4dcc8"/>
+          <ellipse cx="30" cy="54" rx="14" ry="18" transform="rotate(24 30 54)" fill="#faf6ec" stroke="#e4dcc8"/>
+          <ellipse cx="58" cy="64" rx="13" ry="18" transform="rotate(-28 58 64)" fill="#fffdf8" stroke="#e4dcc8"/>
+          <circle cx="52" cy="30" r="3.5" fill="#d9b452"/>
+        </svg>
       </div>
     </section>
 
-    <section class="col-collage-row reveal">
-      <div class="col-quote" id="colQuote"></div>
-      <div class="col-arch-initial" id="colInitial">و</div>
+    <section class="cgrid reveal">
+      <div class="cstack">
+        <div class="qcard" id="colQuote"></div>
+        <div class="pstrip" id="colPhotoWrap" hidden>
+          <img id="colPhoto" crossorigin="anonymous" alt="صورة">
+          <span class="rtag" id="colRibbon">A &amp; N</span>
+        </div>
+      </div>
+      <div class="arch-i" id="colInitial">أ</div>
     </section>
 
-    <section class="col-photo-strip reveal" id="colPhotoWrap" hidden>
-      <img id="colPhoto" alt="صورة المناسبة">
+    <section class="cal-arch reveal" id="calSec" hidden>
+      <div class="cal-m" id="calM"></div>
+      <div class="cal-y" id="calY"></div>
+      <div class="cal-g" id="calG"></div>
     </section>
 
-    <section class="cal-arch reveal" id="calSection" hidden>
-      <div class="cal-month" id="calMonthName"></div>
-      <div class="cal-year" id="calYear"></div>
-      <div class="cal-grid" id="calGrid"></div>
-    </section>
-
-    <section class="col-cd-band reveal" id="colCdBand" hidden>
+    <section class="cd-band reveal" id="colCdBand" hidden>
       <h3>الوقت المتبقي</h3>
-      <div class="countdown-grid" id="colCdGrid" style="color:#fff8eb;"></div>
+      <div class="cd-grid" id="colCdGrid" style="color:#fff8eb;"></div>
     </section>
 
-    <section class="lace-card reveal">
+    <section class="lace-card reveal" id="colCaptureCard">
       <div class="verse-block" id="colVerseBox" hidden style="margin-bottom:12px;">
-        <div class="verse-bismillah" id="colBismillah" hidden>بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
-        <div class="verse-text" id="colVerseText"></div>
+        <div class="verse-bis" id="colBis" hidden>بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+        <div class="verse-txt" id="colVerseTxt"></div>
+        <small class="verse-ref" id="colVerseRef" hidden></small>
       </div>
-      <div class="occ-pill" id="colOccPill">✦ دعوة خاصة</div>
+      <div class="occ-pill" id="colOccPill">💍 دعوة زفاف</div>
       <p class="intro-line" id="colIntro"></p>
-
-      <div class="details-duo" id="colDetailsDuo" hidden>
-        <div class="detail-box" id="colDetailBox1" hidden><small id="colDetailLbl1"></small><div id="colDetailVal1"></div></div>
-        <div class="detail-box" id="colDetailBox2" hidden><small id="colDetailLbl2"></small><div id="colDetailVal2"></div></div>
+      <div class="duo" id="colDuo" hidden>
+        <div class="dbox" id="colD1" hidden><small id="colL1"></small><div id="colV1"></div></div>
+        <div class="dbox" id="colD2" hidden><small id="colL2"></small><div id="colV2"></div></div>
       </div>
-
-      <div class="main-name" id="colNames" style="color:#654720;margin:6px 0 6px;"></div>
+      <div class="main-name" id="colNames" style="color:#5e421e;margin:6px 0 4px;"></div>
       <div class="names-en" id="colEn" hidden></div>
+      <div class="date-h" id="colHijri" style="margin:6px 0 2px;" hidden></div>
       <div class="orn"><span>✦</span></div>
-
-      <div class="lace-meta">
+      <div class="lmeta">
         <div><div>📍</div><span id="colPlace"></span></div>
-        <div><div>📅</div><span id="colDateMeta"></span></div>
-        <div><div>🕗</div><span id="colTimeMeta"></span></div>
+        <div><div>📅</div><span id="colDateM"></span></div>
+        <div><div>🕗</div><span id="colTimeM"></span></div>
       </div>
-
-      <p class="closing-msg" id="colMsg" style="font-size:18px;margin-top:12px;"></p>
-      <div class="event-note-pill" id="colNote" hidden></div>
+      <p class="closing" id="colMsg" style="font-size:18px;margin-top:12px;"></p>
+      <div class="note-pill" id="colNote" hidden></div>
     </section>
   </main>
 
-  <!-- ===== SHARED LOWER SECTIONS ===== -->
-  <section class="shared-wrap" id="sharedSections" hidden>
+  <!-- الأقسام المشتركة -->
+  <section class="flow shared" id="sharedSec" hidden>
+    <div class="card-tools reveal">
+      <button type="button" class="tool-chip" id="btnSavePng">📥 حفظ بطاقة الدعوة كصورة PNG</button>
+      <button type="button" class="tool-chip" id="btnPetals">🌸 إيقاف الورود</button>
+    </div>
+
     <div class="reveal">
-      <div class="dark-sec-head"><div class="title" id="venueHeadTitle">مكان الحفل</div><div class="orn"><span>✦</span></div></div>
+      <div class="sec-hd"><div class="t" id="venueHead">مكان الحفل</div><div class="orn"><span>✦</span></div></div>
       <div class="lux-frame" style="padding:26px 20px;">
         <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
-        <img id="venueImg" class="palace-img" alt="مكان الحفل" hidden>
+        <img id="venueImg" class="vimg" alt="مكان الحفل" hidden>
         <div id="venueName" style="font-family:'Amiri',serif;font-size:25px;font-weight:700;"></div>
         <div id="venueAddr" style="font-size:13px;color:#6a5a42;" hidden></div>
         <div id="venueWhen" style="font-size:12.5px;font-weight:700;margin:6px 0 16px;"></div>
-        <button type="button" class="map-pill-btn" id="openMapBtn">📍 انقر للانتقال إلى الموقع</button>
+        <button type="button" class="map-btn" id="openMapBtn">📍 انقر للانتقال إلى الموقع</button>
       </div>
     </div>
 
     <div class="reveal">
-      <div class="dark-sec-head"><div class="title">تأكيد الحضور</div><div class="orn"><span>✦</span></div></div>
+      <div class="sec-hd"><div class="t">تأكيد الحضور</div><div class="orn"><span>✦</span></div></div>
       <div class="lux-frame" style="padding:26px 20px;">
         <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
         <div style="font-size:11.5px;color:#8c7a5c;font-weight:700;">بطاقة الحضور المختومة</div>
-        <div id="rsvpCouple" style="font-family:var(--display-font);font-size:26px;font-weight:700;margin-bottom:14px;"></div>
-        <form class="rsvp-form" id="rsvpForm">
-          <div><label for="guestName">الاسم</label><input type="text" id="guestName" placeholder="اسمكم الكريم" required></div>
-          <div class="rsvp-choice-row">
-            <button type="button" class="att-pill active-yes" id="btnYes">سأحضر</button>
-            <button type="button" class="att-pill" id="btnNo">أعتذر</button>
+        <div id="rsvpCouple" style="font-family:var(--df);font-size:26px;font-weight:700;margin-bottom:14px;"></div>
+        <form class="rform" id="rsvpForm">
+          <div><label for="gName">الاسم</label><input type="text" id="gName" placeholder="اسمكم الكريم" required></div>
+          <div class="rrow">
+            <button type="button" class="apill yes" id="btnYes">سأحضر</button>
+            <button type="button" class="apill" id="btnNo">أعتذر</button>
           </div>
           <div style="text-align:center;" id="compWrap">
             <label>عدد المرافقين</label>
-            <div class="stepper"><button type="button" id="stMin">−</button><strong id="compNum">1</strong><button type="button" id="stPls">+</button></div>
+            <div class="stp"><button type="button" id="stMin">−</button><strong id="compNum">1</strong><button type="button" id="stPls">+</button></div>
           </div>
-          <div><label id="wishLabel" for="guestWish">مباركة (اختياري)</label><textarea id="guestWish" rows="2" placeholder="ألف مبروك..."></textarea></div>
-          <button type="submit" class="btn btn-gold" id="rsvpBtn" style="width:100%;padding:12px;">إرسال تأكيد الحضور ✦</button>
+          <div><label id="wishLbl" for="gWish">مباركة (اختياري)</label><textarea id="gWish" rows="2" placeholder="ألف مبروك..."></textarea></div>
+          <button type="submit" class="btn-g" id="rsvpBtn" style="width:100%;padding:12px;">إرسال تأكيد الحضور ✦</button>
           <div id="rsvpFb" style="text-align:center;font-size:13px;font-weight:800;color:#8c6419;"></div>
         </form>
       </div>
     </div>
 
     <div class="reveal" id="wishesSec" hidden>
-      <div class="dark-sec-head"><div class="title" style="font-size:25px;">أجمل المباركات والتهاني</div><small id="wishesCnt" style="color:#efe5d0;opacity:.85;"></small></div>
-      <div class="wishes-list" id="wishesList"></div>
+      <div class="sec-hd"><div class="t" style="font-size:25px;">أجمل المباركات والتهاني</div><small id="wishesCnt" style="color:#efe5d0;opacity:.85;"></small></div>
+      <div class="wlist" id="wishesList"></div>
     </div>
 
     <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;">
-      <button type="button" class="reclose-link" id="recloseBtn" hidden>إعادة إغلاق الظرف</button>
-      <a href="./index.html" style="font-size:11.5px;color:#efe5d0;padding:7px 15px;border-radius:999px;border:1px solid rgba(212,175,98,.4);background:rgba(16,13,10,.45);">✦ صُمّمت عبر منصة وِصال | WESAL</a>
+      <button type="button" class="reclose" id="recloseBtn" hidden>إعادة إغلاق الظرف</button>
+      <a href="./index.html" style="font-size:11.5px;color:#efe5d0;padding:7px 15px;border-radius:999px;border:1px solid rgba(212,175,98,.4);background:rgba(16,13,10,.45);text-decoration:none;">✦ صُمّمت عبر منصة وِصال | WESAL</a>
     </div>
   </section>
 
-  <div class="map-modal" id="mapModal" hidden>
-    <div class="map-sheet">
-      <div class="map-sheet-head"><strong id="mapTitle" style="font-family:'Amiri',serif;font-size:19px;">مكان الحفل</strong><button type="button" id="closeMapBtn" style="width:32px;height:32px;border-radius:50%;background:#ece3d1;color:#211b14;font-weight:900;">×</button></div>
-      <div class="map-frame-wrap"><iframe id="mapIframe" loading="lazy"></iframe></div>
-      <div style="padding:10px;text-align:center;"><a href="#" target="_blank" rel="noopener" id="extMapLink" class="btn btn-dark" style="padding:8px 18px;font-size:12px;">فتح في خرائط جوجل ↗</a></div>
+  <div class="mmodal" id="mapModal" hidden>
+    <div class="msheet">
+      <div class="mhd"><strong id="mapTitle" style="font-family:'Amiri',serif;font-size:19px;">مكان الحفل</strong><button type="button" id="closeMapBtn" style="width:32px;height:32px;border-radius:50%;background:#ece3d1;color:#211b14;font-weight:900;border:0;cursor:pointer;">×</button></div>
+      <div class="mwrap"><iframe id="mapIframe" loading="lazy"></iframe></div>
+      <div style="padding:10px;text-align:center;"><a href="#" target="_blank" rel="noopener" id="extMapLink" style="display:inline-block;padding:8px 18px;font-size:12px;border-radius:999px;background:#1e1914;color:#ecd08d;text-decoration:none;font-weight:800;">فتح في خرائط جوجل ↗</a></div>
     </div>
   </div>
 
@@ -617,165 +429,139 @@
     const FB = { SUPABASE_URL: "https://blsgalyxhucdzarombdj.supabase.co", SUPABASE_KEY: "sb_publishable_j3cpqFjcuWCFbpFd0oeKOQ_EWeAAd8Q" };
     const CFG = (typeof WESAL_CONFIG !== "undefined" && WESAL_CONFIG) ? WESAL_CONFIG : FB;
     const db = (typeof sb !== "undefined" && sb) ? sb : (window.supabase ? window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_KEY) : null);
+    const $ = id => document.getElementById(id);
 
-    // Occasion smart presets (icons, default verses, greetings, labels)
-    const OCC_META = {
-      "دعوة زفاف": {
-        icon: "💍", label1: "أهل العريس", label2: "أهل العروس",
-        intro: "يتشرفان بدعوتكم لحضور حفل زفاف نجليهما",
-        verse: "﴿وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُمْ مِنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً﴾",
-        bismillah: true,
-        quote: "إنّ الله قد خلق لكلّ روح روحاً، تجلوها وتدنيها كما يشاء وتُتمّ بها بهجتها.",
-        closing: "بحضوركم تكتمل فرحتنا",
-        venueHead: "مكان الحفل",
-        wishLabel: "مباركة للعروسين (اختياري)",
-        wishPH: "ألف مبروك وبارك الله لكما..."
-      },
-      "دعوة خطوبة": {
-        icon: "💐", label1: "أهل الخطيب", label2: "أهل الخطيبة",
-        intro: "يتشرفان بدعوتكم لمشاركتهما فرحة خطوبة نجليهما",
-        verse: "بَارَكَ اللَّهُ لَهُمَا وَبَارَكَ عَلَيْهِمَا وَجَمَعَ بَيْنَهُمَا فِي خَيْرٍ",
-        bismillah: true,
-        quote: "بداية حكاية جميلة نكتب سطرها الأول بوجود أغلى الأحباب.",
-        closing: "تكتمل فرحتنا بحضوركم",
-        venueHead: "مكان الحفل",
-        wishLabel: "مباركة للخطيبين (اختياري)",
-        wishPH: "ألف مبروك الخطوبة..."
-      },
-      "حفل تخرج": {
-        icon: "🎓", label1: "التخصص / الدرجة", label2: "الجامعة / الدفعة",
-        intro: "بعد سنوات من الجدّ والطموح، يسعدني دعوتكم لمشاركتي فرحة التخرج",
-        verse: "﴿يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ﴾",
-        bismillah: true,
-        quote: "تُطوى صفحات التعب، وتُفتح أبواب الحلم والأمل ببداية رحلة جديدة.",
-        closing: "وجودكم يُضاعف فرحة الإنجاز",
-        venueHead: "موقع حفل التخرج",
-        wishLabel: "تهنئة للخريج / الخريجة (اختياري)",
-        wishPH: "ألف مبروك التخرج ومنها للأعلى..."
-      },
-      "عيد ميلاد": {
-        icon: "🎂", label1: "العمر / السنة", label2: "ثيم الحفل / الدعوة من",
-        intro: "انضموا إلينا لنحتفل معاً بعيد ميلاد",
-        verse: "بِسْمِ اللَّهِ، مَا شَاءَ اللَّهُ، لَا قُوَّةَ إِلَّا بِاللَّهِ",
-        bismillah: false,
-        quote: "سنة جديدة تشرق بالضحك والأمنيات الجميلة في صحبة من نحب.",
-        closing: "كل عام وأنت بألف خير — ننتظركم!",
-        venueHead: "مكان الحفلة",
-        wishLabel: "كلمة معايدة وتهنئة (اختياري)",
-        wishPH: "كل عام وأنت بخير وعقبال المية..."
-      },
-      "مناسبة عائلية": {
-        icon: "✨", label1: "الداعي / المستضيف", label2: "نوع التجمّع",
-        intro: "تتشرف العائلة بدعوتكم لحضور هذه الأمسية المباركة",
-        verse: "﴿ادْخُلُوهَا بِسَلَامٍ آمِنِينَ﴾",
-        bismillah: true,
-        quote: "تجمعنا المحبة والود في لحظات دافئة تبقى في الذاكرة.",
-        closing: "أهلاً وسهلاً بالأحباب",
-        venueHead: "مكان التجمّع",
-        wishLabel: "كلمة طيبة لأهل المناسبة (اختياري)",
-        wishPH: "دامت دياركم عامرة بالأفراح..."
-      },
-      "دعوة خاصة": {
-        icon: "✦", label1: "الجهة الداعية", label2: "تفاصيل إضافية",
-        intro: "بكل الحب والتقدير ندعوكم لحضور",
-        verse: "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ",
-        bismillah: false,
-        quote: "يسعدنا أن تشاركونا هذه اللحظة المميزة.",
-        closing: "ننتظر تشريفكم بكل شوق",
-        venueHead: "موقع المناسبة",
-        wishLabel: "رسالة أو تهنئة (اختياري)",
-        wishPH: "بالتوفيق والسرور..."
-      }
+    const OCC = {
+      "دعوة زفاف": { ic:"💍", l1:"أهل العريس", l2:"أهل العروس", intro:"يتشرفان بدعوتكم لحضور حفل زفاف نجليهما", v:"﴿وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُمْ مِنْ أَنفُسِكُمْ أَزْوَاجًا لِتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَوَدَّةً وَرَحْمَةً﴾", bis:true, cal:"rings", q:"تجمع القلوبَ المودّةُ في أجمل الليالي، وتُزهر الفرحةُ بلقاء الأحبّة.", msg:"بحضوركم تكتمل فرحتنا", vh:"مكان الحفل", wl:"مباركة للعروسين (اختياري)", wp:"ألف مبروك وبارك الله لكما..." },
+      "دعوة خطوبة": { ic:"💐", l1:"أهل الخطيب", l2:"أهل الخطيبة", intro:"يتشرفان بدعوتكم لمشاركتهما فرحة خطوبة نجليهما", v:"﴿رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ﴾", bis:true, cal:"rings", q:"بداية حكاية جميلة نكتب سطرها الأول بوجود أغلى الأحباب.", msg:"تكتمل فرحتنا بحضوركم", vh:"مكان الحفل", wl:"مباركة للخطيبين (اختياري)", wp:"ألف مبروك الخطوبة..." },
+      "حفل تخرج": { ic:"🎓", l1:"التخصص / الدرجة", l2:"الجامعة / الدفعة", intro:"بعد سنوات من الجدّ والطموح، يسعدني دعوتكم لمشاركتي فرحة التخرج", v:"﴿يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ﴾", bis:true, cal:"star", q:"تُطوى صفحات التعب، وتُفتح أبواب الحلم والأمل ببداية رحلة جديدة.", msg:"وجودكم يُضاعف فرحة الإنجاز", vh:"موقع حفل التخرج", wl:"تهنئة للخريج (اختياري)", wp:"ألف مبروك التخرج ومنها للأعلى..." },
+      "عيد ميلاد": { ic:"🎂", l1:"العمر / السنة", l2:"ثيم الحفل / الداعي", intro:"انضموا إلينا لنحتفل معاً بعيد ميلاد", v:"﴿مَا شَاءَ اللَّهُ لَا قُوَّةَ إِلَّا بِاللَّهِ﴾", bis:false, cal:"star", q:"سنة جديدة تشرق بالضحك والأمنيات الجميلة مع من نحب.", msg:"كل عام وأنت بألف خير — ننتظركم!", vh:"مكان الحفلة", wl:"كلمة معايدة (اختياري)", wp:"كل عام وأنت بخير..." },
+      "مولود جديد": { ic:"👶", l1:"الوالدان / العائلة", l2:"التفاصيل", intro:"بكل فرح وسرور نشارككم قدوم مولودنا الجديد", v:"﴿الْمَالُ وَالْبَنُونَ زِينَةُ الْحَيَاةِ الدُّنْيَا﴾", bis:true, cal:"star", q:"أشرقت دنيانا بنعمة صغيرة تملأ القلب بهجة وأملاً.", msg:"أنبته الله نباتاً حسناً — حيّاكم الله", vh:"مكان الاستقبال", wl:"تهنئة بالمولود (اختياري)", wp:"جعله الله من مواليد السعادة..." },
+      "منزل جديد": { ic:"🏡", l1:"أصحاب المنزل", l2:"الضيافة", intro:"يسعدنا تشريفكم لمشاركتنا فرحة الانتقال إلى منزلنا الجديد", v:"﴿رَبِّ أَنزِلْنِي مُنزَلًا مُبَارَكًا وَأَنتَ خَيْرُ الْمُنزِلِينَ﴾", bis:true, cal:"star", q:"تزداد البيوت دفئاً وجمالاً بزيارة الأحبة.", msg:"أهلاً وسهلاً بكم في بيتنا الجديد", vh:"موقع المنزل", wl:"تهنئة بالمنزل الجديد (اختياري)", wp:"جعله الله منزلاً مباركاً..." },
+      "مناسبة عائلية": { ic:"✨", l1:"الداعي / المستضيف", l2:"نوع التجمّع", intro:"تتشرف العائلة بدعوتكم لحضور هذه الأمسية المباركة", v:"﴿قُلْ بِفَضْلِ اللَّهِ وَبِرَحْمَتِهِ فَبِذَلِكَ فَلْيَفْرَحُوا﴾", bis:true, cal:"star", q:"تجمعنا المحبة والود في لحظات دافئة تبقى في الذاكرة.", msg:"أهلاً وسهلاً بالأحباب", vh:"مكان التجمّع", wl:"كلمة طيبة (اختياري)", wp:"دامت دياركم عامرة بالأفراح..." },
+      "دعوة خاصة": { ic:"✦", l1:"الجهة الداعية", l2:"تفاصيل إضافية", intro:"بكل الحب والتقدير ندعوكم لحضور", v:"﴿وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ عَلَيْهِ تَوَكَّلْتُ وَإِلَيْهِ أُنِيبُ﴾", bis:true, cal:"star", q:"يسعدنا أن تشاركونا هذه اللحظة المميزة.", msg:"ننتظر تشريفكم بكل شوق", vh:"موقع المناسبة", wl:"رسالة أو تهنئة (اختياري)", wp:"بالتوفيق والسرور..." }
     };
 
-    let activeSlug = null, activeInv = null, attending = true, comps = 1, cdTimer = null;
+    const REFS = [
+      ["ومن آياته أن خلق لكم من أنفسكم أزواجا لتسكنوا إليها وجعل بينكم مودة ورحمة","سورة الروم · آية 21"],
+      ["ربنا هب لنا من أزواجنا وذرياتنا قرة أعين","سورة الفرقان · آية 74"],
+      ["وألف بين قلوبهم","سورة الأنفال · آية 63"],
+      ["يرفع الله الذين آمنوا منكم والذين أوتوا العلم درجات","سورة المجادلة · آية 11"],
+      ["وقل رب زدني علما","سورة طه · آية 114"],
+      ["وما توفيقي إلا بالله عليه توكلت وإليه أنيب","سورة هود · آية 88"],
+      ["وآخر دعواهم أن الحمد لله رب العالمين","سورة يونس · آية 10"],
+      ["ما شاء الله لا قوة إلا بالله","سورة الكهف · آية 39"],
+      ["رب أوزعني أن أشكر نعمتك التي أنعمت علي وعلى والدي","سورة النمل · آية 19 / الأحقاف · آية 15"],
+      ["المال والبنون زينة الحياة الدنيا","سورة الكهف · آية 46"],
+      ["رب هب لي من لدنك ذرية طيبة إنك سميع الدعاء","سورة آل عمران · آية 38"],
+      ["رب أنزلني منزلا مباركا وأنت خير المنزلين","سورة المؤمنون · آية 29"],
+      ["ادخلوها بسلام آمنين","سورة الحجر · آية 46"],
+      ["قل بفضل الله وبرحمته فبذلك فليفرحوا","سورة يونس · آية 58"]
+    ];
+
+    let activeSlug = null, activeInv = null, attending = true, comps = 1, cdTimer = null, petalsOn = true;
     const esc = s => String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
-    const fmtDate = d => { if (!d) return ""; const o = new Date(d + "T00:00:00"); return isNaN(o) ? d : o.toLocaleDateString("ar-EG", { weekday: "long", day: "numeric", month: "long", year: "numeric" }); };
-    const fmtTime = t => { if (!t) return ""; const [hR, m = "00"] = t.split(":"); const h = parseInt(hR, 10); return isNaN(h) ? t : `${h % 12 || 12}:${m} ${h >= 12 ? "مساءً" : "صباحاً"}`; };
-    const splitNames = s => {
-      s = String(s || "").trim();
-      if (s.includes("&")) return s.split("&").map(x => x.trim()).filter(Boolean);
-      const i = s.indexOf(" و");
-      return i > 0 ? [s.slice(0, i).trim(), s.slice(i + 2).trim()] : [s];
+    const stripT = s => String(s || "").replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED﴿﴾]/g, "").replace(/\s+/g, " ").trim();
+    const fmtDate = d => { if (!d) return ""; const o = new Date(d + "T00:00:00"); return isNaN(o) ? d : o.toLocaleDateString("ar-EG", { weekday:"long", day:"numeric", month:"long", year:"numeric" }); };
+    const fmtHijri = d => {
+      if (!d) return "";
+      const o = new Date(d + "T00:00:00"); if (isNaN(o)) return "";
+      for (const loc of ["ar-SA-u-ca-islamic-umalqura", "ar-SA-u-ca-islamic"]) {
+        try { const txt = new Intl.DateTimeFormat(loc, { day:"numeric", month:"long", year:"numeric" }).format(o); if (txt) return txt.includes("هـ") ? txt : `${txt} هـ`; } catch {}
+      }
+      return "";
     };
-    const formatEnHtml = s => esc(String(s || "").replace(/\s*&\s*/g, " & ").trim()).replace(" &amp; ", ` <span class="en-amp">&amp;</span> `);
+    const fmtTime = t => { if (!t) return ""; const [hR, m = "00"] = t.split(":"); const h = parseInt(hR, 10); return isNaN(h) ? t : `${h % 12 || 12}:${m} ${h >= 12 ? "مساءً" : "صباحاً"}`; };
+    const splitN = s => { s = String(s || "").trim(); if (s.includes("&")) return s.split("&").map(x => x.trim()).filter(Boolean); const i = s.indexOf(" و"); return i > 0 ? [s.slice(0, i).trim(), s.slice(i + 2).trim()] : [s]; };
+    const fmtEn = s => esc(String(s || "").replace(/\s*&\s*/g, " & ").trim()).replace(" &amp; ", ` <span class="en-amp">&amp;</span> `);
 
     const revObs = new IntersectionObserver(en => en.forEach(x => { if (x.isIntersecting) x.target.classList.add("in"); }), { threshold: 0.08 });
-    const observeAll = () => {
-      document.querySelectorAll(".reveal").forEach(el => {
-        revObs.observe(el);
-        const r = el.getBoundingClientRect();
-        if (r.top < window.innerHeight + 60) el.classList.add("in");
-      });
+    const observeAll = () => document.querySelectorAll(".reveal").forEach(el => { revObs.observe(el); if (el.getBoundingClientRect().top < innerHeight + 50) el.classList.add("in"); });
+
+    // الورود المتساقطة
+    function startPetals() {
+      const ly = $("petalsLayer"); ly.innerHTML = "";
+      if (!petalsOn) return;
+      for (let i = 0; i < 16; i++) {
+        const p = document.createElement("span");
+        p.className = "petal" + (i % 3 === 0 ? " gold" : "");
+        p.style.left = (Math.random() * 96 + 2) + "%";
+        p.style.animationDuration = (7 + Math.random() * 6) + "s";
+        p.style.animationDelay = (-Math.random() * 9) + "s";
+        p.style.setProperty("--dx", (Math.random() * 80 - 40).toFixed(0) + "px");
+        ly.appendChild(p);
+      }
+    }
+    $("btnPetals").onclick = () => {
+      petalsOn = !petalsOn;
+      $("btnPetals").textContent = petalsOn ? "🌸 إيقاف الورود" : "🌸 تشغيل الورود";
+      startPetals();
     };
 
-    // Music Engine
-    const bgAudio = document.getElementById("bgAudio"), mBtn = document.getElementById("musicBtn"), vDisc = document.getElementById("vinylDisc");
+    // حفظ البطاقة كصورة PNG
+    $("btnSavePng").onclick = async () => {
+      if (typeof window.html2canvas !== "function") return alert("جاري تحميل أداة الحفظ، حاول بعد ثانيتين.");
+      const target = (activeInv && activeInv.design_style === "ivory-collage") ? $("colCaptureCard") : $("bgCaptureCard");
+      const btn = $("btnSavePng");
+      btn.disabled = true; btn.textContent = "⏳ جاري تجهيز الصورة...";
+      try {
+        const canvas = await window.html2canvas(target, { scale: 2, useCORS: true, backgroundColor: null });
+        const link = document.createElement("a");
+        link.download = `wesal-${activeSlug || "invite"}.png`;
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+      } catch {
+        alert("تعذر حفظ الصورة تلقائياً في هذا المتصفح، يمكنك أخذ لقطة شاشة.");
+      }
+      btn.disabled = false; btn.textContent = "📥 حفظ بطاقة الدعوة كصورة PNG";
+    };
+
+    // مشغّل الموسيقى
+    const bgAudio = $("bgAudio"), mBtn = $("musicBtn"), vDisc = $("vinylDisc");
     let mMode = "soft-piano", mPlaying = false, pCtx = null, pTimer = null, pIdx = 0;
     const notes = [261.63,329.63,392,493.88,523.25,493.88,392,329.63,220,261.63,329.63,392,440,392,329.63,261.63];
-    const playN = f => {
-      if (!pCtx || !mPlaying) return;
-      const t = pCtx.currentTime, o = pCtx.createOscillator(), g = pCtx.createGain();
-      o.frequency.value = f; g.gain.setValueAtTime(.0001, t);
-      g.gain.exponentialRampToValueAtTime(.07, t + .04);
-      g.gain.exponentialRampToValueAtTime(.0001, t + 2);
-      o.connect(g); g.connect(pCtx.destination); o.start(t); o.stop(t + 2.1);
-    };
-    function syncM() {
-      if (mMode === "none") { mBtn.hidden = true; return; }
-      mBtn.hidden = false; mBtn.classList.toggle("playing", mPlaying);
-      mBtn.innerHTML = mPlaying ? "🎵 <span>إيقاف</span>" : "🔇 <span>تشغيل</span>";
-      if (vDisc) vDisc.classList.toggle("spin", mPlaying);
-    }
+    const playN = f => { if (!pCtx || !mPlaying) return; const t = pCtx.currentTime, o = pCtx.createOscillator(), g = pCtx.createGain(); o.frequency.value = f; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.07, t + .04); g.gain.exponentialRampToValueAtTime(.0001, t + 2); o.connect(g); g.connect(pCtx.destination); o.start(t); o.stop(t + 2.1); };
+    function syncM() { if (mMode === "none") { mBtn.hidden = true; return; } mBtn.hidden = false; mBtn.classList.toggle("playing", mPlaying); mBtn.innerHTML = mPlaying ? "🎵 <span>إيقاف</span>" : "🔇 <span>تشغيل</span>"; if (vDisc) vDisc.classList.toggle("spin", mPlaying); }
     function startM() {
-      if (mMode === "none" || mPlaying) return;
-      mPlaying = true; syncM();
+      if (mMode === "none" || mPlaying) return; mPlaying = true; syncM();
       if (mMode === "mp3" && bgAudio.src) { bgAudio.volume = .72; bgAudio.play().catch(() => { mPlaying = false; syncM(); }); return; }
-      try {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (!pCtx) pCtx = new AC();
-        if (pCtx.state === "suspended") pCtx.resume();
-        playN(notes[pIdx++ % notes.length]);
-        pTimer = setInterval(() => playN(notes[pIdx++ % notes.length]), 640);
-      } catch { mPlaying = false; syncM(); }
+      try { const AC = window.AudioContext || window.webkitAudioContext; if (!pCtx) pCtx = new AC(); if (pCtx.state === "suspended") pCtx.resume(); playN(notes[pIdx++ % notes.length]); pTimer = setInterval(() => playN(notes[pIdx++ % notes.length]), 640); } catch { mPlaying = false; syncM(); }
     }
     function stopM() { mPlaying = false; if (pTimer) { clearInterval(pTimer); pTimer = null; } try { bgAudio.pause(); } catch {} syncM(); }
     mBtn.onclick = () => mPlaying ? stopM() : startM();
-    document.getElementById("vinylBtn").onclick = () => mPlaying ? stopM() : startM();
+    $("vinylBtn").onclick = () => mPlaying ? stopM() : startM();
 
-    function applyVerseBlock(boxId, bisId, txtId, rawVerse, showBis) {
-      const box = document.getElementById(boxId), bis = document.getElementById(bisId), txt = document.getElementById(txtId);
-      const v = String(rawVerse || "").trim();
-      if (!v || v === "none" || v === "بدون") { box.hidden = true; return; }
-      box.hidden = false;
-      const alreadyHasBis = v.includes("بِسْمِ") || v.includes("بسم الله");
-      bis.hidden = !showBis || alreadyHasBis;
-      txt.innerHTML = esc(v).replace(/\n/g, "<br>");
+    function setVerse(boxId, bisId, txtId, refId, rawV, showBis, refTxt) {
+      const v = String(rawV || "").trim();
+      if (!v || v === "none" || v === "بدون") { $(boxId).hidden = true; return; }
+      $(boxId).hidden = false;
+      $(bisId).hidden = !showBis || v.includes("بِسْمِ") || v.includes("بسم الله");
+      $(txtId).innerHTML = esc(v).replace(/\n/g, "<br>");
+      const showRef = Boolean(refTxt && v.includes("﴿"));
+      $(refId).hidden = !showRef; if (showRef) $(refId).textContent = refTxt;
     }
 
-    function applyDetailsDuo(duoId, b1, l1, v1, b2, l2, v2, val1, val2, lbl1, lbl2) {
-      const duo = document.getElementById(duoId);
+    function setDuo(duoId, d1, l1, v1, d2, l2, v2, val1, val2, lbl1, lbl2) {
       const t1 = String(val1 || "").trim(), t2 = String(val2 || "").trim();
-      if (!t1 && !t2) { duo.hidden = true; return; }
-      duo.hidden = false;
-      duo.classList.toggle("single", !(t1 && t2));
-      document.getElementById(b1).hidden = !t1;
-      document.getElementById(b2).hidden = !t2;
-      if (t1) { document.getElementById(l1).textContent = lbl1; document.getElementById(v1).innerHTML = esc(t1).replace(/\n/g, "<br>"); }
-      if (t2) { document.getElementById(l2).textContent = lbl2; document.getElementById(v2).innerHTML = esc(t2).replace(/\n/g, "<br>"); }
+      if (!t1 && !t2) { $(duoId).hidden = true; return; }
+      $(duoId).hidden = false; $(duoId).classList.toggle("single", !(t1 && t2));
+      $(d1).hidden = !t1; $(d2).hidden = !t2;
+      if (t1) { $(l1).textContent = lbl1; $(v1).innerHTML = esc(t1).replace(/\n/g, "<br>"); }
+      if (t2) { $(l2).textContent = lbl2; $(v2).innerHTML = esc(t2).replace(/\n/g, "<br>"); }
     }
 
-    function buildCal(dateStr) {
+    function buildCal(dateStr, style) {
       if (!dateStr) return; const d = new Date(dateStr + "T00:00:00"); if (isNaN(d)) return;
       const y = d.getFullYear(), mo = d.getMonth(), td = d.getDate();
-      document.getElementById("calMonthName").textContent = d.toLocaleString("en-US", { month: "long" });
-      document.getElementById("calYear").textContent = y;
+      $("calM").textContent = d.toLocaleString("en-US", { month:"long" }); $("calY").textContent = y;
       const dim = new Date(y, mo + 1, 0).getDate(), off = (new Date(y, mo, 1).getDay() + 1) % 7;
-      const rings = `<svg class="rings-svg" viewBox="0 0 60 38"><circle cx="24" cy="19" r="11" fill="none" stroke="#d4af37" stroke-width="3.2"/><circle cx="36" cy="19" r="11" fill="none" stroke="#f0d068" stroke-width="3.2"/><circle cx="36" cy="19" r="11" fill="none" stroke="#9e7419" stroke-width=".9"/></svg>`;
-      let h = ["السبت","الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"].map(x => `<div class="cal-head">${x}</div>`).join("");
+      const mk = style === "rings"
+        ? `<svg class="rsvg" viewBox="0 0 60 38"><circle cx="24" cy="19" r="11" fill="none" stroke="#d4af37" stroke-width="3.2"/><circle cx="36" cy="19" r="11" fill="none" stroke="#f0d068" stroke-width="3.2"/></svg>`
+        : `<svg class="rsvg" viewBox="0 0 60 38"><circle cx="30" cy="19" r="14" fill="rgba(212,175,55,.22)" stroke="#d4af37" stroke-width="2.6"/></svg>`;
+      let h = ["السبت","الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"].map(x => `<div class="cal-h">${x}</div>`).join("");
       for (let i = 0; i < off; i++) h += "<div></div>";
-      for (let day = 1; day <= dim; day++) h += day === td ? `<div class="cal-day wedding">${rings}<span style="position:relative;z-index:2;">${day}</span></div>` : `<div class="cal-day">${day}</div>`;
-      document.getElementById("calGrid").innerHTML = h; document.getElementById("calSection").hidden = false;
+      for (let day = 1; day <= dim; day++) h += day === td ? `<div class="cal-d w">${mk}<span style="position:relative;z-index:2;">${day}</span></div>` : `<div class="cal-d">${day}</div>`;
+      $("calG").innerHTML = h; $("calSec").hidden = false;
     }
 
     function startCd(dateStr, timeStr, gEl, wEl) {
@@ -785,207 +571,142 @@
         if (isNaN(diff) || diff <= 0) { if (wEl) wEl.hidden = true; gEl.hidden = true; return; }
         if (wEl) wEl.hidden = false; gEl.hidden = false;
         const s = Math.floor(diff / 1000);
-        gEl.innerHTML = [[Math.floor(s/86400),"يوم"],[Math.floor((s%86400)/3600),"ساعة"],[Math.floor((s%3600)/60),"دقيقة"],[s%60,"ثانية"]]
-          .map(([v,l]) => `<div class="cd-cell"><strong>${String(v).padStart(2,"0")}</strong><span>${l}</span></div>`).join("");
+        gEl.innerHTML = [[Math.floor(s/86400),"يوم"],[Math.floor((s%86400)/3600),"ساعة"],[Math.floor((s%3600)/60),"دقيقة"],[s%60,"ثانية"]].map(([v,l]) => `<div class="cd-cell"><strong>${String(v).padStart(2,"0")}</strong><span>${l}</span></div>`).join("");
       };
       if (cdTimer) clearInterval(cdTimer); tick(); cdTimer = setInterval(tick, 1000);
     }
 
-    function burst(isBirthday) {
-      const ly = document.getElementById("sparkleLayer");
-      const chars = isBirthday ? ["✨","✦","🎉","💛"] : ["✦","✨","✧"];
-      for (let i = 0; i < 18; i++) {
-        const s = document.createElement("span"); s.className = "sparkle";
-        s.textContent = chars[i % chars.length];
-        s.style.color = "#e5c372"; s.style.left = Math.random()*90+5+"%";
-        s.style.top = Math.random()*30+8+"%"; ly.appendChild(s);
-        setTimeout(() => s.remove(), 1900);
-      }
-    }
-
     function render(inv) {
       activeInv = inv;
-      const evType = inv.event_type || "دعوة زفاف";
-      const meta = OCC_META[evType] || OCC_META["دعوة خاصة"];
-      const parts = splitNames(inv.names);
-      const isCouple = parts.length >= 2 && (evType === "دعوة زفاف" || evType === "دعوة خطوبة" || evType === "دعوة خاصة");
-      const init = (inv.seal_initials || (isCouple ? `${parts[0][0]} & ${parts[1][0]}` : (parts[0] || "و")[0])).slice(0, 6);
-      const dTxt = fmtDate(inv.event_date), tTxt = fmtTime(inv.event_time);
+      const evType = inv.event_type || "دعوة زفاف", m = OCC[evType] || OCC["دعوة خاصة"];
+      const parts = splitN(inv.names), isC = parts.length >= 2 && ["دعوة زفاف","دعوة خطوبة","دعوة خاصة"].includes(evType);
+      const init = (inv.seal_initials || (isC ? `${parts[0][0]} & ${parts[1][0]}` : (parts[0] || "و")[0])).slice(0, 6);
+      const dTxt = fmtDate(inv.event_date), hTxt = fmtHijri(inv.event_date), tTxt = fmtTime(inv.event_time);
 
-      // Font & Theme setup (default Amiri so letters like د in خلود are crystal clear)
-      const fKey = ["amiri","ruqaa","cairo"].includes(inv.font) ? inv.font : "amiri";
+      const fk = ["amiri","ruqaa","cairo"].includes(inv.font) ? inv.font : "amiri";
       document.body.classList.remove("font-amiri","font-ruqaa","font-cairo","theme-navy","theme-emerald","theme-rose","style-ivory-collage");
-      document.body.classList.add("font-" + fKey);
+      document.body.classList.add("font-" + fk);
       if (["navy","emerald","rose"].includes(inv.theme)) document.body.classList.add("theme-" + inv.theme);
+      document.title = `${m.ic} ${evType} · ${inv.names} | وِصال`;
 
-      document.title = `${evType} — ${inv.names} | وِصال`;
       const mv = String(inv.music_url || "soft-piano").trim();
       mMode = mv === "none" ? "none" : (/^https?:\/\/|^\.\//i.test(mv) ? (bgAudio.src = mv, "mp3") : "soft-piano");
       syncM();
 
-      const chosenVerse = (inv.verse_text !== null && inv.verse_text !== undefined && String(inv.verse_text).trim() !== "")
-        ? inv.verse_text : meta.verse;
-      const chosenGreeting = (inv.greeting && inv.greeting.trim() && inv.greeting.trim() !== "بكل الحب والتقدير ندعوكم")
-        ? inv.greeting.trim() : meta.intro;
-      const chosenQuote = (inv.quote_text && inv.quote_text.trim()) ? inv.quote_text.trim() : meta.quote;
-      const chosenMsg = (inv.message && inv.message.trim()) ? inv.message.trim() : meta.closing;
+      const rawV = (inv.verse_text !== null && inv.verse_text !== undefined && String(inv.verse_text).trim() !== "") ? inv.verse_text : m.v;
+      const normV = stripT(rawV), refHit = REFS.find(([k]) => normV.includes(k)), vRef = refHit ? refHit[1] : "";
+      const greet = (inv.greeting && inv.greeting.trim() && inv.greeting.trim() !== "بكل الحب والتقدير ندعوكم") ? inv.greeting.trim() : m.intro;
+      const quote = (inv.quote_text && inv.quote_text.trim()) ? inv.quote_text.trim() : m.q;
+      const close = (inv.message && inv.message.trim()) ? inv.message.trim() : m.msg;
 
-      // Shared Lower Venue & RSVP labels
-      document.getElementById("venueHeadTitle").textContent = meta.venueHead;
-      document.getElementById("venueName").textContent = inv.place || meta.venueHead;
-      if (inv.address_line) { const a = document.getElementById("venueAddr"); a.textContent = inv.address_line; a.hidden = false; }
-      if (inv.venue_image_url && /^https?:\/\//i.test(inv.venue_image_url)) { const vi = document.getElementById("venueImg"); vi.src = inv.venue_image_url; vi.hidden = false; }
-      document.getElementById("venueWhen").textContent = [dTxt, tTxt].filter(Boolean).join(" — ");
-      document.getElementById("rsvpCouple").textContent = inv.names;
-      document.getElementById("wishLabel").textContent = meta.wishLabel;
-      document.getElementById("guestWish").placeholder = meta.wishPH;
-      document.getElementById("loadingBox").hidden = true;
+      $("venueHead").textContent = m.vh; $("venueName").textContent = inv.place || m.vh;
+      if (inv.address_line) { $("venueAddr").textContent = inv.address_line; $("venueAddr").hidden = false; }
+      if (inv.venue_image_url && /^https?:\/\//i.test(inv.venue_image_url)) { $("venueImg").src = inv.venue_image_url; $("venueImg").hidden = false; }
+      $("venueWhen").textContent = [dTxt, hTxt, tTxt].filter(Boolean).join(" · ");
+      $("rsvpCouple").textContent = inv.names; $("wishLbl").textContent = m.wl; $("gWish").placeholder = m.wp;
+      $("loadingBox").hidden = true; $("recloseBtn").hidden = false;
 
       if (inv.design_style === "ivory-collage") {
         document.body.classList.add("style-ivory-collage");
-        document.getElementById("colFlow").hidden = false;
-        document.getElementById("sharedSections").hidden = false;
-        document.getElementById("colInitial").textContent = (inv.seal_initials || (parts[0] || "و")[0]).slice(0, 3);
-        document.getElementById("colQuote").textContent = chosenQuote;
-        applyVerseBlock("colVerseBox","colBismillah","colVerseText", chosenVerse, meta.bismillah);
-        document.getElementById("colOccPill").textContent = `${meta.icon} ${evType}`;
-        document.getElementById("colIntro").textContent = chosenGreeting;
-        applyDetailsDuo("colDetailsDuo","colDetailBox1","colDetailLbl1","colDetailVal1","colDetailBox2","colDetailLbl2","colDetailVal2", inv.host_right, inv.host_left, meta.label1, meta.label2);
-        document.getElementById("colNames").textContent = isCouple ? `${parts[0]} & ${parts[1]}` : inv.names;
-        if (inv.names_en) { const ce = document.getElementById("colEn"); ce.innerHTML = formatEnHtml(inv.names_en); ce.hidden = false; }
-        document.getElementById("colPlace").textContent = inv.place || "";
-        document.getElementById("colDateMeta").textContent = inv.event_date || dTxt;
-        document.getElementById("colTimeMeta").textContent = tTxt;
-        document.getElementById("colMsg").textContent = chosenMsg;
-        if (inv.event_note) { const nt = document.getElementById("colNote"); nt.textContent = inv.event_note; nt.hidden = false; }
-        if (inv.photo_url && /^https?:\/\//i.test(inv.photo_url)) { document.getElementById("colPhoto").src = inv.photo_url; document.getElementById("colPhotoWrap").hidden = false; }
-        buildCal(inv.event_date);
-        startCd(inv.event_date, inv.event_time, document.getElementById("colCdGrid"), document.getElementById("colCdBand"));
-        observeAll();
-      } else {
-        // Black & Gold Upgraded Layout with Quranic Verse, Occasion Pill, Details Grid, Quote & Note!
-        const evVerse = (chosenVerse && chosenVerse !== "none" && chosenVerse !== "بدون") ? chosenVerse : "";
-        if (evVerse && evVerse.length <= 95) {
-          document.getElementById("bgEnvVerse").textContent = evVerse;
-          document.getElementById("bgEnvVerse").hidden = false;
-        }
-        document.getElementById("bgEnvType").textContent = `${meta.icon} ${evType}`;
-        document.getElementById("bgEnvNames").textContent = isCouple ? `${parts[0]} & ${parts[1]}` : inv.names;
-        document.getElementById("bgWaxInit").textContent = init;
-        document.getElementById("bgCardInit").textContent = init;
+        const enT = inv.names_en ? inv.names_en.replace(/\s*&\s*/g, " and ") : "";
+        $("colEnvNames").textContent = enT || inv.names; $("colEnvNames").classList.toggle("ar", !enT);
+        $("colWmInit").textContent = (enT ? enT[0] : (parts[0] || "و")[0]).toUpperCase();
+        $("colWaxInit").textContent = (inv.seal_initials || (parts[0] || "أ")[0]).slice(0, 3);
+        $("colInitial").textContent = (inv.seal_initials || (parts[0] || "أ")[0]).slice(0, 3);
+        $("colRibbon").textContent = inv.seal_initials || init;
+        $("colQuote").textContent = quote;
+        setVerse("colVerseBox","colBis","colVerseTxt","colVerseRef", rawV, m.bis, vRef);
+        $("colOccPill").textContent = `${m.ic} ${evType}`; $("colIntro").textContent = greet;
+        setDuo("colDuo","colD1","colL1","colV1","colD2","colL2","colV2", inv.host_right, inv.host_left, m.l1, m.l2);
+        $("colNames").textContent = isC ? `${parts[0]} & ${parts[1]}` : inv.names;
+        if (inv.names_en) { $("colEn").innerHTML = fmtEn(inv.names_en); $("colEn").hidden = false; }
+        if (hTxt) { $("colHijri").textContent = hTxt; $("colHijri").hidden = false; }
+        $("colPlace").textContent = inv.place || ""; $("colDateM").textContent = inv.event_date || dTxt; $("colTimeM").textContent = tTxt;
+        $("colMsg").textContent = close;
+        if (inv.event_note) { $("colNote").textContent = inv.event_note; $("colNote").hidden = false; }
+        if (inv.photo_url && /^https?:\/\//i.test(inv.photo_url)) { $("colPhoto").src = inv.photo_url; $("colPhotoWrap").hidden = false; }
+        buildCal(inv.event_date, m.cal);
+        startCd(inv.event_date, inv.event_time, $("colCdGrid"), $("colCdBand"));
+        $("colEnvScreen").hidden = false;
 
-        applyVerseBlock("bgVerseBox","bgBismillah","bgVerseText", chosenVerse, meta.bismillah);
-        document.getElementById("bgOccPill").textContent = `${meta.icon} ${evType}`;
-        document.getElementById("bgIntro").textContent = chosenGreeting;
-
-        if (isCouple) {
-          document.getElementById("bgN1").textContent = parts[0];
-          document.getElementById("bgAmp").hidden = false;
-          document.getElementById("bgN2").textContent = parts[1];
-          document.getElementById("bgN2").hidden = false;
-        } else {
-          document.getElementById("bgN1").textContent = inv.names;
-          document.getElementById("bgAmp").hidden = true;
-          document.getElementById("bgN2").hidden = true;
-        }
-
-        if (inv.names_en) { const e = document.getElementById("bgEn"); e.innerHTML = formatEnHtml(inv.names_en); e.hidden = false; }
-        if (inv.photo_url && /^https?:\/\//i.test(inv.photo_url)) {
-          document.getElementById("bgPhoto").src = inv.photo_url;
-          document.getElementById("bgPhotoWrap").hidden = false;
-        }
-
-        applyDetailsDuo("bgDetailsDuo","bgDetailBox1","bgDetailLbl1","bgDetailVal1","bgDetailBox2","bgDetailLbl2","bgDetailVal2", inv.host_right, inv.host_left, meta.label1, meta.label2);
-
-        document.getElementById("bgDate").textContent = dTxt;
-        document.getElementById("bgTime").textContent = tTxt;
-        document.getElementById("bgMsg").textContent = chosenMsg;
-        if (inv.quote_text && inv.quote_text.trim()) {
-          const q = document.getElementById("bgQuote");
-          q.textContent = `“${inv.quote_text.trim()}”`;
-          q.hidden = false;
-        }
-        if (inv.event_note) {
-          const nt = document.getElementById("bgNote");
-          nt.textContent = inv.event_note;
-          nt.hidden = false;
-        }
-        startCd(inv.event_date, inv.event_time, document.getElementById("bgCdGrid"), null);
-        document.getElementById("bgEnvScreen").hidden = false;
-        document.getElementById("recloseBtn").hidden = false;
-
-        document.getElementById("bgEnvBox").onclick = () => {
-          startM();
-          document.getElementById("bgEnvBox").classList.add("opening");
-          setTimeout(() => {
-            document.getElementById("bgEnvScreen").classList.add("fade-out");
-            document.getElementById("bgFlow").hidden = false;
-            document.getElementById("sharedSections").hidden = false;
-            observeAll();
-            burst(evType === "عيد ميلاد");
-          }, 460);
+        $("colEnvBox").onclick = () => {
+          startM(); $("colEnvBox").classList.add("opening");
+          setTimeout(() => { $("colEnvScreen").classList.add("fade-out"); $("colFlow").hidden = false; $("sharedSec").hidden = false; observeAll(); startPetals(); }, 500);
         };
-        document.getElementById("recloseBtn").onclick = () => {
-          document.getElementById("bgFlow").hidden = true;
-          document.getElementById("sharedSections").hidden = true;
-          document.getElementById("bgEnvBox").classList.remove("opening");
-          document.getElementById("bgEnvScreen").classList.remove("fade-out");
-          window.scrollTo({ top: 0, behavior: "smooth" });
+        $("recloseBtn").onclick = () => {
+          $("colFlow").hidden = true; $("sharedSec").hidden = true; $("petalsLayer").innerHTML = "";
+          $("colEnvBox").classList.remove("opening"); $("colEnvScreen").classList.remove("fade-out");
+          scrollTo({ top:0, behavior:"smooth" });
+        };
+      } else {
+        if (rawV && rawV !== "none" && rawV !== "بدون" && rawV.length <= 98) { $("bgEnvVerse").textContent = rawV; $("bgEnvVerse").hidden = false; }
+        $("bgEnvType").textContent = `${m.ic} ${evType}`; $("bgEnvNames").textContent = isC ? `${parts[0]} & ${parts[1]}` : inv.names;
+        $("bgWaxInit").textContent = init; $("bgCardInit").textContent = init;
+        setVerse("bgVerseBox","bgBis","bgVerseTxt","bgVerseRef", rawV, m.bis, vRef);
+        $("bgOccPill").textContent = `${m.ic} ${evType}`; $("bgIntro").textContent = greet;
+        $("bgN1").textContent = isC ? parts[0] : inv.names; $("bgAmp").hidden = !isC;
+        $("bgN2").textContent = isC ? parts[1] : ""; $("bgN2").hidden = !isC;
+        if (inv.names_en) { $("bgEn").innerHTML = fmtEn(inv.names_en); $("bgEn").hidden = false; }
+        if (inv.photo_url && /^https?:\/\//i.test(inv.photo_url)) { $("bgPhoto").src = inv.photo_url; $("bgPhotoWrap").hidden = false; }
+        setDuo("bgDuo","bgD1","bgL1","bgV1","bgD2","bgL2","bgV2", inv.host_right, inv.host_left, m.l1, m.l2);
+        $("bgDate").textContent = dTxt;
+        if (hTxt) { $("bgHijri").textContent = hTxt; $("bgHijri").hidden = false; }
+        $("bgTime").textContent = tTxt; $("bgMsg").textContent = close;
+        if (inv.quote_text && inv.quote_text.trim()) { $("bgQuote").textContent = `“${inv.quote_text.trim()}”`; $("bgQuote").hidden = false; }
+        if (inv.event_note) { $("bgNote").textContent = inv.event_note; $("bgNote").hidden = false; }
+        startCd(inv.event_date, inv.event_time, $("bgCdGrid"), null);
+        $("bgEnvScreen").hidden = false;
+
+        $("bgEnvBox").onclick = () => {
+          startM(); $("bgEnvBox").classList.add("opening");
+          setTimeout(() => { $("bgEnvScreen").classList.add("fade-out"); $("bgFlow").hidden = false; $("sharedSec").hidden = false; observeAll(); startPetals(); }, 460);
+        };
+        $("recloseBtn").onclick = () => {
+          $("bgFlow").hidden = true; $("sharedSec").hidden = true; $("petalsLayer").innerHTML = "";
+          $("bgEnvBox").classList.remove("opening"); $("bgEnvScreen").classList.remove("fade-out");
+          scrollTo({ top:0, behavior:"smooth" });
         };
       }
     }
 
     async function loadWishes(slug) {
       if (!db || !slug) return;
-      const { data } = await db.from("rsvps").select("guest_name,attendance,wish").eq("invitation_slug", slug).order("created_at", { ascending: false }).limit(40);
+      const { data } = await db.from("rsvps").select("guest_name,attendance,wish").eq("invitation_slug", slug).order("created_at", { ascending:false }).limit(40);
       const rows = (data || []).filter(r => r.wish && r.wish.trim()); if (!rows.length) return;
-      document.getElementById("wishesSec").hidden = false; document.getElementById("wishesCnt").textContent = `${data.length} رد`;
-      document.getElementById("wishesList").innerHTML = rows.map(r => `<div class="wish-item"><div class="wish-head"><strong>${esc(r.guest_name)}</strong><span class="wish-badge">${String(r.attendance).includes("أعتذر") ? "اعتذار" : "حاضر ✦"}</span></div><p>${esc(r.wish)}</p></div>`).join("");
+      $("wishesSec").hidden = false; $("wishesCnt").textContent = `${data.length} رد`;
+      $("wishesList").innerHTML = rows.map(r => `<div class="witem"><div class="whd"><strong>${esc(r.guest_name)}</strong><span class="wbd">${String(r.attendance).includes("أعتذر") ? "اعتذار" : "حاضر ✦"}</span></div><p>${esc(r.wish)}</p></div>`).join("");
     }
 
-    document.getElementById("openMapBtn").onclick = () => {
+    $("openMapBtn").onclick = () => {
       if (!activeInv) return;
       const q = (activeInv.map_lat && activeInv.map_lng) ? `${activeInv.map_lat},${activeInv.map_lng}` : [activeInv.place, activeInv.address_line].filter(Boolean).join(" ");
-      document.getElementById("mapTitle").textContent = activeInv.place || "مكان الحفل";
-      document.getElementById("mapIframe").src = `https://maps.google.com/maps?q=${encodeURIComponent(q)}&z=15&output=embed`;
-      document.getElementById("extMapLink").href = (activeInv.map_url && /^https?:\/\//i.test(activeInv.map_url)) ? activeInv.map_url : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
-      document.getElementById("mapModal").hidden = false;
+      $("mapTitle").textContent = activeInv.place || "مكان الحفل";
+      $("mapIframe").src = `https://maps.google.com/maps?q=${encodeURIComponent(q)}&z=15&output=embed`;
+      $("extMapLink").href = (activeInv.map_url && /^https?:\/\//i.test(activeInv.map_url)) ? activeInv.map_url : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+      $("mapModal").hidden = false;
     };
-    document.getElementById("closeMapBtn").onclick = () => document.getElementById("mapModal").hidden = true;
-    document.getElementById("mapModal").onclick = e => { if (e.target.id === "mapModal") document.getElementById("mapModal").hidden = true; };
+    $("closeMapBtn").onclick = () => $("mapModal").hidden = true;
+    $("mapModal").onclick = e => { if (e.target.id === "mapModal") $("mapModal").hidden = true; };
 
-    document.getElementById("btnYes").onclick = () => { attending = true; document.getElementById("btnYes").className = "att-pill active-yes"; document.getElementById("btnNo").className = "att-pill"; document.getElementById("compWrap").hidden = false; };
-    document.getElementById("btnNo").onclick = () => { attending = false; document.getElementById("btnNo").className = "att-pill active-no"; document.getElementById("btnYes").className = "att-pill"; document.getElementById("compWrap").hidden = true; };
-    document.getElementById("stMin").onclick = () => { if (comps > 0) document.getElementById("compNum").textContent = --comps; };
-    document.getElementById("stPls").onclick = () => { if (comps < 20) document.getElementById("compNum").textContent = ++comps; };
-    document.getElementById("rsvpForm").onsubmit = async e => {
-      e.preventDefault(); const name = document.getElementById("guestName").value.trim(), wish = document.getElementById("guestWish").value.trim();
-      const btn = document.getElementById("rsvpBtn"), fb = document.getElementById("rsvpFb"); btn.disabled = true;
-      if (db && activeSlug) await db.from("rsvps").insert([{ invitation_slug: activeSlug, guest_name: name, attendance: attending ? "سأحضر بكل سرور ✨" : "أعتذر عن الحضور", guests_count: attending ? `${comps}` : "0", wish: wish || null }]);
-      btn.disabled = false; document.getElementById("guestWish").value = ""; burst(activeInv && activeInv.event_type === "عيد ميلاد");
-      fb.textContent = `شكراً يا ${name}! تم حفظ ردك ومباركتك ✦`;
+    $("btnYes").onclick = () => { attending = true; $("btnYes").className = "apill yes"; $("btnNo").className = "apill"; $("compWrap").hidden = false; };
+    $("btnNo").onclick = () => { attending = false; $("btnNo").className = "apill no"; $("btnYes").className = "apill"; $("compWrap").hidden = true; };
+    $("stMin").onclick = () => { if (comps > 0) $("compNum").textContent = --comps; };
+    $("stPls").onclick = () => { if (comps < 20) $("compNum").textContent = ++comps; };
+    $("rsvpForm").onsubmit = async e => {
+      e.preventDefault(); const name = $("gName").value.trim(), wish = $("gWish").value.trim();
+      $("rsvpBtn").disabled = true;
+      if (db && activeSlug) await db.from("rsvps").insert([{ invitation_slug:activeSlug, guest_name:name, attendance:attending ? "سأحضر بكل سرور ✨" : "أعتذر عن الحضور", guests_count:attending ? `${comps}` : "0", wish:wish || null }]);
+      $("rsvpBtn").disabled = false; $("gWish").value = "";
+      $("rsvpFb").textContent = `شكراً يا ${name}! تم حفظ ردك ومباركتك ✦`;
       if (activeSlug) loadWishes(activeSlug);
     };
 
     (async () => {
       const slug = (new URLSearchParams(location.search).get("id") || "ahmed-noor").trim().toLowerCase();
-      if (db) {
-        try {
-          const { data, error } = await db.from("invitations").select("*").eq("slug", slug).maybeSingle();
-          if (!error && data) { activeSlug = data.slug; render(data); loadWishes(activeSlug); return; }
-        } catch {}
-      }
+      if (db) { try { const { data, error } = await db.from("invitations").select("*").eq("slug", slug).maybeSingle(); if (!error && data) { activeSlug = data.slug; render(data); loadWishes(activeSlug); return; } } catch {} }
       if (slug === "ahmed-noor") {
-        render({
-          design_style: "black-gold", event_type: "دعوة زفاف", names: "أحمد & نور", names_en: "Ahmad & Noor",
-          event_date: "2027-01-15", event_time: "20:00", place: "قاعة الأمير الملكية", font: "amiri",
-          seal_initials: "A & N", music_url: "soft-piano",
-          verse_text: "﴿وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُمْ مِنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً﴾",
-          host_right: "عائلة العريس", host_left: "عائلة العروس", message: "بحضوركم تكتمل فرحتنا"
-        });
-      } else {
-        document.getElementById("loadingBox").hidden = true; document.getElementById("missingBox").hidden = false;
-      }
+        render({ design_style:"ivory-collage", event_type:"دعوة زفاف", names:"أحمد & نور", names_en:"Ahmad & Noor", event_date:"2027-10-07", event_time:"18:00", place:"قاعة الأمير الملكية", font:"amiri", seal_initials:"أ & ن", music_url:"soft-piano", host_right:"عائلة العريس", host_left:"عائلة العروس", event_note:"لعدم الإحراج يمنع التصوير منعاً باتاً" });
+      } else { $("loadingBox").hidden = true; $("missingBox").hidden = false; }
     })();
   </script>
 </body>
